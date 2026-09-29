@@ -1,0 +1,37 @@
+/* The argument earns the proclamation. Keep extended doctrine legible. */
+.manifesto-doctrine-prose { max-width: 68ch; margin: clamp(28px, 5vw, 64px) 0; }
+.manifesto-doctrine-prose h3 { font: 750 clamp(24px, 3vw, 40px)/1.1 var(--display); color: var(--acid); margin: 40px 0 20px; }
+.manifesto-doctrine-prose p { font: 400 clamp(16px, 1.35vw, 19px)/1.85 var(--sans); color: var(--silver-light); margin: 0 0 24px; text-wrap: pretty; }
+.manifesto-doctrine-prose .manifesto-doctrine-declaration { color: var(--bone); font-size: clamp(21px, 2.2vw, 30px); line-height: 1.5; font-weight: 650; }
+.manifesto-doctrine-prose--mandate { margin-inline: auto; }
+.manifesto-action-order { list-style: decimal-leading-zero; padding-left: 2.5rem; max-width: 68ch; margin: 40px auto; }
+.manifesto-action-order li { padding: 24px 0 24px 12px; border-top: 1px solid var(--line-mid); color: var(--acid); }
+.manifesto-action-order strong { display: block; color: var(--bone); font-size: 21px; margin-bottom: 12px; }
+.manifesto-action-order span { display: block; font-size: 16px; line-height: 1.8; color: var(--silver-light); }
+.manifesto-doctrine-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin: 36px 0; }
+.manifesto-doctrine-actions :is(a, button) { min-height: 48px; }
+.manifesto-doctrine-actions p { width: 100%; text-align: center; font-size: 14px; color: var(--silver-light); }
+.manifesto-doctrine-actions textarea { width: 100%; max-width: 68ch; background: var(--ink); color: var(--bone); padding: 16px; border: 1px solid var(--line-mid); font: 14px/1.7 var(--sans); }
+.manifesto-doctrine-signoff { font: 700 clamp(18px, 2.4vw, 30px)/1.5 var(--display); text-align: center; color: var(--acid); margin: 48px 0; }
+.manifesto-callout-box .callout-tag button { min-height: 44px; padding: 8px; text-decoration: underline; text-underline-offset: 4px; }
+.heav3ns-manifesto-surface :is(button, a, textarea):focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
+@media (max-width: 600px) {
+  .manifesto-action-order { padding-left: 24px; }
+  .manifesto-doctrine-actions > :is(a, button) { width: 100%; justify-content: center; text-align: center; }
+}
+@media (max-width: 760px) {
+  .heav3ns-manifesto-surface .masthead { gap: 12px; padding-inline: 16px; }
+  .heav3ns-manifesto-surface .masthead__brand-group { flex-shrink: 0; }
+  .heav3ns-manifesto-surface .masthead__route-tag,
+  .heav3ns-manifesto-surface .masthead__slash,
+  .heav3ns-manifesto-surface .masthead__reading-metric,
+  .heav3ns-manifesto-surface .masthead__edition,
+  .heav3ns-manifesto-surface .masthead__actions > a:not(.masthead__nav-link--accent) { display: none; }
+  .heav3ns-manifesto-surface .masthead__status-btn .status-label,
+  .heav3ns-manifesto-surface .masthead__status-btn .status-dot { display: none; }
+  .heav3ns-manifesto-surface .masthead__status-btn::before { content: 'Chapters'; font: 12px var(--sans); }
+  .heav3ns-manifesto-surface .masthead__status-btn { min-height: 44px; }
+  .heav3ns-manifesto-surface .masthead__actions { gap: 0; }
+  .heav3ns-manifesto-surface .masthead__nav-link--accent { min-height: 44px; display: inline-flex; align-items: center; font-size: 9px; padding-inline: 8px; }
+  .heav3ns-manifesto-surface .masthead__chapter-dropdown { position: fixed; top: 58px; left: 12px; right: 12px; width: auto; max-width: none; max-height: calc(100dvh - 150px); overflow-y: auto; }
+}

@@ -1,0 +1,196 @@
+'use client';
+
+/** [LAYER: UI] A field transmission followed by nine independently authored compositions. */
+
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import './chiptune.css';
+import './home.css';
+import { nextGateState, sceneFromHash, type GateState } from '../src/core/experience-state';
+import { SCENES, getScene, type SceneId } from '../src/domain/scenes';
+import { sound } from '../src/core/audio';
+import { MotionControl, MotionSystem, useMotionSystem } from '../src/components/motion/MotionSystem';
+
+import { Comp01Return } from '../src/components/compositions/Comp01Return';
+import { Comp02Joyzoning } from '../src/components/compositions/Comp02Joyzoning';
+import { Comp04ACI } from '../src/components/compositions/Comp04ACI';
+import { Comp05Control } from '../src/components/compositions/Comp05Control';
+import { Comp06Field } from '../src/components/compositions/Comp06Field';
+import { Comp07Propagation } from '../src/components/compositions/Comp07Propagation';
+import { Comp08Feats } from '../src/components/compositions/Comp08Feats';
+import { Comp09Objects } from '../src/components/compositions/Comp09Objects';
+import { Comp10Mandate } from '../src/components/compositions/Comp10Mandate';
+import { mandateAudio } from '../src/core/mandate-audio';
+
+export default function Home() {
+  return <MotionSystem><HomeExperience /></MotionSystem>;
+}
+
+function HomeExperience() {
+  const motion = useMotionSystem();
+  const [activeScene, setActiveScene] = useState<SceneId>('return');
+  const [gateState, setGateState] = useState<GateState>('DORMANT');
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
+  const refs = useRef<Partial<Record<SceneId, HTMLElement>>>({});
+
+  useEffect(() => {
+    // Ensure mandate audio is paused when on Home page
+    mandateAudio.pause(true);
+
+    const initial = sceneFromHash(window.location.hash);
+    if (initial) setActiveScene(initial);
+
+    const visibleScenes = new Set<HTMLElement>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          const scene = entry.target as HTMLElement;
+          scene.dataset.inView = String(entry.isIntersecting);
+          if (entry.isIntersecting) visibleScenes.add(scene);
+          else visibleScenes.delete(scene);
+        });
+        const visible = Array.from(visibleScenes).map(scene => ({ scene, bounds: scene.getBoundingClientRect() }));
+        const readingLine = window.innerHeight * .4;
+        const current = visible.find(({ bounds }) => bounds.top <= readingLine && bounds.bottom > readingLine)
+          ?? visible.sort((a, b) => Math.abs(a.bounds.top) - Math.abs(b.bounds.top))[0];
+        if (current) setActiveScene(current.scene.id as SceneId);
+      },
+      { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] }
+    );
+
+    SCENES.forEach((scene) => {
+      const el = document.getElementById(scene.id);
+      if (el) {
+        refs.current[scene.id] = el;
+        observer.observe(el);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const goTo = (id: SceneId) => {
+    sound.playClick(1000, 0.02);
+    refs.current[id]?.scrollIntoView({ behavior: motion.reduced || motion.paused ? 'instant' : 'smooth', block: 'start' });
+    window.history.replaceState(null, '', `#${id}`);
+  };
+
+  const toggleSound = () => {
+    const newState = sound.toggle();
+    setSoundEnabled(newState);
+  };
+
+  const handleGateThreshold = () => {
+    setGateState((current) => nextGateState(current));
+    goTo('joyzoning');
+  };
+
+  const currentSceneMeta = getScene(activeScene);
+
+  return (
+    <main
+      data-motion={motion.reduced ? 'reduced' : motion.paused || motion.hidden ? 'paused' : 'running'}
+      data-at-origin={activeScene === 'return'}
+      className={`heav3ns-experience home-experience ${
+        gateState === 'SIGNAL ACQUIRED'
+          ? 'is-acquired'
+          : gateState === 'OPERATOR IMMERSED'
+          ? 'is-immersed'
+          : ''
+      }`}
+    >
+      <a className="skip-link" href="#field">
+        Skip to the field
+      </a>
+
+      <header className="masthead home-masthead" role="banner">
+        <button
+          className="wordmark"
+          onClick={() => goTo('return')}
+          aria-label="Return to HEAV3NS title"
+        >
+          HEAV<span>3</span>NS
+        </button>
+
+        <div className="home-masthead__identity">
+          <span className="home-carrier-dot" aria-hidden="true" />
+          EXPERIMENTAL MEDIA LAB
+        </div>
+
+        <nav className="masthead__actions" aria-label="Main navigation">
+          <Link href="/commerce" className="masthead__nav-link">CATALOG</Link>
+          <Link href="/cinematics" className="masthead__nav-link">CINEMATICS</Link>
+          <Link
+            href="/manifesto"
+            className="masthead__nav-link masthead__nav-link--accent"
+            onClick={() => sound.playClick(1050, 0.02)}
+          >
+            MANIFESTO
+          </Link>
+          <Link
+            href="/self-activate"
+            className="masthead__nav-link masthead__nav-link--accent"
+            onClick={() => sound.playClick(1120, 0.02)}
+          >
+            SELF-ACTIVATE
+          </Link>
+          <Link
+            href="/about"
+            className="masthead__nav-link"
+            onClick={() => sound.playClick(1000, 0.02)}
+          >
+            <span className="home-origin-full">ORIGIN ∕∕ </span>UTAH
+          </Link>
+        </nav>
+        <div className="home-masthead__controls">
+          <MotionControl />
+          <button
+            className={`sound-toggle-btn ${soundEnabled ? 'sound-toggle-btn--active' : ''}`}
+            onClick={toggleSound}
+            aria-label="Toggle synthesized audio feedback"
+            aria-pressed={soundEnabled}
+          >
+            AUDIO: {soundEnabled ? 'ON' : 'OFF'}
+          </button>
+        </div>
+      </header>
+
+      {/* A quiet chapter rail tracks the reader's position. */}
+      <nav className="scene-index" aria-label="HEAV3NS composition chapters">
+        {SCENES.map((scene, index) => (
+          <button
+            key={scene.id}
+            className={`scene-index__item ${activeScene === scene.id ? 'is-active' : ''}`}
+            onClick={() => goTo(scene.id)}
+            aria-label={`Jump to scene ${index + 1}: ${scene.label}`}
+            aria-current={activeScene === scene.id ? 'location' : undefined}
+          >
+            <span className="scene-index__num">{String(index + 1).padStart(2, '0')}</span>
+            <b className="scene-index__label">{scene.shortLabel}</b>
+          </button>
+        ))}
+      </nav>
+
+      {/* A compact mobile chapter selector and desktop position readout. */}
+      <div className="home-position">
+        <span className="home-position__number" aria-hidden="true">{String(SCENES.findIndex(scene => scene.id === activeScene) + 1).padStart(2, '0')} / 09</span>
+        <select aria-label="Jump to a composition" value={activeScene} onChange={event => goTo(event.target.value as SceneId)}>
+          {SCENES.map(scene => <option value={scene.id} key={scene.id}>{scene.label}</option>)}
+        </select>
+        <span className="home-position__signal" aria-hidden="true">{currentSceneMeta.signal}</span>
+      </div>
+ 
+      {/* CONTINUOUS COMPOSITION SURFACE */}
+      <Comp01Return onProceed={() => goTo('joyzoning')} />
+      <Comp02Joyzoning />
+      <Comp04ACI />
+      <Comp05Control />
+      <Comp06Field />
+      <Comp07Propagation />
+      <Comp08Feats />
+      <Comp09Objects />
+      <Comp10Mandate gateState={gateState} onEnterThreshold={handleGateThreshold} />
+
+    </main>
+  );
+}

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" style="background:#090a0b; font-family:'Courier New', monospace;">
+  <defs>
+    <linearGradient id="skyFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f18" />
+      <stop offset="65%" stop-color="#141a22" />
+      <stop offset="100%" stop-color="#050608" />
+    </linearGradient>
+    <linearGradient id="mtnShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="25%" stop-color="#b0bcc9" />
+      <stop offset="70%" stop-color="#2d3744" />
+      <stop offset="100%" stop-color="#12161c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sky Dome -->
+  <rect width="1200" height="675" fill="url(#skyFade)" />
+
+  <!-- Massive Wasatch Mountain Backdrop in Distance -->
+  <!-- Mount Olympus sheer western face -->
+  <polygon points="120,420 320,180 440,240 560,110 740,210 920,160 1150,420 1200,420 1200,675 0,675 0,420" fill="url(#mtnShadow)" opacity="0.9" />
+  
+  <!-- Snow Chutes and Ridge Lines -->
+  <path d="M 560 110 L 530 200 L 580 310 L 610 420" stroke="rgba(255,255,255,0.7)" stroke-width="3" fill="none" />
+  <path d="M 560 110 L 630 190 L 690 280 L 730 420" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" />
+  <path d="M 320 180 L 370 260 L 410 380" stroke="rgba(255,255,255,0.6)" stroke-width="2" fill="none" />
+  <path d="M 920 160 L 880 250 L 860 380" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none" />
+
+  <!-- Mountain Peak Annotations -->
+  <line x1="560" y1="110" x2="560" y2="70" stroke="#c8ff00" stroke-width="1" />
+  <circle cx="560" cy="110" r="3" fill="#c8ff00" />
+  <rect x="470" y="48" width="180" height="20" fill="#090a0b" stroke="#c8ff00" stroke-width="1" />
+  <text x="480" y="62" fill="#c8ff00" font-size="9" font-weight="bold">MT OLYMPUS // 9,026 FT</text>
+
+  <!-- Urban Ground Floor: Cartesian 132-foot Wide Avenue Receding to Mountain Wall -->
+  <!-- Vanishing Point at (600, 360) -->
+  <g>
+    <!-- Road Surface -->
+    <polygon points="600,360 480,675 720,675" fill="#13171b" stroke="rgba(200,255,0,0.4)" stroke-width="1" />
+    
+    <!-- Center Line Dash -->
+    <line x1="600" y1="360" x2="600" y2="675" stroke="#c8ff00" stroke-width="2" stroke-dasharray="20 15" />
+
+    <!-- Sidewalk Curbs (132-Foot Width) -->
+    <line x1="600" y1="360" x2="320" y2="675" stroke="rgba(244,243,236,0.5)" stroke-width="2" />
+    <line x1="600" y1="360" x2="880" y2="675" stroke="rgba(244,243,236,0.5)" stroke-width="2" />
+
+    <!-- Warehouse Brick Blocks & Modernist Volumes (Left) -->
+    <polygon points="320,675 320,440 450,420 450,675" fill="#1e1815" stroke="rgba(244,243,236,0.2)" stroke-width="1" />
+    <polygon points="450,675 450,420 540,390 540,675" fill="#161311" stroke="rgba(244,243,236,0.15)" stroke-width="1" />
+
+    <!-- Power Pylons & Catenary Cables Overhead -->
+    <!-- Pylon Left -->
+    <line x1="300" y1="675" x2="300" y2="320" stroke="#f4f3ec" stroke-width="2" />
+    <line x1="260" y1="340" x2="340" y2="340" stroke="#f4f3ec" stroke-width="1.5" />
+    <line x1="270" y1="370" x2="330" y2="370" stroke="#f4f3ec" stroke-width="1.5" />
+    <!-- Pylon Right -->
+    <line x1="900" y1="675" x2="900" y2="320" stroke="#f4f3ec" stroke-width="2" />
+    <line x1="860" y1="340" x2="940" y2="340" stroke="#f4f3ec" stroke-width="1.5" />
+
+    <!-- High Voltage Transmission Lines Sweeping Across Avenue -->
+    <path d="M 260 340 Q 600 420 860 340" fill="none" stroke="rgba(200,255,0,0.6)" stroke-width="1.5" />
+    <path d="M 270 370 Q 600 440 870 370" fill="none" stroke="rgba(200,255,0,0.35)" stroke-width="1" />
+    <path d="M 340 340 Q 600 410 940 340" fill="none" stroke="rgba(200,255,0,0.5)" stroke-width="1" />
+  </g>
+
+  <!-- Surveyor Optical Transit Crosshair Overlay -->
+  <g transform="translate(600, 360)">
+    <!-- Main Crosshair Circle -->
+    <circle cx="0" cy="0" r="180" fill="none" stroke="rgba(200,255,0,0.3)" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="176" fill="none" stroke="rgba(200,255,0,0.15)" stroke-width="0.75" />
+    <circle cx="0" cy="0" r="80" fill="none" stroke="rgba(200,255,0,0.4)" stroke-width="1" stroke-dasharray="4 4" />
+    <circle cx="0" cy="0" r="6" fill="none" stroke="#ff3366" stroke-width="2" />
+    <circle cx="0" cy="0" r="1.5" fill="#ff3366" />
+
+    <!-- Crosshair Ticks -->
+    <line x1="-220" y1="0" x2="-20" y2="0" stroke="#c8ff00" stroke-width="1" />
+    <line x1="20" y1="0" x2="220" y2="0" stroke="#c8ff00" stroke-width="1" />
+    <line x1="0" y1="-220" x2="0" y2="-20" stroke="#c8ff00" stroke-width="1" />
+    <line x1="0" y1="20" x2="0" y2="220" stroke="#c8ff00" stroke-width="1" />
+
+    <!-- Stadia Reticle Hash Marks -->
+    <line x1="-10" y1="-40" x2="10" y2="-40" stroke="#c8ff00" stroke-width="1" />
+    <line x1="-10" y1="40" x2="10" y2="40" stroke="#c8ff00" stroke-width="1" />
+    <line x1="-10" y1="-80" x2="10" y2="-80" stroke="#c8ff00" stroke-width="1" />
+    <line x1="-10" y1="80" x2="10" y2="80" stroke="#c8ff00" stroke-width="1" />
+
+    <!-- Azimuth Angle Marks -->
+    <text x="188" y="4" fill="#c8ff00" font-size="8">089°32&apos;E [WASATCH VECTOR]</text>
+    <text x="-4" y="-188" fill="#c8ff00" font-size="8">ZENITH +14.2°</text>
+  </g>
+
+  <!-- Left Dimensional Telemetry Card -->
+  <g transform="translate(40, 480)">
+    <rect x="0" y="0" width="260" height="150" fill="#0c0e12" stroke="rgba(200,255,0,0.3)" stroke-width="1" />
+    <rect x="0" y="0" width="260" height="24" fill="#141920" />
+    <text x="12" y="16" fill="#c8ff00" font-size="9" font-weight="bold" letter-spacing="1">SURVEY RECORD // SLC CARTESIAN</text>
+    
+    <text x="12" y="42" fill="#889085" font-size="8">STREET CORRIDOR:</text>
+    <text x="12" y="55" fill="#f4f3ec" font-size="10" font-weight="bold">400 SOUTH (132 FT / 8 RODS)</text>
+
+    <text x="12" y="75" fill="#889085" font-size="8">BASE MERIDIAN DISTANCE:</text>
+    <text x="12" y="88" fill="#7bf0ff" font-size="9">ΔX: +1,609m // ΔY: -804m</text>
+
+    <text x="12" y="108" fill="#889085" font-size="8">DIST TO MOUNTAIN WALL:</text>
+    <text x="12" y="122" fill="#ff3366" font-size="10" font-weight="bold">6,840m (TERMINATION PLANE)</text>
+
+    <text x="12" y="140" fill="#a0a89d" font-size="8">NO ESCAPE FROM GEOLOGY</text>
+  </g>
+
+  <!-- Right Technical Spec Stamp -->
+  <g transform="translate(900, 480)">
+    <rect x="0" y="0" width="260" height="150" fill="#0c0e12" stroke="rgba(255,51,102,0.3)" stroke-width="1" />
+    <rect x="0" y="0" width="260" height="24" fill="#200d14" />
+    <text x="12" y="16" fill="#ff3366" font-size="9" font-weight="bold" letter-spacing="1">PLAT OF ZION // 1833-1847</text>
+
+    <text x="12" y="44" fill="#889085" font-size="8">BLOCK DIMENSION:</text>
+    <text x="12" y="57" fill="#f4f3ec" font-size="9">10 ACRES (660 FT × 660 FT)</text>
+
+    <text x="12" y="78" fill="#889085" font-size="8">BROADWAY TURN RADIUS:</text>
+    <text x="12" y="91" fill="#c8ff00" font-size="9">4 OXEN TEAM UNBACKED</text>
+
+    <text x="12" y="112" fill="#889085" font-size="8">ATMOSPHERIC INVERSION:</text>
+    <text x="12" y="125" fill="#ff3366" font-size="9">TRAPPED VALLEY COLD POOL</text>
+
+    <text x="12" y="140" fill="#889085" font-size="7">SYSTEM IMPOSED ON DESERT FLOOR</text>
+  </g>
+
+  <!-- Header Title Tag -->
+  <g transform="translate(40, 30)">
+    <text x="0" y="16" fill="#f4f3ec" font-size="12" font-weight="bold" letter-spacing="3">SLC SURVEYOR STATION // 400 SOUTH LOOKING EAST</text>
+    <text x="0" y="32" fill="#889085" font-size="9">CARTESIAN GRID COLLIDING ABRUPTLY WITH PRECAMBRIAN WASATCH SCARP</text>
+  </g>
+</svg>

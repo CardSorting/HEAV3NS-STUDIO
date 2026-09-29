@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" style="background:#09070c; font-family:'Courier New', monospace;">
+  <defs>
+    <radialGradient id="humanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(255,51,102,0.25)" />
+      <stop offset="100%" stop-color="transparent" />
+    </radialGradient>
+    <radialGradient id="machGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(200,255,0,0.25)" />
+      <stop offset="100%" stop-color="transparent" />
+    </radialGradient>
+    <radialGradient id="worldGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(123,240,255,0.25)" />
+      <stop offset="100%" stop-color="transparent" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="#08070b" />
+
+  <!-- Background Coordinate Web -->
+  <g stroke="rgba(244,243,236,0.06)" stroke-width="0.75" fill="none">
+    <circle cx="600" cy="340" r="100" />
+    <circle cx="600" cy="340" r="220" />
+    <circle cx="600" cy="340" r="340" />
+    <line x1="600" y1="0" x2="600" y2="675" />
+    <line x1="0" y1="340" x2="1200" y2="340" />
+  </g>
+
+  <!-- The Three Sovereign Pillars of ACI -->
+
+  <!-- Pillar 01: THE HUMAN (Left) -->
+  <g transform="translate(240, 240)">
+    <circle cx="0" cy="0" r="140" fill="url(#humanGlow)" />
+    <circle cx="0" cy="0" r="110" fill="#130910" stroke="#ff3366" stroke-width="2" />
+    <circle cx="0" cy="0" r="100" fill="none" stroke="rgba(255,51,102,0.3)" stroke-width="1" stroke-dasharray="4 4" />
+    
+    <!-- Human Icon / Vector Core -->
+    <circle cx="0" cy="-25" r="18" fill="none" stroke="#ff3366" stroke-width="2" />
+    <path d="M -30 25 C -30 -2, 30 -2, 30 25" fill="none" stroke="#ff3366" stroke-width="2" />
+
+    <text x="0" y="55" fill="#ffffff" font-size="14" font-weight="900" text-anchor="middle" letter-spacing="2">01 // HUMAN</text>
+    <text x="0" y="75" fill="#ff3366" font-size="9" text-anchor="middle" font-weight="bold">SOVEREIGN INTENT</text>
+    <text x="0" y="90" fill="#a09095" font-size="8" text-anchor="middle">TASTE • REFUSAL • DESIRE</text>
+  </g>
+
+  <!-- Pillar 02: THE MACHINE (Right) -->
+  <g transform="translate(960, 240)">
+    <circle cx="0" cy="0" r="140" fill="url(#machGlow)" />
+    <circle cx="0" cy="0" r="110" fill="#0f1409" stroke="#c8ff00" stroke-width="2" />
+    <circle cx="0" cy="0" r="100" fill="none" stroke="rgba(200,255,0,0.3)" stroke-width="1" stroke-dasharray="4 4" />
+
+    <!-- Machine Latent Tensor Symbol -->
+    <rect x="-24" y="-34" width="48" height="48" fill="none" stroke="#c8ff00" stroke-width="2" />
+    <line x1="-12" y1="-34" x2="-12" y2="14" stroke="#c8ff00" stroke-width="1" />
+    <line x1="12" y1="-34" x2="12" y2="14" stroke="#c8ff00" stroke-width="1" />
+    <line x1="-24" y1="-10" x2="24" y2="-10" stroke="#c8ff00" stroke-width="1" />
+
+    <text x="0" y="55" fill="#ffffff" font-size="14" font-weight="900" text-anchor="middle" letter-spacing="2">02 // MACHINE</text>
+    <text x="0" y="75" fill="#c8ff00" font-size="9" text-anchor="middle" font-weight="bold">COMPUTATIONAL ENGINE</text>
+    <text x="0" y="90" fill="#95a090" font-size="8" text-anchor="middle">VELOCITY • LATENT SPACE • RECURSION</text>
+  </g>
+
+  <!-- Pillar 03: THE WORLD / UTAH (Bottom Center) -->
+  <g transform="translate(600, 480)">
+    <circle cx="0" cy="0" r="140" fill="url(#worldGlow)" />
+    <circle cx="0" cy="0" r="110" fill="#081014" stroke="#7bf0ff" stroke-width="2" />
+    <circle cx="0" cy="0" r="100" fill="none" stroke="rgba(123,240,255,0.3)" stroke-width="1" stroke-dasharray="4 4" />
+
+    <!-- Mountain / Salt Crust Polygon -->
+    <polygon points="-30,15 0,-25 30,15" fill="none" stroke="#7bf0ff" stroke-width="2" />
+    <line x1="-40" y1="15" x2="40" y2="15" stroke="#7bf0ff" stroke-width="2" />
+
+    <text x="0" y="45" fill="#ffffff" font-size="14" font-weight="900" text-anchor="middle" letter-spacing="2">03 // WORLD</text>
+    <text x="0" y="65" fill="#7bf0ff" font-size="9" text-anchor="middle" font-weight="bold">PHYSICAL SUBSTRATE</text>
+    <text x="0" y="80" fill="#90a0a5" font-size="8" text-anchor="middle">UTAH HIGH DESERT • COLD SILICON</text>
+  </g>
+
+  <!-- Triad Vector Connections (High-Speed Synaptic Bus) -->
+  <g stroke-width="3" fill="none">
+    <!-- Human to Machine -->
+    <path d="M 350 240 L 850 240" stroke="#c8ff00" stroke-dasharray="8 6" />
+    <!-- Human to World -->
+    <path d="M 320 320 L 515 425" stroke="#ff3366" stroke-dasharray="8 6" />
+    <!-- Machine to World -->
+    <path d="M 880 320 L 685 425" stroke="#7bf0ff" stroke-dasharray="8 6" />
+  </g>
+
+  <!-- Central Nexus (The Coupled Symbiosis Unit) -->
+  <g transform="translate(600, 240)">
+    <circle cx="0" cy="0" r="60" fill="#0d0e12" stroke="#ffffff" stroke-width="2" />
+    <circle cx="0" cy="0" r="50" fill="none" stroke="#c8ff00" stroke-width="1.5" />
+    <text x="0" y="-8" fill="#ffffff" font-size="16" font-weight="900" text-anchor="middle">ACI</text>
+    <text x="0" y="10" fill="#c8ff00" font-size="8" font-weight="bold" text-anchor="middle">THE COUPLED UNIT</text>
+    <text x="0" y="24" fill="#a0b0a5" font-size="7" text-anchor="middle">HUMAN × MACHINE × WORLD</text>
+  </g>
+
+  <!-- Top Title Strip -->
+  <g transform="translate(60, 40)">
+    <text x="0" y="18" fill="#ff3366" font-size="13" font-weight="bold" letter-spacing="3">ACI ARCHITECTURE // AUGMENTED CREATIVE INTELLIGENCE</text>
+    <text x="0" y="36" fill="#889085" font-size="9">THE UNIT OF CREATION IS NOT THE MODEL IN ISOLATION, NOR THE UNASSISTED HUMAN.</text>
+    <text x="0" y="50" fill="#889085" font-size="9">IT IS WHAT YOU BECOME TOGETHER INSIDE A REAL PHYSICAL GEOGRAPHY.</text>
+  </g>
+
+  <!-- Bottom Proof Axiom -->
+  <g transform="translate(60, 620)">
+    <rect x="0" y="0" width="1080" height="30" fill="#0e1014" stroke="rgba(244,243,236,0.15)" stroke-width="1" />
+    <text x="20" y="19" fill="#c8ff00" font-size="9" font-weight="bold">AXIOM: AI IS NOT A SURROGATE CREATOR. AI IS A RADIANT INSTRUMENT WIELDED BY SOVEREIGN WILL.</text>
+  </g>
+</svg>

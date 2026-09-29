@@ -1,0 +1,83 @@
+/* Motion explains the journey: native scroll, a single artifact entrance,
+   section orientation, and immediate action feedback. */
+.self-activation-page { --activation-ease: cubic-bezier(.16, 1, .3, 1); }
+.activation-journey { position: sticky; top: 54px; z-index: 25; background: var(--ink); border-bottom: 1px solid var(--line-subtle); }
+.activation-journey__links { display: flex; max-width: 1440px; margin: auto; padding-inline: 8vw; gap: 32px; }
+.activation-journey a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 4px 0; color: var(--silver-light); font: 500 12px/1.3 var(--sans); text-decoration: none; border-bottom: 2px solid transparent; transition: color 150ms ease, border-color 200ms ease; }
+.activation-journey a:hover, .activation-journey a[aria-current] { color: var(--acid); }
+.activation-journey a[aria-current] { border-bottom-color: var(--acid); }
+.activation-journey__track { position: absolute; inset: auto 0 -1px; height: 2px; pointer-events: none; }
+.activation-journey__track > span { display: block; height: 100%; background: var(--acid); transform: scaleX(0); transform-origin: left; }
+.self-activation-page > section[id] { scroll-margin-top: 126px; }
+.self-activation-page :is(a, button, input, textarea):focus-visible { outline: 2px solid var(--acid); outline-offset: 5px; }
+.self-activation-page > section:focus { outline: none; }
+.self-activation-page > section:focus-visible { outline: 2px solid var(--acid); outline-offset: -6px; }
+.activation-hero__link, .activation-close__links a, .activation-note__actions button { min-height: 44px; }
+.activation-hero__link span { transition: transform 200ms var(--activation-ease); }
+.activation-hero__link:is(:hover, :focus-visible) span { transform: translateY(3px); }
+.activation-note__actions button { min-width: 156px; transition: background 150ms ease, transform 150ms var(--activation-ease); }
+.activation-note__actions button:hover { transform: none; }
+.activation-note__actions button:active { transform: scale(.98); }
+.activation-note__actions button[data-copied=true] { background: var(--bone); }
+.activation-note__actions > span { min-height: 2.5em; }
+.activation-note__confirmation { display: inline-block; animation: activation-confirm 180ms ease-out; }
+.activation-note__form :is(input, textarea) { transition: border-color 150ms ease; caret-color: var(--acid); }
+.activation-note__form :is(input, textarea):focus { border-color: var(--acid); }
+@keyframes activation-confirm { from { opacity: .45; } to { opacity: 1; } }
+@media (min-width: 961px) and (min-height: 700px) {
+  .activation-practice__heading, .activation-note__intro { position: sticky; top: 142px; align-self: start; }
+}
+@media (max-width: 760px) {
+  .activation-journey__links { padding-inline: 4vw; gap: 0; justify-content: space-between; }
+  .activation-journey a { font-size: 11px; padding-inline: 6px; text-align: center; max-width: 25%; }
+  .activation-note__form input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activation-hero__link:is(:hover, :focus-visible) span, .activation-note__actions button:active { transform: none; }
+  .activation-note__confirmation { animation: none; }
+}
+
+/* The celestial pact: an invitation, three commitments, an act to carry out. */
+.self-activation-page .activation-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4vw; }
+.self-activation-page .activation-hero__image-wrap { aspect-ratio: 4 / 5; }
+.self-activation-page .activation-hero__image-wrap img { object-position: center; }
+.activation-hero__artifact figcaption a { color: var(--silver-light); text-underline-offset: 4px; }
+.activation-pact { list-style: none; padding: 0; margin: 0; }
+.activation-pact li { display: grid; grid-template-columns: 48px 1fr; gap: 24px; border-top: 1px solid var(--line-mid); padding: 28px 0 36px; }
+.activation-pact li > span { color: var(--acid); font: 500 16px var(--mono); padding-top: 5px; }
+.activation-pact h3 { margin: 0; color: var(--bone); font: 700 clamp(26px, 2.8vw, 40px)/1.1 var(--display); }
+.activation-pact p { color: var(--silver-light); font-size: 15px; line-height: 1.8; max-width: 54ch; margin: 16px 0; }
+.activation-pact strong { color: var(--acid); font-size: 13px; line-height: 1.6; font-weight: 500; }
+.activation-community__invitation > p { color: var(--silver-light); line-height: 1.8; max-width: 48ch; margin: 24px 0; }
+.activation-evidence > p { color: var(--silver); font-size: 14px; line-height: 1.7; margin: 0 0 20px; }
+.activation-evidence > a { display: grid; grid-template-columns: 100px 1fr 16px; align-items: center; gap: 20px; padding: 24px 0; border-top: 1px solid var(--line-mid); text-decoration: none; }
+.activation-evidence__image { position: relative; aspect-ratio: 1; overflow: hidden; }
+.activation-evidence__image img { object-fit: cover; }
+.activation-evidence > a > span:nth-child(2) { display: grid; gap: 8px; }
+.activation-evidence strong { color: var(--bone); font-size: 19px; }
+.activation-evidence > a > span:nth-child(2) > span { color: var(--silver); font-size: 13px; line-height: 1.6; }
+.activation-evidence > a:hover strong, .activation-evidence > a > span:last-child { color: var(--acid); }
+.activation-evidence__mandate { display: grid; place-items: center; aspect-ratio: 1; background: var(--acid); color: var(--ink); font: 800 48px var(--display); }
+.activation-callings { margin: 0 0 20px; padding: 0; border: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.activation-callings legend { font-size: 14px; color: var(--bone); margin-bottom: 16px; }
+.activation-note__form .activation-callings label { position: relative; margin: 0; cursor: pointer; font: 400 13px/1.5 var(--sans); letter-spacing: 0; text-transform: none; }
+.activation-note__form .activation-callings input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.activation-callings label > span { display: grid; gap: 6px; padding: 16px 12px; border: 1px solid var(--line-mid); height: 100%; transition: border-color 150ms ease, background 150ms ease; }
+.activation-callings strong { font-size: 17px; color: var(--bone); }
+.activation-callings label > span > span { color: var(--silver); font-size: 12px; }
+.activation-callings input:checked + span { border-color: var(--acid); background: var(--ink-plate); }
+.activation-callings input:checked + span strong { color: var(--acid); }
+.activation-callings input:focus-visible + span { outline: 2px solid var(--acid); outline-offset: 4px; }
+.activation-note__privacy { font-size: 12px; line-height: 1.7; color: var(--silver); margin: 8px 0; max-width: 62ch; }
+@media (max-width: 760px) {
+  .self-activation-page .activation-hero { grid-template-columns: 1fr; gap: 40px; }
+  .self-activation-page .activation-hero__image-wrap { aspect-ratio: 1; }
+  .activation-pact li { grid-template-columns: 28px 1fr; gap: 16px; }
+  .activation-evidence > a { grid-template-columns: 80px 1fr 16px; gap: 16px; }
+}
+@media (max-width: 380px) {
+  .activation-callings { grid-template-columns: 1fr; }
+  .activation-callings label > span { grid-template-columns: 70px 1fr; align-items: center; padding: 12px; }
+}
+/* Keep focused controls clear of the two navigation rows during native scrolling. */
+.self-activation-page :is(input, textarea, button, a) { scroll-margin-block: 126px 32px; }

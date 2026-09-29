@@ -1,0 +1,53 @@
+.broadcast-page { min-height: 100svh; padding: 0 32px 32px; background: #10120f; }
+.broadcast-toolbar { max-width: 1440px; min-height: 76px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; font: 400 10px var(--mono); color: var(--silver); }
+.broadcast-toolbar a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.broadcast-toolbar > span > span { margin: 0 12px; color: var(--acid); }
+.broadcast-frame { background: var(--ink); width: 100%; max-width: 1440px; aspect-ratio: 16 / 9; margin: 0 auto; padding: 3.2%; overflow: hidden; }
+.broadcast-frame--portrait { max-width: 460px; aspect-ratio: 9 / 16; padding: 28px; }
+.h3-sequence--broadcast { display: flex; flex-direction: column; height: 100%; }
+.h3-sequence--broadcast .h3-carrier { font-size: clamp(8px, .8cqw, 14px); min-height: 1.5em; }
+.h3-sequence--broadcast .h3-ident { font-size: 27cqw; margin: 2cqw 0 2cqw; flex-shrink: 0; }
+.h3-sequence--broadcast .h3-landscape { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.h3-sequence--broadcast .h3-landscape__window { height: auto; min-height: 0; flex: 1; }
+.h3-sequence--broadcast .h3-caption { font-size: clamp(8px, .7cqw, 12px); padding-top: 1cqw; }
+.h3-sequence--broadcast .h3-sequence__tail { min-height: 32px; margin-top: 1cqw; }
+.h3-sequence--broadcast .h3-replay { display: none; }
+.h3-sequence--broadcast .h3-sequence__edition { font-size: clamp(8px, .7cqw, 12px); }
+.broadcast-frame--portrait .h3-carrier__origin > span { display: block; margin: 6px 0 0; font-size: 8px; }
+.broadcast-frame--portrait .h3-carrier__channel { align-self: flex-start; }
+.broadcast-frame--portrait .h3-carrier { gap: 10px; }
+.broadcast-frame--portrait .h3-ident { margin: 8cqw 0 6cqw; }
+.broadcast-frame--portrait .h3-landscape__image { object-position: 62% center; }
+.broadcast-frame--portrait .h3-caption { gap: 14px; align-items: flex-start; padding-top: 14px; }
+.broadcast-frame--portrait .h3-caption__source { max-width: 17ch; line-height: 1.6; }
+.broadcast-frame--portrait .h3-caption__source > span { margin: 0 4px; }
+.broadcast-controls { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1440px; margin: 14px auto 0; color: var(--silver); font: 400 9px var(--mono); }
+.broadcast-controls nav { display: flex; align-items: center; gap: 24px; }
+.broadcast-controls a, .broadcast-controls button { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.broadcast-controls a[aria-current] { color: var(--acid); text-decoration: underline; text-underline-offset: 6px; }
+.broadcast-controls a:hover, .broadcast-controls button:hover { color: var(--bone); }
+.broadcast-controls button:disabled { opacity: .5; cursor: default; }
+.broadcast-page--capture { width: 100vw; height: 100svh; min-height: 0; padding: 0; overflow: hidden; }
+.broadcast-page--capture .broadcast-toolbar, .broadcast-page--capture .broadcast-controls { display: none; }
+.broadcast-page--capture .broadcast-frame { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; padding: 4.2%; }
+.broadcast-page--capture .broadcast-frame--portrait { padding: 7%; }
+.h3-unmarked i { transform-origin: bottom; }
+@media (max-width: 700px) {
+  .broadcast-page { padding: 0 16px 24px; }
+  .broadcast-toolbar { min-height: 64px; gap: 12px; font-size: 8px; }
+  .broadcast-toolbar > span { display: none; }
+  .broadcast-frame { padding: 16px; }
+  .broadcast-frame--portrait { padding: 24px; }
+  .broadcast-frame--landscape .h3-carrier__origin > span { display: none; }
+  .broadcast-frame--landscape .h3-carrier { font-size: 6px; gap: 8px; }
+  .broadcast-frame--landscape .h3-caption { font-size: 5px; gap: 8px; padding-top: 6px; }
+  .broadcast-frame--landscape .h3-caption__source { max-width: none; }
+  .broadcast-frame--landscape .h3-caption__state { gap: 4px; }
+  .broadcast-frame--landscape .h3-sequence__tail { min-height: 14px; }
+  .broadcast-frame--landscape .h3-sequence__edition { font-size: 5px; }
+  .broadcast-frame--landscape .h3-landscape__note { font-size: 5px; padding: 4px; left: 6px; bottom: 5px; }
+  .broadcast-frame--landscape .h3-registration { width: 12px; height: 12px; }
+  .broadcast-controls { align-items: flex-start; gap: 8px; font-size: 8px; flex-wrap: wrap; }
+  .broadcast-controls nav { gap: 18px; }
+  .broadcast-page--capture { padding: 0; }
+}

@@ -1,0 +1,52 @@
+/* A compact listening surface with the lab's existing ink, bone and acid palette. */
+.soundchip.chiptune-deck { background: var(--ink); backdrop-filter: none; border: 1px solid var(--line-mid); border-radius: 12px; box-shadow: none; transition: border-color 180ms ease; max-width: calc(100vw - 32px); bottom: max(20px, env(safe-area-inset-bottom)); right: 20px; left: auto; }
+.soundchip.chiptune-deck--expanded { width: 376px; max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain; scrollbar-color: var(--ash) var(--ink); }
+.soundchip button { min-height: 44px; font: 500 12px var(--sans); cursor: pointer; }
+.soundchip button:hover { color: var(--acid); }
+.soundchip :is(button, input, summary):focus-visible { outline: 2px solid var(--acid); outline-offset: -3px; }
+.soundchip-mini { display: flex; align-items: center; padding: 6px; gap: 8px; }
+.soundchip-mini > button:first-child, .soundchip-mini > button:last-child { width: 44px; display: grid; place-items: center; flex-shrink: 0; }
+.soundchip-mini__play { color: var(--acid); }
+.soundchip-mini__open { display: grid; text-align: left; gap: 3px; align-content: center; min-width: 132px; }
+.soundchip-mini__open span { color: var(--silver); font-size: 11px; }
+.soundchip-mini__open strong { color: var(--bone); font-size: 12px; }
+.soundchip-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--line-subtle); padding: 8px 16px; }
+.soundchip-header > span { font: 500 10px var(--mono); color: var(--silver-light); }
+.soundchip-header button { color: var(--silver-light); }
+.soundchip-body { padding: 20px; }
+.soundchip-now > span { font-size: 11px; color: var(--silver); }
+.soundchip-now h2 { margin: 10px 0; font: 700 32px/1.05 var(--display); color: var(--bone); }
+.soundchip-now p { margin: 0 0 20px; font-size: 13px; line-height: 1.6; color: var(--silver-light); min-height: 42px; }
+.soundchip-position { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--silver); font-variant-numeric: tabular-nums; }
+.soundchip-position > span:first-child { color: var(--acid); }
+.soundchip-progress { height: 3px; background: var(--line-subtle); margin-top: 10px; }
+.soundchip-progress > span { display: block; height: 100%; background: var(--acid); transform-origin: left; }
+.soundchip-transport { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 8px; margin-top: 18px; }
+.soundchip-transport .soundchip-play { background: var(--acid); color: var(--ink); border-radius: 4px; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 750; }
+.soundchip-transport .soundchip-play:hover { background: var(--bone); color: var(--ink); }
+.soundchip-volume { display: flex; align-items: center; gap: 10px; margin: 12px 0 16px; }
+.soundchip-volume button { min-width: 48px; text-align: left; }
+.soundchip-volume input { width: 100%; min-width: 0; }
+.soundchip input[type=range] { accent-color: var(--acid); min-height: 44px; cursor: pointer; }
+.soundchip-volume > span { font: 11px var(--mono); color: var(--silver); min-width: 36px; text-align: right; }
+.soundchip-volume__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.soundchip-queue-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line-subtle); padding-top: 8px; }
+.soundchip-queue-heading h3 { font-size: 12px; font-weight: 500; color: var(--silver-light); margin: 0; }
+.soundchip-queue-heading button { color: var(--silver-light); }
+.soundchip-queue-heading button[aria-pressed=true] { color: var(--acid); }
+.soundchip-queue { margin: 0; padding: 0; list-style: none; }
+.soundchip-queue button { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; text-align: left; gap: 8px; width: 100%; padding: 8px; border-radius: 4px; }
+.soundchip-queue button[aria-current] { background: var(--ink-plate); color: var(--acid); }
+.soundchip-queue strong { font-size: 12px; font-weight: 600; }
+.soundchip-queue span { font-size: 10px; color: var(--silver); font-variant-numeric: tabular-nums; }
+.soundchip-warp { margin-top: 12px; border-top: 1px solid var(--line-subtle); font-size: 12px; color: var(--silver-light); }
+.soundchip-warp summary { min-height: 44px; align-content: center; cursor: pointer; }
+.soundchip-warp label { display: flex; justify-content: space-between; margin-top: 8px; }
+.soundchip-warp input { width: 100%; }
+.soundchip-warp button:disabled { opacity: .5; cursor: default; }
+.soundchip-error { padding: 0 16px 12px; font-size: 12px; line-height: 1.6; color: var(--bone); max-width: 300px; }
+@media (max-width: 600px) {
+  .soundchip.chiptune-deck { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); }
+  .soundchip.chiptune-deck--expanded { max-height: calc(100dvh - 80px); }
+  .soundchip-body { padding: 16px; }
+}

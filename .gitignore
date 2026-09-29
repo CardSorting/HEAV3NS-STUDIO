@@ -1,0 +1,18 @@
+node_modules/
+.next/
+.commerce-state/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+playwright-report/
+test-results/
+.impeccable/review/
+.DS_Store
+
+# Local agent state and private environment files
+.dietcode/
+.env.*
+!.env.commerce.example
+*.pem
+*.key

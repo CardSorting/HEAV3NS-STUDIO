@@ -1,0 +1,86 @@
+@font-face {
+  font-family: 'HEAV3NS Display';
+  src: url('/fonts/barlow-condensed-black.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+.h3-sequence { --h3-ease: cubic-bezier(0.16, 1, 0.3, 1); --h3-rule: rgba(244, 243, 236, 0.25); --h3-muted: #a4a79c; color: var(--bone); container-type: inline-size; position: relative; width: 100%; }
+.h3-carrier { display: flex; align-items: center; gap: 24px; min-height: 24px; font: 400 10px/1.4 var(--mono); letter-spacing: .045em; }
+.h3-carrier__origin { white-space: nowrap; }
+.h3-carrier__origin > span { color: var(--h3-muted); margin-left: 18px; }
+.h3-carrier__line { background: var(--h3-rule); height: 1px; flex: 1; transform-origin: left; }
+.h3-carrier__channel { color: var(--h3-muted); white-space: nowrap; }
+.h3-ident { display: flex; justify-content: space-between; gap: 0; font-family: 'HEAV3NS Display', var(--display); font-size: 29.3cqw; font-weight: 900; line-height: .8; letter-spacing: -.025em; margin: 24px 0 32px; width: 100%; }
+.h3-ident__mask { display: block; overflow: hidden; padding: .015em .02em .055em 0; }
+.h3-ident__glyph { display: block; transform-origin: bottom; }
+.h3-ident__glyph--signal { color: var(--acid); }
+.h3-landscape { margin: 0; }
+.h3-landscape__window { height: clamp(220px, 26vw, 390px); position: relative; overflow: hidden; background: var(--ink-soft); isolation: isolate; }
+.h3-landscape__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 51%; }
+.h3-shutter { position: absolute; left: 0; right: 0; height: 50.15%; background: var(--ink); transform: scaleY(0); z-index: 2; }
+.h3-shutter--top { top: 0; transform-origin: top; }
+.h3-shutter--bottom { bottom: 0; transform-origin: bottom; }
+.h3-survey { position: absolute; inset: 0; border-left: 1px solid var(--acid); opacity: 0; z-index: 3; pointer-events: none; }
+.h3-survey > span { position: absolute; left: 9px; top: 50%; padding: 5px 7px; color: var(--ink); background: var(--acid); font: 400 9px var(--mono); }
+.h3-landscape__note { position: absolute; left: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 3px; padding: 9px 12px; background: var(--ink); color: var(--bone); font: 400 9px/1.5 var(--mono); letter-spacing: .04em; }
+.h3-landscape__note > span:first-child { color: var(--acid); }
+.h3-registration { position: absolute; z-index: 4; color: var(--bone); }
+.h3-registration--nw { left: 12px; top: 12px; }
+.h3-registration--ne { right: 12px; top: 12px; }
+.h3-registration--sw { left: 12px; bottom: 12px; }
+.h3-registration--se { right: 12px; bottom: 12px; }
+.h3-landscape__axis { display: flex; justify-content: space-between; position: absolute; inset: 50% 16px auto; color: var(--bone); font: 400 16px/1 var(--mono); pointer-events: none; }
+.h3-caption { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 14px; font: 400 9px/1.5 var(--mono); letter-spacing: .05em; }
+.h3-caption__source { color: var(--h3-muted); }
+.h3-caption__source > span { margin: 0 8px; }
+.h3-caption__state { display: flex; align-items: center; gap: 10px; color: var(--acid); }
+.h3-phase-stack { display: grid; min-width: 18ch; text-align: right; }
+.h3-phase { grid-area: 1 / 1; opacity: 0; white-space: nowrap; }
+.h3-phase:last-child { opacity: 1; }
+.h3-signal-mark { display: flex; gap: 3px; align-items: center; }
+.h3-signal-mark i { display: block; width: 3px; height: 10px; background: currentColor; }
+.h3-signal-mark i:nth-child(2) { height: 6px; }
+.h3-signal-mark i:nth-child(3) { height: 3px; }
+.h3-sequence__tail { display: flex; align-items: center; gap: 24px; margin-top: 12px; }
+.h3-sequence__edition { font: 400 9px var(--mono); letter-spacing: .04em; color: var(--h3-muted); }
+.h3-progress { height: 1px; flex: 1; background: var(--line-subtle); }
+.h3-progress__fill { display: block; width: 100%; height: 100%; background: var(--acid); transform-origin: left; }
+.h3-replay { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 400 9px var(--mono); letter-spacing: .04em; color: var(--h3-muted); white-space: nowrap; }
+.h3-replay:hover { color: var(--bone); }
+.h3-replay:disabled { cursor: default; opacity: .6; }
+.h3-replay--still { cursor: default; }
+.h3-motion-control { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 8px; font: 400 9px/1.2 var(--mono); color: var(--silver); white-space: nowrap; }
+.h3-motion-control:hover { color: var(--acid); }
+.h3-motion-control:disabled { cursor: default; }
+.h3-sequence .h3-ident__mask:last-child { padding-right: 0; }
+.h3-unmarked { display: flex; height: .85em; width: 100%; align-items: flex-end; gap: .08em; padding-bottom: .08em; }
+.h3-unmarked i { display: block; width: 2px; background: var(--acid); height: 72%; }
+.h3-unmarked i:nth-child(2) { height: 44%; }
+.h3-unmarked i:nth-child(3) { height: 20%; }
+
+@media (max-width: 600px) {
+  .h3-carrier { gap: 12px; font-size: 8px; }
+  .h3-carrier__origin > span { display: block; margin: 5px 0 0; font-size: 8px; }
+  .h3-carrier__channel { align-self: flex-start; }
+  .h3-ident { margin: 28px 0 22px; }
+  .h3-landscape__window { height: 310px; }
+  .h3-landscape__image { object-position: 62% center; }
+  .h3-landscape__note { left: 14px; bottom: 18px; font-size: 8px; }
+  .h3-caption { align-items: flex-start; gap: 14px; font-size: 8px; }
+  .h3-caption__source { max-width: 16ch; line-height: 1.65; }
+  .h3-caption__source > span { margin: 0 4px; }
+  .h3-caption__state { gap: 6px; }
+  .h3-sequence__tail { gap: 14px; margin-top: 4px; }
+  .h3-sequence__edition, .h3-replay { font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h3-sequence *, .h3-sequence *::before, .h3-sequence *::after { animation: none !important; }
+  .h3-ident__glyph, .h3-landscape__image, .h3-registration, .h3-landscape__note, .h3-carrier__line, .h3-progress__fill { transform: none !important; opacity: 1 !important; }
+  .h3-shutter { transform: scaleY(0) !important; }
+  .h3-survey { opacity: 0 !important; }
+  .h3-phase { opacity: 0 !important; }
+  .h3-phase:last-child { opacity: 1 !important; }
+}

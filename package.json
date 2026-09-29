@@ -1,0 +1,44 @@
+{
+  "name": "heav3ns-esoteric-surface",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "dev:clean": "node scripts/workspace.mjs clean && next dev --webpack",
+    "clean:ports": "node scripts/clear-ports.mjs 3000 3001 3002",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:commerce": "node --import tsx --test tests/commerce.test.ts",
+    "commerce:dev": "next dev --webpack -p 3000",
+    "doctor": "node scripts/workspace.mjs doctor",
+    "clean": "node scripts/workspace.mjs clean",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run test:commerce && npm run format:check",
+    "format": "prettier --write app/commerce src/commerce tests/commerce.test.ts tests/e2e scripts/workspace.mjs scripts/audit-assets.mjs scripts/check-commerce-postgres.mjs \"app/api/commerce/**/*.ts\" playwright.config.ts",
+    "format:check": "prettier --check app/commerce src/commerce tests/commerce.test.ts tests/e2e scripts/workspace.mjs scripts/audit-assets.mjs scripts/check-commerce-postgres.mjs \"app/api/commerce/**/*.ts\" playwright.config.ts",
+    "assets:audit": "node scripts/audit-assets.mjs",
+    "test:postgres": "node scripts/check-commerce-postgres.mjs"
+  },
+  "dependencies": {
+    "@noorm/broccolidb": "file:BroccoliDB",
+    "broccoli-queue": "file:BROCCOLIQUEUE",
+    "next": "16.3.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "20.16.10",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.9.9",
+    "tsx": "^4.23.15",
+    "typescript": "5.6.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "type": "module"
+}

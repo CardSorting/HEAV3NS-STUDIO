@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" style="background:#070807; font-family:'Courier New', monospace;">
+  <defs>
+    <radialGradient id="lakeGrad" cx="35%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#0a1f18" />
+      <stop offset="60%" stop-color="#06120e" />
+      <stop offset="100%" stop-color="#040807" />
+    </radialGradient>
+    <linearGradient id="wasatchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(200,255,0,0.05)" />
+      <stop offset="50%" stop-color="rgba(200,255,0,0.3)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0.8)" />
+    </linearGradient>
+    <linearGradient id="heatGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#060907" />
+      <stop offset="40%" stop-color="#193322" />
+      <stop offset="70%" stop-color="#4e8c32" />
+      <stop offset="90%" stop-color="#c8ff00" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <pattern id="radarGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(200,255,0,0.08)" stroke-width="0.75" />
+    </pattern>
+    <pattern id="dotSub" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="0.6" fill="rgba(244,243,236,0.12)" />
+    </pattern>
+  </defs>
+
+  <!-- Background Grids -->
+  <rect width="1200" height="675" fill="#070908" />
+  <rect width="1200" height="675" fill="url(#radarGrid)" />
+  <rect width="1200" height="675" fill="url(#dotSub)" />
+
+  <!-- SAR Radar Scan Swaths -->
+  <g opacity="0.35">
+    <line x1="0" y1="120" x2="1200" y2="120" stroke="rgba(200,255,0,0.25)" stroke-dasharray="8 4" />
+    <line x1="0" y1="240" x2="1200" y2="240" stroke="rgba(200,255,0,0.25)" stroke-dasharray="8 4" />
+    <line x1="0" y1="360" x2="1200" y2="360" stroke="rgba(200,255,0,0.25)" stroke-dasharray="8 4" />
+    <line x1="0" y1="480" x2="1200" y2="480" stroke="rgba(200,255,0,0.25)" stroke-dasharray="8 4" />
+  </g>
+
+  <!-- Great Salt Lake Polygon & Islands -->
+  <g transform="translate(180, 80)">
+    <!-- Water Body -->
+    <path d="M 60 40 C 120 20, 240 30, 290 80 C 330 120, 310 200, 340 260 C 360 300, 310 360, 240 370 C 180 380, 140 330, 100 310 C 60 290, 40 210, 30 150 C 20 90, 30 50, 60 40 Z" fill="url(#lakeGrad)" stroke="#1a4233" stroke-width="2" />
+    
+    <!-- Bathymetric Depth Contours -->
+    <path d="M 80 70 C 130 50, 220 60, 260 100 C 290 130, 280 190, 300 240 C 310 270, 280 320, 220 330 C 170 340, 130 300, 95 275 C 65 250, 55 180, 50 140 C 45 95, 55 75, 80 70 Z" fill="none" stroke="rgba(123,240,255,0.2)" stroke-width="1.2" stroke-dasharray="4 2" />
+    <path d="M 110 110 C 150 90, 210 100, 235 130 C 255 160, 245 200, 260 240 C 265 260, 240 290, 195 295 C 160 300, 125 270, 100 240 C 85 210, 80 160, 85 135 C 90 115, 95 110, 110 110 Z" fill="none" stroke="rgba(123,240,255,0.4)" stroke-width="1" />
+
+    <!-- Antelope Island -->
+    <path d="M 235 190 C 245 180, 255 220, 250 270 C 245 300, 235 305, 230 280 C 225 250, 230 200, 235 190 Z" fill="#1b241c" stroke="var(--acid, #c8ff00)" stroke-width="1" />
+    <text x="260" y="240" fill="#a0b89e" font-size="9" letter-spacing="1">ANTELOPE ISL. // 1,401m</text>
+
+    <!-- Stansbury Island -->
+    <path d="M 90 230 C 105 220, 110 250, 105 280 C 100 300, 90 295, 85 270 C 80 250, 85 235, 90 230 Z" fill="#1b241c" stroke="#5d735a" stroke-width="0.8" />
+    <text x="30" y="270" fill="#a0b89e" font-size="8">STANSBURY</text>
+
+    <!-- Lake Label -->
+    <text x="140" y="200" fill="rgba(123,240,255,0.5)" font-size="14" font-weight="bold" letter-spacing="3">GREAT SALT LAKE</text>
+    <text x="140" y="218" fill="rgba(123,240,255,0.3)" font-size="9">ELEV: 1,280m // HYPERSALINE</text>
+  </g>
+
+  <!-- Bonneville Salt Crust (West) -->
+  <g transform="translate(40, 120)">
+    <rect x="0" y="0" width="160" height="340" fill="none" stroke="rgba(244,243,236,0.15)" stroke-dasharray="3 3" />
+    <line x1="0" y1="60" x2="160" y2="60" stroke="rgba(244,243,236,0.1)" />
+    <line x1="0" y1="140" x2="160" y2="140" stroke="rgba(244,243,236,0.1)" />
+    <line x1="0" y1="220" x2="160" y2="220" stroke="rgba(244,243,236,0.1)" />
+    <!-- Hexagonal crystal lattice pattern -->
+    <g stroke="rgba(255,255,255,0.3)" stroke-width="0.8" fill="none">
+      <polygon points="40,90 55,80 70,90 70,110 55,120 40,110" />
+      <polygon points="70,90 85,80 100,90 100,110 85,120 70,110" />
+      <polygon points="55,120 70,110 85,120 85,140 70,150 55,140" />
+      <polygon points="85,120 100,110 115,120 115,140 100,150 85,140" />
+    </g>
+    <text x="15" y="30" fill="#f4f3ec" font-size="10" font-weight="bold" letter-spacing="1">BONNEVILLE PLAYA</text>
+    <text x="15" y="46" fill="#889085" font-size="8">HALITE CRYSTALS (NaCl)</text>
+    <text x="15" y="180" fill="rgba(200,255,0,0.8)" font-size="8">ALBEDO: 0.78 (SOLAR BLINDING)</text>
+  </g>
+
+  <!-- Wasatch Mountain Escarpment (East) -->
+  <g transform="translate(680, 60)">
+    <!-- Topographic Contour Lines -->
+    <path d="M 60 20 Q 90 120 110 200 T 140 380 T 180 480" fill="none" stroke="rgba(200,255,0,0.6)" stroke-width="2.5" />
+    <path d="M 90 20 Q 120 110 145 190 T 180 370 T 225 480" fill="none" stroke="rgba(200,255,0,0.4)" stroke-width="1.8" />
+    <path d="M 125 15 Q 160 105 185 185 T 225 360 T 270 480" fill="none" stroke="rgba(200,255,0,0.3)" stroke-width="1.4" />
+    <path d="M 160 10 Q 200 95 230 175 T 270 350 T 320 480" fill="none" stroke="rgba(200,255,0,0.2)" stroke-width="1" />
+    <path d="M 200 10 Q 240 90 275 165 T 315 340 T 370 480" fill="none" stroke="rgba(200,255,0,0.15)" stroke-width="0.8" />
+
+    <!-- Mountain Peaks -->
+    <!-- Mt Olympus -->
+    <circle cx="150" cy="180" r="5" fill="#ff3366" />
+    <circle cx="150" cy="180" r="11" fill="none" stroke="#ff3366" stroke-width="1" stroke-dasharray="2 2" />
+    <text x="170" y="183" fill="#ffffff" font-size="10" font-weight="bold">MT OLYMPUS // 2,751m</text>
+    <text x="170" y="196" fill="#889085" font-size="8">PRECAMBRIAN QUARTZITE</text>
+
+    <!-- Twin Peaks -->
+    <circle cx="210" cy="270" r="4" fill="#ff3366" />
+    <text x="225" y="273" fill="#ffffff" font-size="10" font-weight="bold">TWIN PEAKS // 3,456m</text>
+
+    <!-- Lone Peak -->
+    <circle cx="250" cy="370" r="4" fill="#c8ff00" />
+    <text x="265" y="373" fill="#c8ff00" font-size="10" font-weight="bold">LONE PEAK CIRQUE // 3,430m</text>
+    <text x="265" y="386" fill="#889085" font-size="8">LITTLE COTTONWOOD GRANITE</text>
+
+    <!-- Wasatch Fault Scarp Trace -->
+    <path d="M 40 40 L 70 140 L 95 240 L 120 340 L 150 440" fill="none" stroke="#ff3366" stroke-width="1.8" stroke-dasharray="6 3" />
+    <text x="35" y="30" fill="#ff3366" font-size="9" font-weight="bold" letter-spacing="1">WASATCH FAULT LINE SCARP (ACTIVE NORMAL FAULT)</text>
+  </g>
+
+  <!-- Salt Lake City Basin Ground Zero (Between Lake and Mountains) -->
+  <g transform="translate(540, 220)">
+    <!-- Cartesian Grid Reticle -->
+    <rect x="0" y="0" width="140" height="140" fill="rgba(200,255,0,0.03)" stroke="var(--acid, #c8ff00)" stroke-width="1.5" />
+    <!-- Crosshairs -->
+    <line x1="70" y1="0" x2="70" y2="140" stroke="rgba(200,255,0,0.5)" stroke-width="1" />
+    <line x1="0" y1="70" x2="140" y2="70" stroke="rgba(200,255,0,0.5)" stroke-width="1" />
+    <circle cx="70" cy="70" r="24" fill="none" stroke="#ff3366" stroke-width="1.5" />
+    <circle cx="70" cy="70" r="3" fill="#ff3366" />
+    <!-- Pinpoint Label -->
+    <rect x="78" y="55" width="130" height="28" fill="#070908" stroke="#ff3366" stroke-width="0.8" />
+    <text x="84" y="68" fill="#ff3366" font-size="9" font-weight="bold">SLC GROUND ZERO</text>
+    <text x="84" y="79" fill="#f4f3ec" font-size="8">40°45&apos;24&quot;N 111°53&apos;50&quot;W</text>
+  </g>
+
+  <!-- Bottom Elevation Slice Graph (Cross-section West to East) -->
+  <g transform="translate(80, 525)">
+    <rect x="0" y="0" width="1040" height="110" fill="#0d110e" stroke="rgba(244,243,236,0.2)" stroke-width="1" />
+    <text x="16" y="20" fill="#c8ff00" font-size="9" font-weight="bold" letter-spacing="2">TOPOGRAPHICAL ELEVATION PROFILE // WEST-TO-EAST TRANSECT [LAT 40°45&apos;N]</text>
+
+    <!-- Elevation Axis Lines -->
+    <line x1="60" y1="35" x2="1010" y2="35" stroke="rgba(244,243,236,0.1)" stroke-width="0.5" />
+    <text x="12" y="38" fill="#717a6e" font-size="8">3,500m</text>
+    <line x1="60" y1="65" x2="1010" y2="65" stroke="rgba(244,243,236,0.1)" stroke-width="0.5" />
+    <text x="12" y="68" fill="#717a6e" font-size="8">2,000m</text>
+    <line x1="60" y1="95" x2="1010" y2="95" stroke="rgba(244,243,236,0.1)" stroke-width="0.5" />
+    <text x="12" y="98" fill="#717a6e" font-size="8">1,280m</text>
+
+    <!-- Elevation Curve -->
+    <!-- Flat Bonneville -> Great Salt Lake -> SLC Valley -> Wasatch Wall Ramp -->
+    <path d="M 60 95 L 200 95 L 280 97 L 420 97 L 480 93 L 560 91 L 640 90 L 720 70 L 780 42 L 840 38 L 910 50 L 980 45 L 1010 60" fill="none" stroke="#c8ff00" stroke-width="2.5" />
+    <!-- Gradient fill under curve -->
+    <path d="M 60 95 L 200 95 L 280 97 L 420 97 L 480 93 L 560 91 L 640 90 L 720 70 L 780 42 L 840 38 L 910 50 L 980 45 L 1010 60 L 1010 105 L 60 105 Z" fill="url(#heatGrad)" opacity="0.25" />
+
+    <!-- Markers on Transect -->
+    <line x1="130" y1="95" x2="130" y2="82" stroke="#889085" stroke-width="1" />
+    <text x="100" y="78" fill="#889085" font-size="7">SALT FLATS</text>
+
+    <line x1="350" y1="97" x2="350" y2="84" stroke="#7bf0ff" stroke-width="1" />
+    <text x="320" y="80" fill="#7bf0ff" font-size="7">SALT LAKE DEEP</text>
+
+    <line x1="600" y1="90" x2="600" y2="60" stroke="#ff3366" stroke-width="1" />
+    <text x="580" y="54" fill="#ff3366" font-size="8" font-weight="bold">SLC BASIN (1,288m)</text>
+
+    <line x1="840" y1="38" x2="840" y2="24" stroke="#ffffff" stroke-width="1" />
+    <text x="810" y="20" fill="#ffffff" font-size="8" font-weight="bold">WASATCH CREST (3,456m)</text>
+  </g>
+
+  <!-- Top Metadata Header Strip -->
+  <g transform="translate(40, 25)">
+    <text x="0" y="16" fill="#c8ff00" font-size="12" font-weight="bold" letter-spacing="3">HEAV3NS // GEODETIC RADAR SURVEY</text>
+    <text x="0" y="32" fill="#889085" font-size="9">SYNTHETIC APERTURE RADAR (SAR) • FALSE COLOR INTERFEROMETRY • PASS 092B</text>
+    <rect x="940" y="4" width="180" height="24" fill="#141a15" stroke="rgba(200,255,0,0.4)" stroke-width="1" />
+    <text x="952" y="20" fill="#c8ff00" font-size="9" font-weight="bold">FREQ: 5.405 GHz [C-BAND]</text>
+  </g>
+
+  <!-- Corner Registration Marks -->
+  <path d="M 15 15 L 35 15 M 15 15 L 15 35" stroke="#f4f3ec" stroke-width="1.5" />
+  <path d="M 1185 15 L 1165 15 M 1185 15 L 1185 35" stroke="#f4f3ec" stroke-width="1.5" />
+  <path d="M 15 660 L 35 660 M 15 660 L 15 640" stroke="#f4f3ec" stroke-width="1.5" />
+  <path d="M 1185 660 L 1165 660 M 1185 660 L 1185 640" stroke="#f4f3ec" stroke-width="1.5" />
+</svg>

@@ -1,0 +1,8 @@
+node_modules
+.next
+.commerce-state
+BroccoliDB
+BROCCOLIQUEUE
+.impeccable/review
+public
+package-lock.json
