@@ -14,15 +14,6 @@ import {
 
 export function CodeAppStore() {
   const [modalOpen, setModalOpen] = useState(false);
-  const [quickCopied, setQuickCopied] = useState(false);
-
-  const quickCommand = 'npx tsx src/index.ts --setup';
-
-  const handleQuickCopy = () => {
-    navigator.clipboard.writeText(quickCommand);
-    setQuickCopied(true);
-    setTimeout(() => setQuickCopied(false), 2200);
-  };
 
   return (
     <div className="heav3ns-experience code-appstore">
@@ -94,30 +85,31 @@ export function CodeAppStore() {
                 Your cockpit for the tight coding loop. Local-first AI agent for macOS.
               </p>
               <div className="store-app-author">
-                <span>By</span> <strong>CardSorting / HEAV3NS Media Lab</strong> • <span>Open Source (Apache 2.0)</span>
+                <span>By</span> <strong>CardSorting / HEAV3NS Media Lab</strong> • <span>Available on Gumroad</span>
               </div>
             </div>
           </div>
 
           {/* Action CTAs */}
           <div className="store-hero-card__actions">
-            <button
-              type="button"
+            <a
+              href="https://goldeneggie.gumroad.com/l/hkipiu"
+              target="_blank"
+              rel="noopener noreferrer"
               className="store-btn-primary"
-              onClick={() => setModalOpen(true)}
               id="get-app-button"
             >
               <span>GET</span>
-              <small>FREE DOWNLOAD</small>
-            </button>
+              <small>ON GUMROAD</small>
+            </a>
 
             <button
               type="button"
               className="store-btn-secondary"
-              onClick={handleQuickCopy}
-              aria-label="Copy terminal quickstart command"
+              onClick={() => setModalOpen(true)}
+              aria-label="View installation details and checksum"
             >
-              <code>{quickCopied ? '✓ COPIED TO CLIPBOARD' : `$ ${quickCommand}`}</code>
+              <code>INSTALL GUIDE & CHECKSUM</code>
             </button>
           </div>
         </section>
@@ -330,20 +322,25 @@ export function CodeAppStore() {
           <div className="store-footer-cta__icon">⚡</div>
           <h2 className="store-footer-cta__title">Start Flying with HEAV3NS-CODE</h2>
           <p className="store-footer-cta__sub">
-            Free and open-source under Apache 2.0. Run in your terminal or compile the native macOS AppKit client.
+            Download the native macOS disk image directly on Gumroad. Pre-compiled, self-contained, and ready to launch.
           </p>
           <div className="store-footer-cta__actions">
-            <button
-              type="button"
+            <a
+              href="https://goldeneggie.gumroad.com/l/hkipiu"
+              target="_blank"
+              rel="noopener noreferrer"
               className="store-btn-primary store-btn-primary--lg"
-              onClick={() => setModalOpen(true)}
             >
               <span>GET HEAV3NS-CODE</span>
-              <small>FREE & OPEN SOURCE</small>
+              <small>DOWNLOAD ON GUMROAD</small>
+            </a>
+            <button
+              type="button"
+              className="store-btn-ghost"
+              onClick={() => setModalOpen(true)}
+            >
+              INSTALLATION NOTES →
             </button>
-            <Link href="/" className="store-btn-ghost">
-              RETURN TO THE LAB →
-            </Link>
           </div>
           <p className="store-mandate-quote">
             “WE ARE ALL BENEATH THE HEAV3NS. KEEP BUILDING.”
