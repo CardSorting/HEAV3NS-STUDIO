@@ -2,9 +2,20 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "heav3ns-studio",
   "compatibility_date": "2026-10-04",
+  "workers_dev": true,
   "assets": {
     "directory": "./out",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "heav3ns.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.heav3ns.com",
+      "custom_domain": true
+    }
+  ]
 }
