@@ -27,4 +27,11 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     const res = await page.goto('/about');
     expect(res?.status()).toBe(200);
   });
+
+  test('code App Store page loads and displays hero card', async ({ page }) => {
+    const res = await page.goto('/code');
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('#app-title')).toContainText('HEAV3NS-CODE');
+    await expect(page.locator('#get-app-button')).toBeVisible();
+  });
 });

@@ -9,6 +9,7 @@ This repository contains the HEAV3NS website: a continuous interactive compositi
 - **Home** — the interactive artifact field at `/`.
 - **Broadcast** — the replayable horizon-acquisition score at `/broadcast`, with landscape, portrait, and unmarked views.
 - **Cinematics** — the films and visual records at `/cinematics`.
+- **HEAV3NS-CODE** — macOS App Store page and cockpit preview at `/code`.
 - **About** — the lab, its place, instruments, and ACI at `/about`.
 - **Manifesto** — the operating thesis and Mandate at `/manifesto`.
 - **Self-activation** — practical individual and collective ways to begin at `/self-activate`.
