@@ -9,20 +9,15 @@
     "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:commerce": "node --import tsx --test tests/commerce.test.ts",
-    "commerce:dev": "next dev --webpack -p 3000",
     "doctor": "node scripts/workspace.mjs doctor",
     "clean": "node scripts/workspace.mjs clean",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run test:commerce && npm run format:check",
-    "format": "prettier --write app/commerce src/commerce tests/commerce.test.ts tests/e2e scripts/workspace.mjs scripts/audit-assets.mjs scripts/check-commerce-postgres.mjs \"app/api/commerce/**/*.ts\" playwright.config.ts",
-    "format:check": "prettier --check app/commerce src/commerce tests/commerce.test.ts tests/e2e scripts/workspace.mjs scripts/audit-assets.mjs scripts/check-commerce-postgres.mjs \"app/api/commerce/**/*.ts\" playwright.config.ts",
-    "assets:audit": "node scripts/audit-assets.mjs",
-    "test:postgres": "node scripts/check-commerce-postgres.mjs"
+    "check": "npm run typecheck && npm run format:check",
+    "format": "prettier --write tests/e2e scripts/workspace.mjs scripts/audit-assets.mjs playwright.config.ts",
+    "format:check": "prettier --check tests/e2e scripts/workspace.mjs scripts/audit-assets.mjs playwright.config.ts",
+    "assets:audit": "node scripts/audit-assets.mjs"
   },
   "dependencies": {
-    "@noorm/broccolidb": "file:BroccoliDB",
-    "broccoli-queue": "file:BROCCOLIQUEUE",
     "next": "16.3.7",
     "react": "19.3.0",
     "react-dom": "19.3.0"

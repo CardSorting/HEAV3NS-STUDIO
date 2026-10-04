@@ -37,10 +37,6 @@ The lab may build, release, observe, learn, preserve, propagate, and commerciali
 
 The primary public description is “HEAV3NS is an experimental media lab.” Keep the Mandate language “BILLIONS. MUST. COMPUTE.” and “WE ARE ALL BENEATH THE HEAV3NS. KEEP BUILDING.” Self-activation asks people to imagine the next move and begin without waiting for permission; it does not dismiss mentors, institutions, communities, or facilitation.
 
-## Commerce workspace
-
-The lab site includes a catalog, CMS, durable anonymous carts, inventory, and manual-payment order requests. BroccoliDB and BROCCOLIQUEUE own local cart/outbox/worker state; a configurable Supabase PostgreSQL repository owns commercial records. The embedded queue requires a single long-lived Node process. Illustrative demo inventory is labeled; production products and payment-provider credentials are not inferred.
-
 ## Evidence on Hand
 
 This workspace contains a Next.js website with interactive home, About, Manifesto, and self-activation surfaces; authored source, technical notes, image artifacts, and a soundtrack. No canonical public repository URL, social account, or deployment URL is defined here, so public links to those destinations must not be invented.

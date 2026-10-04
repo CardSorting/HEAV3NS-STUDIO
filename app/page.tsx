@@ -118,7 +118,6 @@ function HomeExperience() {
         </div>
 
         <nav className="masthead__actions" aria-label="Main navigation">
-          <Link href="/commerce" className="masthead__nav-link">CATALOG</Link>
           <Link href="/cinematics" className="masthead__nav-link">CINEMATICS</Link>
           <Link
             href="/manifesto"

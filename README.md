@@ -6,9 +6,9 @@ This repository contains the HEAV3NS website: a continuous interactive compositi
 
 ## Explore the work
 
-- **Catalog & CMS** — storefront, carts, checkout, inventory, and publishing at `/commerce`. See [commerce setup and architecture](docs/COMMERCE.md).
 - **Home** — the interactive artifact field at `/`.
 - **Broadcast** — the replayable horizon-acquisition score at `/broadcast`, with landscape, portrait, and unmarked views.
+- **Cinematics** — the films and visual records at `/cinematics`.
 - **About** — the lab, its place, instruments, and ACI at `/about`.
 - **Manifesto** — the operating thesis and Mandate at `/manifesto`.
 - **Self-activation** — practical individual and collective ways to begin at `/self-activate`.
@@ -35,14 +35,11 @@ The code and its implementation history are part of the artifact. Inspect, repro
 Requires Node.js 22.12+ and npm. The workspace runs Next.js 16 and React 19.
 
 ```sh
-git clone --recurse-submodules https://github.com/CardSorting/HEAV3NS-STUDIO.git
+git clone https://github.com/CardSorting/HEAV3NS-STUDIO.git
 cd HEAV3NS-STUDIO
 npm ci
-npm exec -- tsc -p BROCCOLIQUEUE/tsconfig.json
 npm run dev
 ```
-
-BroccoliDB and BROCCOLIQUEUE are pinned Git submodules. For an existing clone, run `git submodule update --init --recursive` before installing dependencies. BroccoliDB includes its compiled distribution; the command above builds the queue from its pinned source using the workspace TypeScript compiler.
 
 The local site runs at `http://localhost:3000`.
 
@@ -54,10 +51,10 @@ npm run build
 npm run test:e2e
 ```
 
-The application uses Next.js App Router, React, and TypeScript. Commerce adds BroccoliDB and BROCCOLIQUEUE persistence, plus a configurable Supabase PostgreSQL repository. See `docs/COMMERCE.md` for setup and the single-process deployment contract.
+The application uses Next.js App Router, React, and TypeScript.
 
 For motion vocabulary, accessibility behavior, and deterministic MP4 export, see [HEAV3NS Motion System](docs/HEAV3NS-MOTION.md). Browser checks are in `scripts/check-home-motion.cjs`; they use an existing Playwright installation via `PLAYWRIGHT_MODULE` and a running local server via `BASE_URL`.
 
 ## Workspace maintenance
 
-`npm run doctor` inspects configuration and state locks without exposing secrets. `npm run assets:audit` reports media references without deleting files. `npm run clean -- --dry-run` previews generated-cache cleanup. See [workspace guide](docs/WORKSPACE.md) and [commerce audit](docs/COMMERCE-AUDIT.md).
+`npm run doctor` inspects configuration without exposing secrets. `npm run assets:audit` reports media references without deleting files. `npm run clean -- --dry-run` previews generated-cache cleanup. See [workspace guide](docs/WORKSPACE.md).

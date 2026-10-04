@@ -1,6 +1,0 @@
-[submodule "BroccoliDB"]
-	path = BroccoliDB
-	url = https://github.com/CardSorting/ABroccoliDB.git
-[submodule "BROCCOLIQUEUE"]
-	path = BROCCOLIQUEUE
-	url = https://github.com/CardSorting/BROCCOLIQUEUE.git

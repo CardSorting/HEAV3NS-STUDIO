@@ -31,8 +31,6 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules",
-    "BroccoliDB",
-    "BROCCOLIQUEUE"
+    "node_modules"
   ]
 }
