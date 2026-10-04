@@ -15,7 +15,9 @@
     "check": "npm run typecheck && npm run format:check",
     "format": "prettier --write tests/e2e scripts/workspace.mjs scripts/audit-assets.mjs playwright.config.ts",
     "format:check": "prettier --check tests/e2e scripts/workspace.mjs scripts/audit-assets.mjs playwright.config.ts",
-    "assets:audit": "node scripts/audit-assets.mjs"
+    "assets:audit": "node scripts/audit-assets.mjs",
+    "deploy:cf": "npm run build && wrangler deploy",
+    "deploy:vercel": "vercel --prod"
   },
   "dependencies": {
     "next": "16.3.7",
@@ -30,7 +32,8 @@
     "@types/react-dom": "^19.3.0",
     "prettier": "^3.9.9",
     "tsx": "^4.23.15",
-    "typescript": "5.6.3"
+    "typescript": "5.6.3",
+    "wrangler": "^4.147.0"
   },
   "engines": {
     "node": ">=22.12.0"
