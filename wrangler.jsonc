@@ -17,5 +17,11 @@
       "pattern": "www.heav3ns.com",
       "custom_domain": true
     }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "RELEASES_BUCKET",
+      "bucket_name": "heav3ns-releases"
+    }
   ]
 }
