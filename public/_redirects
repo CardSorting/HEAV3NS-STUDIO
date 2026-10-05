@@ -1,0 +1,6 @@
+# Cloudflare Pages / Workers Assets Redirect Rules
+/download https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg 302
+/download/dmg https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg 302
+/download/zip https://releases.heav3ns.com/HEAV3NS-CODE-v0.1.0-macOS-arm64.zip 302
+/code/download https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg 302
+/install /install.sh 302

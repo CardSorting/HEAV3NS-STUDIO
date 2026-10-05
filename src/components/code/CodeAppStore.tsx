@@ -1,11 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CodeGallery } from './CodeGallery';
 import { SpecialistViewer } from './SpecialistViewer';
 import { CodeInstallModal } from './CodeInstallModal';
+import { CodeSubNav } from './CodeSubNav';
+import { CodeToast, type ToastMessage } from './CodeToast';
+import { usePlatformDetection } from './usePlatformDetection';
 import {
   APP_SPECS,
   FLIGHT_BENCHMARKS,
@@ -14,6 +17,117 @@ import {
 
 export function CodeAppStore() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [showFloatingDock, setShowFloatingDock] = useState(false);
+  const [activeSection, setActiveSection] = useState('overview');
+  const [copiedTerminal, setCopiedTerminal] = useState(false);
+  const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const platform = usePlatformDetection();
+
+  const directDmgUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg';
+  const directZipUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-v0.1.0-macOS-arm64.zip';
+  const gumroadUrl = 'https://goldeneggie.gumroad.com/l/hkipiu';
+  const terminalCommand = 'curl -fsSL https://heav3ns.com/install.sh | bash';
+  const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
+
+  const copyTerminal = () => {
+    navigator.clipboard.writeText(terminalCommand);
+    setCopiedTerminal(true);
+    setToast({
+      id: Date.now().toString(),
+      icon: '📋',
+      message: 'Copied terminal installer: curl -fsSL https://heav3ns.com/install.sh | bash',
+    });
+    setTimeout(() => setCopiedTerminal(false), 2500);
+  };
+
+  const triggerDirectDownload = () => {
+    setToast({
+      id: Date.now().toString(),
+      icon: '⬇️',
+      message: `Initiating download: HEAV3NS-CODE-latest.dmg (${platform.architectureTag})`,
+    });
+    window.location.href = directDmgUrl;
+  };
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+      setActiveSection(id);
+    }
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowFloatingDock(window.scrollY > 450);
+    };
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || (e.target as HTMLElement)?.isContentEditable) {
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        setDropdownOpen(false);
+        setModalOpen(false);
+      } else if ((e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        copyTerminal();
+      } else if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        triggerDirectDownload();
+      } else if ((e.key === '?' || e.key === 'o' || e.key === 'O') && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        setModalOpen((prev) => !prev);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+
+    // IntersectionObserver to observe sections and update active sub-nav pill
+    const sectionIds = ['overview', 'showcase', 'changelog', 'specialists', 'architecture', 'specs', 'benchmarks'];
+    const observers: IntersectionObserver[] = [];
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: '-20% 0px -55% 0px',
+        threshold: 0,
+      }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    observers.push(observer);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+      observers.forEach((obs) => obs.disconnect());
+    };
+  }, [platform]);
 
   return (
     <div className="heav3ns-experience code-appstore">
@@ -46,6 +160,14 @@ export function CodeAppStore() {
         </nav>
       </header>
 
+      {/* Sticky Segmented Sub-Navigation Bar (Linear / Apple product pattern) */}
+      <CodeSubNav
+        activeSection={activeSection}
+        onSelectSection={scrollToSection}
+        onOpenModal={() => setModalOpen(true)}
+        platformLabel={platform.platformLabel}
+      />
+
       {/* Main App Store Surface */}
       <main id="store-main" className="store-body">
         {/* Breadcrumb Header */}
@@ -58,7 +180,7 @@ export function CodeAppStore() {
         </div>
 
         {/* Hero App Card */}
-        <section className="store-hero-card" aria-labelledby="app-title">
+        <section id="overview" className="store-hero-card" aria-labelledby="app-title">
           <div className="store-hero-card__main">
             <div className="store-app-icon-wrap">
               <Image
@@ -74,7 +196,10 @@ export function CodeAppStore() {
 
             <div className="store-hero-card__details">
               <div className="store-hero-card__tags">
-                <span className="store-pill store-pill--acid">LOCAL-FIRST</span>
+                <span className="store-pill store-pill--acid">
+                  ⚡ {platform.platformLabel.toUpperCase()}
+                </span>
+                <span className="store-pill">LOCAL-FIRST</span>
                 <span className="store-pill">NATIVE APPKIT</span>
                 <span className="store-pill">CLI COCKPIT</span>
               </div>
@@ -85,32 +210,169 @@ export function CodeAppStore() {
                 Your cockpit for the tight coding loop. Local-first AI agent for macOS.
               </p>
               <div className="store-app-author">
-                <span>By</span> <strong>CardSorting / HEAV3NS Media Lab</strong> • <span>Available on Gumroad</span>
+                <span>By</span> <strong>CardSorting / HEAV3NS Media Lab</strong> • <span>Direct Edge CDN & Gumroad</span>
               </div>
             </div>
           </div>
 
           {/* Action CTAs */}
           <div className="store-hero-card__actions">
-            <a
-              href="https://goldeneggie.gumroad.com/l/hkipiu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="store-btn-primary"
-              id="get-app-button"
-            >
-              <span>GET</span>
-              <small>ON GUMROAD</small>
-            </a>
+            <div className="store-split-btn-group" ref={dropdownRef}>
+              <a
+                href={directDmgUrl}
+                className="store-split-btn-primary"
+                id="get-app-button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  triggerDirectDownload();
+                }}
+              >
+                <span>{platform.primaryButtonLabel}</span>
+                <small>{platform.primaryButtonSubtext}</small>
+              </a>
+
+              <button
+                type="button"
+                className="store-split-btn-toggle"
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                aria-expanded={dropdownOpen}
+                aria-label="Select alternative download format or installation method"
+              >
+                <span style={{ transform: dropdownOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s ease' }}>
+                  ▼
+                </span>
+              </button>
+
+              {dropdownOpen && (
+                <div className="store-dropdown-menu" role="menu">
+                  <a
+                    href={directDmgUrl}
+                    className="store-dropdown-item"
+                    role="menuitem"
+                    onClick={() => {
+                      setDropdownOpen(false);
+                      triggerDirectDownload();
+                    }}
+                  >
+                    <div>
+                      <strong>🍏 Apple Silicon DMG</strong>
+                      <div className="store-dropdown-item-meta">M1 / M2 / M3 / M4 • Recommended</div>
+                    </div>
+                    <span className="store-dropdown-item-meta">~198 MB</span>
+                  </a>
+
+                  <a
+                    href={directZipUrl}
+                    className="store-dropdown-item"
+                    role="menuitem"
+                    onClick={() => {
+                      setDropdownOpen(false);
+                      setToast({
+                        id: Date.now().toString(),
+                        icon: '📦',
+                        message: 'Downloading standalone ZIP: HEAV3NS-CODE-v0.1.0-macOS-arm64.zip',
+                      });
+                    }}
+                  >
+                    <div>
+                      <strong>📦 Standalone ZIP</strong>
+                      <div className="store-dropdown-item-meta">Direct extraction • Zero mount</div>
+                    </div>
+                    <span className="store-dropdown-item-meta">~176 MB</span>
+                  </a>
+
+                  <div className="store-dropdown-divider" />
+
+                  <button
+                    type="button"
+                    className="store-dropdown-item"
+                    role="menuitem"
+                    onClick={() => {
+                      setDropdownOpen(false);
+                      copyTerminal();
+                    }}
+                  >
+                    <div>
+                      <strong>⌨️ Terminal One-Liner</strong>
+                      <div className="store-dropdown-item-meta">curl -fsSL https://heav3ns.com/install.sh | bash</div>
+                    </div>
+                    <span className="store-dropdown-item-meta">COPY [C]</span>
+                  </button>
+
+                  <a
+                    href={gumroadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="store-dropdown-item"
+                    role="menuitem"
+                    onClick={() => setDropdownOpen(false)}
+                  >
+                    <div>
+                      <strong>🛍️ Gumroad ($0+ PWYW)</strong>
+                      <div className="store-dropdown-item-meta">Backer updates & library receipt</div>
+                    </div>
+                    <span className="store-dropdown-item-meta">WEB</span>
+                  </a>
+
+                  <div className="store-dropdown-divider" />
+
+                  <button
+                    type="button"
+                    className="store-dropdown-item"
+                    role="menuitem"
+                    onClick={() => {
+                      setDropdownOpen(false);
+                      setModalOpen(true);
+                    }}
+                  >
+                    <div>
+                      <strong>🔑 Verify SHA-256 Checksum</strong>
+                      <div className="store-dropdown-item-meta">Fingerprint inspection & Gatekeeper command</div>
+                    </div>
+                    <span className="store-dropdown-item-meta">GUIDE [?]</span>
+                  </button>
+                </div>
+              )}
+            </div>
 
             <button
               type="button"
               className="store-btn-secondary"
               onClick={() => setModalOpen(true)}
-              aria-label="View installation details and checksum"
+              aria-label="View installation details, checksum, and alternate formats"
             >
-              <code>INSTALL GUIDE & CHECKSUM</code>
+              <code>OPTIONS & CHECKSUM <span className="store-kbd">?</span></code>
             </button>
+          </div>
+
+          {/* In-Hero Terminal Fast-Installer Pill (Mirroring Bun / Ghostty / Ollama) */}
+          <div className="store-hero-terminal">
+            <div className="store-hero-terminal__box">
+              <div className="store-hero-terminal__code-group">
+                <span className="store-hero-terminal__prompt">$</span>
+                <code className="store-hero-terminal__cmd">{terminalCommand}</code>
+              </div>
+              <button
+                type="button"
+                className={`store-hero-terminal__copy ${copiedTerminal ? 'is-copied' : ''}`}
+                onClick={copyTerminal}
+                title="Copy command to clipboard [Shortcut: C]"
+              >
+                {copiedTerminal ? '✓ COPIED' : (
+                  <>
+                    <span>COPY</span>
+                    <span className="store-kbd">C</span>
+                  </>
+                )}
+              </button>
+            </div>
+            <div className="store-hero-terminal__sub">
+              <span>⚡ 1-Line Automated Install to <code>/Applications</code></span>
+              <span className="sep">•</span>
+              <span>🛡️ Auto-Clears Gatekeeper</span>
+              <span className="sep">•</span>
+              <span>Universal macOS 14+</span>
+            </div>
           </div>
         </section>
 
@@ -158,10 +420,12 @@ export function CodeAppStore() {
         </section>
 
         {/* Interactive Screenshot Showcase */}
-        <CodeGallery />
+        <section id="showcase">
+          <CodeGallery />
+        </section>
 
         {/* What's New / Release Notes Section */}
-        <section className="store-whats-new" aria-labelledby="whats-new-title">
+        <section id="changelog" className="store-whats-new" aria-labelledby="whats-new-title">
           <div className="store-whats-new__header">
             <div>
               <span className="store-section-tag">VERSION HISTORY</span>
@@ -186,10 +450,12 @@ export function CodeAppStore() {
         </section>
 
         {/* AI Specialist Persona Simulator */}
-        <SpecialistViewer />
+        <section id="specialists">
+          <SpecialistViewer />
+        </section>
 
         {/* Core Pillars / Mission Profile */}
-        <section className="store-pillars" aria-labelledby="pillars-title">
+        <section id="architecture" className="store-pillars" aria-labelledby="pillars-title">
           <div className="store-pillars__header">
             <span className="store-section-tag">DESIGN THESIS & ARCHITECTURE</span>
             <h2 id="pillars-title" className="store-pillars__title">
@@ -237,65 +503,99 @@ export function CodeAppStore() {
         </section>
 
         {/* Specifications & Privacy Nutrition Label Grid */}
-        <div className="store-specs-privacy-grid">
-          {/* Specifications Table */}
-          <section className="store-specs" aria-labelledby="specs-title">
-            <span className="store-section-tag">SYSTEM REQUIREMENTS</span>
-            <h2 id="specs-title" className="store-specs__title">Information</h2>
-            <dl className="store-specs-list">
-              {APP_SPECS.map((spec, i) => (
-                <div key={i} className="store-spec-row">
-                  <dt className="store-spec-label">{spec.label}</dt>
-                  <dd className="store-spec-value">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+        <section id="specs">
+          <div className="store-specs-privacy-grid">
+            {/* Specifications Table */}
+            <div className="store-specs" aria-labelledby="specs-title">
+              <span className="store-section-tag">SYSTEM REQUIREMENTS</span>
+              <h2 id="specs-title" className="store-specs__title">Information</h2>
+              <dl className="store-specs-list">
+                {APP_SPECS.map((spec, i) => (
+                  <div key={i} className="store-spec-row">
+                    <dt className="store-spec-label">{spec.label}</dt>
+                    <dd className="store-spec-value">{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
-          {/* Privacy Nutrition Card */}
-          <section className="store-privacy-card" aria-labelledby="privacy-title">
-            <div className="store-privacy-header">
-              <span className="store-privacy-shield">🛡️</span>
-              <div>
-                <span className="store-section-tag">ZERO TELEMETRY</span>
-                <h2 id="privacy-title" className="store-privacy-title">App Privacy</h2>
+            {/* Privacy Nutrition Card */}
+            <div className="store-privacy-card" aria-labelledby="privacy-title">
+              <div className="store-privacy-header">
+                <span className="store-privacy-shield">🛡️</span>
+                <div>
+                  <span className="store-section-tag">ZERO TELEMETRY</span>
+                  <h2 id="privacy-title" className="store-privacy-title">App Privacy</h2>
+                </div>
+              </div>
+
+              <div className="store-nutrition-box">
+                <div className="nutrition-badge">DATA NOT COLLECTED</div>
+                <p className="nutrition-desc">
+                  The developer does not collect any personal data, source code, prompt contents, or usage analytics from this application.
+                </p>
+                <div className="nutrition-breakdown">
+                  <div className="nutrition-item">
+                    <span className="nutrition-check">✓</span>
+                    <div>
+                      <strong>Local State Only</strong>
+                      <p>Conversations, checkpoints, and files remain strictly on your local disk.</p>
+                    </div>
+                  </div>
+                  <div className="nutrition-item">
+                    <span className="nutrition-check">✓</span>
+                    <div>
+                      <strong>Direct Provider Calls</strong>
+                      <p>Model requests travel directly between your machine and your provider with zero intermediate proxies.</p>
+                    </div>
+                  </div>
+                  <div className="nutrition-item">
+                    <span className="nutrition-check">✓</span>
+                    <div>
+                      <strong>Encrypted Keychain Storage</strong>
+                      <p>API keys and credentials are saved inside Apple’s native macOS Keychain.</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="store-nutrition-box">
-              <div className="nutrition-badge">DATA NOT COLLECTED</div>
-              <p className="nutrition-desc">
-                The developer does not collect any personal data, source code, prompt contents, or usage analytics from this application.
+            {/* Gatekeeper Transparency & One-Click Clearance Banner */}
+            <div className="store-gatekeeper-banner">
+              <div className="store-gatekeeper-banner__header">
+                <div className="store-gatekeeper-banner__title">
+                  <span>🛡️</span>
+                  <span>macOS Gatekeeper First-Run Clearance</span>
+                </div>
+                <span className="store-badge store-badge--acid">SOVEREIGN BINARY</span>
+              </div>
+              <p className="store-gatekeeper-banner__desc">
+                HEAV3NS-CODE is an independently distributed, sovereign developer binary with zero cloud tracking daemons.
+                On macOS 14 & 15 Sequoia, if Gatekeeper shows an untrusted developer prompt on first launch, clear the quarantine attribute via Terminal or Control-Click → Open in Finder.
               </p>
-              <div className="nutrition-breakdown">
-                <div className="nutrition-item">
-                  <span className="nutrition-check">✓</span>
-                  <div>
-                    <strong>Local State Only</strong>
-                    <p>Conversations, checkpoints, and files remain strictly on your local disk.</p>
-                  </div>
-                </div>
-                <div className="nutrition-item">
-                  <span className="nutrition-check">✓</span>
-                  <div>
-                    <strong>Direct Provider Calls</strong>
-                    <p>Model requests travel directly between your machine and your provider with zero intermediate proxies.</p>
-                  </div>
-                </div>
-                <div className="nutrition-item">
-                  <span className="nutrition-check">✓</span>
-                  <div>
-                    <strong>Encrypted Keychain Storage</strong>
-                    <p>API keys and credentials are saved inside Apple’s native macOS Keychain.</p>
-                  </div>
-                </div>
+              <div className="store-gatekeeper-banner__action-box">
+                <code>{gatekeeperCommand}</code>
+                <button
+                  type="button"
+                  className="store-gatekeeper-banner__copy-btn"
+                  onClick={() => {
+                    navigator.clipboard.writeText(gatekeeperCommand);
+                    setToast({
+                      id: Date.now().toString(),
+                      icon: '🛡️',
+                      message: 'Copied Gatekeeper clearance command: xattr -cr /Applications/HEAV3NS-CODE.app',
+                    });
+                  }}
+                >
+                  COPY COMMAND
+                </button>
               </div>
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
 
         {/* Flight Benchmark Evidence Banner */}
-        <section className="store-benchmarks" aria-labelledby="benchmarks-title">
+        <section id="benchmarks" className="store-benchmarks" aria-labelledby="benchmarks-title">
           <div className="store-benchmarks__header">
             <span className="store-section-tag">VERIFIED MEASUREMENTS</span>
             <h2 id="benchmarks-title" className="store-benchmarks__title">
@@ -322,24 +622,26 @@ export function CodeAppStore() {
           <div className="store-footer-cta__icon">⚡</div>
           <h2 className="store-footer-cta__title">Start Flying with HEAV3NS-CODE</h2>
           <p className="store-footer-cta__sub">
-            Download the native macOS disk image directly on Gumroad. Pre-compiled, self-contained, and ready to launch.
+            Direct download the native macOS disk image, extract the standalone ZIP, or get it on Gumroad. Pre-compiled, self-contained, and ready to launch.
           </p>
           <div className="store-footer-cta__actions">
             <a
-              href="https://goldeneggie.gumroad.com/l/hkipiu"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={directDmgUrl}
               className="store-btn-primary store-btn-primary--lg"
+              onClick={(e) => {
+                e.preventDefault();
+                triggerDirectDownload();
+              }}
             >
-              <span>GET HEAV3NS-CODE</span>
-              <small>DOWNLOAD ON GUMROAD</small>
+              <span>DIRECT DOWNLOAD HEAV3NS-CODE</span>
+              <small>.DMG FOR macOS • {platform.architectureTag}</small>
             </a>
             <button
               type="button"
               className="store-btn-ghost"
               onClick={() => setModalOpen(true)}
             >
-              INSTALLATION NOTES →
+              INSTALL GUIDE & MIRRORS →
             </button>
           </div>
           <p className="store-mandate-quote">
@@ -347,6 +649,48 @@ export function CodeAppStore() {
           </p>
         </section>
       </main>
+
+      {/* Persistent Floating Quick-Download Dock */}
+      {showFloatingDock && (
+        <div className="store-floating-dock" role="complementary" aria-label="Quick download navigation">
+          <div className="store-dock-brand">
+            <Image
+              src="/images/code/app-icon.png"
+              alt="HEAV3NS-CODE icon"
+              width={32}
+              height={32}
+              className="store-dock-icon"
+            />
+            <div className="store-dock-info">
+              <span className="store-dock-name">HEAV3NS-CODE</span>
+              <span className="store-dock-tagline">macOS 14+ • {platform.architectureTag}</span>
+            </div>
+          </div>
+
+          <div className="store-dock-actions">
+            <a
+              href={directDmgUrl}
+              className="store-dock-btn-primary"
+              onClick={(e) => {
+                e.preventDefault();
+                triggerDirectDownload();
+              }}
+            >
+              <span>DOWNLOAD .DMG</span>
+            </a>
+            <button
+              type="button"
+              className="store-dock-btn-secondary"
+              onClick={() => setModalOpen(true)}
+            >
+              GUIDE
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Tactile Floating Toast Notification */}
+      <CodeToast toast={toast} onDismiss={() => setToast(null)} />
 
       {/* Interactive Install Modal */}
       <CodeInstallModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
