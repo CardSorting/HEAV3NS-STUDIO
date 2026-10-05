@@ -15,7 +15,7 @@ export function CodeInstallModal({ isOpen, onClose }: { isOpen: boolean; onClose
   };
 
   const gumroadUrl = 'https://goldeneggie.gumroad.com/l/hkipiu';
-  const dmgChecksum = '24c575bae40e0e724fcd664ee76d58c9d2bd5a06c36b03d1b559da2c5ebb252e';
+  const dmgChecksum = 'cf6337e6b73f900080b03fc02f6180177abbb88e5a4fb62b9ba4336d4e951012';
   const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
   const verifyCommand = 'shasum -a 256 ~/Downloads/HEAV3NS-CODE-v0.1.0-macOS-arm64.dmg';
 
