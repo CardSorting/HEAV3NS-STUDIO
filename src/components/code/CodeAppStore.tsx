@@ -8,6 +8,12 @@ import { SpecialistViewer } from './SpecialistViewer';
 import { CodeInstallModal, type TabKey } from './CodeInstallModal';
 import { CodeCommandPalette } from './CodeCommandPalette';
 import { CodeTelemetryModal } from './CodeTelemetryModal';
+import { CodeActivityTicker, type ActivityEvent } from './CodeActivityTicker';
+import { CodeMilestoneBanner } from './CodeMilestoneBanner';
+import { CodeMilestoneModal } from './CodeMilestoneModal';
+import { CodeGenesisPass } from './CodeGenesisPass';
+import { CodeSwarmRadar } from './CodeSwarmRadar';
+import { CodeFloatingDock } from './CodeFloatingDock';
 import { CodeSubNav } from './CodeSubNav';
 import { CodeToast, type ToastMessage } from './CodeToast';
 import { usePlatformDetection } from './usePlatformDetection';
@@ -22,6 +28,7 @@ export function CodeAppStore() {
   const [modalInitialTab, setModalInitialTab] = useState<TabKey>('direct');
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [telemetryModalOpen, setTelemetryModalOpen] = useState(false);
+  const [roadmapModalOpen, setRoadmapModalOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showFloatingDock, setShowFloatingDock] = useState(false);
   const [activeSection, setActiveSection] = useState('overview');
@@ -31,6 +38,18 @@ export function CodeAppStore() {
     activeInstallations: 89,
     totalInstalls: 1420,
     installerRuns: 341,
+    genesisRemaining: 1080,
+    activeCountries: 42,
+    milestones: {
+      currentTier: 2,
+      currentTierName: 'Sovereign Network Wave',
+      targetTotal: 2500,
+      progressPercent: 57,
+      waveProgressPercent: 57,
+      nextUnlock: 'v0.2.0 Multi-Pod Fleet Sync & Homebrew Tap Formula',
+      previousUnlock: 'Genesis Flight Runtime & Hardened Gatekeeper Clearance',
+    },
+    recentActivity: [] as ActivityEvent[],
   });
 
   useEffect(() => {
@@ -42,6 +61,18 @@ export function CodeAppStore() {
             activeInstallations: data.activeInstallations,
             totalInstalls: data.totalInstalls || 1420,
             installerRuns: data.installerRuns || 341,
+            genesisRemaining: data.genesisRemaining || 1080,
+            activeCountries: data.activeCountries || 42,
+            milestones: data.milestones || {
+              currentTier: 2,
+              currentTierName: 'Sovereign Network Wave',
+              targetTotal: 2500,
+              progressPercent: Math.round(((data.totalInstalls || 1420) / 2500) * 100),
+              waveProgressPercent: 57,
+              nextUnlock: 'v0.2.0 Multi-Pod Fleet Sync & Homebrew Tap Formula',
+              previousUnlock: 'Genesis Flight Runtime & Hardened Gatekeeper Clearance',
+            },
+            recentActivity: data.recentActivity || [],
           });
         }
       })
@@ -115,6 +146,7 @@ export function CodeAppStore() {
         setModalOpen(false);
         setCommandPaletteOpen(false);
         setTelemetryModalOpen(false);
+        setRoadmapModalOpen(false);
       } else if ((e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
         copyTerminal();
@@ -127,6 +159,9 @@ export function CodeAppStore() {
       } else if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
         setTelemetryModalOpen((prev) => !prev);
+      } else if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        setRoadmapModalOpen((prev) => !prev);
       }
     };
 
@@ -205,7 +240,9 @@ export function CodeAppStore() {
         onOpenModal={() => openInstallModalWithTab('direct')}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         onOpenTelemetry={() => setTelemetryModalOpen(true)}
+        onOpenRoadmap={() => setRoadmapModalOpen(true)}
         activeNodesCount={stats.activeInstallations}
+        progressPercent={stats.milestones.progressPercent}
         platformLabel={platform.platformLabel}
       />
 
@@ -219,6 +256,14 @@ export function CodeAppStore() {
           <span>›</span>
           <span className="store-breadcrumbs__active">HEAV3NS-CODE</span>
         </div>
+
+        {/* Real-time Global Node Propagation Feed */}
+        {stats.recentActivity && stats.recentActivity.length > 0 && (
+          <CodeActivityTicker
+            events={stats.recentActivity}
+            onOpenTelemetry={() => setTelemetryModalOpen(true)}
+          />
+        )}
 
         {/* Hero App Card */}
         <section id="overview" className="store-hero-card" aria-labelledby="app-title">
@@ -479,6 +524,25 @@ export function CodeAppStore() {
           </div>
         </section>
 
+        {/* Curatory Community Adoption Milestone Progress Banner & Genesis Operator Slip */}
+        <section id="milestones">
+          <CodeMilestoneBanner
+            totalInstalls={stats.totalInstalls}
+            genesisRemaining={stats.genesisRemaining}
+            milestones={stats.milestones}
+            onOpenRoadmap={() => setRoadmapModalOpen(true)}
+          />
+
+          <CodeGenesisPass
+            totalInstalls={stats.totalInstalls}
+            genesisRemaining={stats.genesisRemaining}
+            onDownloadDmg={triggerDirectDownload}
+            onCopyTerminal={copyTerminal}
+            onOpenTelemetry={() => setTelemetryModalOpen(true)}
+            onOpenRoadmap={() => setRoadmapModalOpen(true)}
+          />
+        </section>
+
         {/* Interactive Screenshot Showcase */}
         <section id="showcase">
           <CodeGallery />
@@ -651,6 +715,12 @@ export function CodeAppStore() {
                 </button>
               </div>
             </div>
+
+            {/* Live Sovereign Swarm Radar & Anycast Nodes */}
+            <CodeSwarmRadar
+              events={stats.recentActivity}
+              activeCount={stats.activeInstallations}
+            />
           </div>
         </section>
 
@@ -766,14 +836,36 @@ export function CodeAppStore() {
         initialStats={stats}
       />
 
+      {/* Community Milestones & Roadmap Unlock Modal */}
+      <CodeMilestoneModal
+        isOpen={roadmapModalOpen}
+        onClose={() => setRoadmapModalOpen(false)}
+        totalInstalls={stats.totalInstalls}
+        genesisRemaining={stats.genesisRemaining}
+      />
+
       {/* Spotlight Command Palette (⌘K) */}
       <CodeCommandPalette
         isOpen={commandPaletteOpen}
         onClose={() => setCommandPaletteOpen(false)}
         onOpenInstallModal={(tab) => openInstallModalWithTab(tab as TabKey)}
         onOpenTelemetryModal={() => setTelemetryModalOpen(true)}
+        onOpenRoadmapModal={() => setRoadmapModalOpen(true)}
         onScrollToSection={scrollToSection}
         onCopyTerminal={copyTerminal}
+        onDownloadDmg={triggerDirectDownload}
+      />
+
+      {/* Ergonomic Floating Action Dock */}
+      <CodeFloatingDock
+        activeCount={stats.activeInstallations}
+        totalInstalls={stats.totalInstalls}
+        progressPercent={stats.milestones.progressPercent}
+        onOpenTelemetry={() => setTelemetryModalOpen(true)}
+        onOpenRoadmap={() => setRoadmapModalOpen(true)}
+        onOpenGenesisPass={() => scrollToSection('milestones')}
+        onCopyTerminal={copyTerminal}
+        onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         onDownloadDmg={triggerDirectDownload}
       />
     </div>

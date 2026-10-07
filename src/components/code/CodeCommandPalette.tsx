@@ -17,6 +17,7 @@ interface CodeCommandPaletteProps {
   onClose: () => void;
   onOpenInstallModal: (tab?: string) => void;
   onOpenTelemetryModal: () => void;
+  onOpenRoadmapModal?: () => void;
   onScrollToSection: (id: string) => void;
   onCopyTerminal: () => void;
   onDownloadDmg: () => void;
@@ -27,6 +28,7 @@ export function CodeCommandPalette({
   onClose,
   onOpenInstallModal,
   onOpenTelemetryModal,
+  onOpenRoadmapModal,
   onScrollToSection,
   onCopyTerminal,
   onDownloadDmg,
@@ -110,6 +112,30 @@ export function CodeCommandPalette({
         },
       },
       {
+        id: 'community-roadmap',
+        category: 'Telemetry & Privacy',
+        label: 'Community Milestones & Sovereign Roadmap',
+        description: 'Tier 2 unlock progress, remaining Genesis spots, and feature unlocks',
+        icon: '🏆',
+        shortcut: 'M',
+        action: () => {
+          onClose();
+          onOpenRoadmapModal?.();
+        },
+      },
+      {
+        id: 'claim-genesis',
+        category: 'Actions',
+        label: 'Claim Genesis Cockpit Allocation Pass',
+        description: 'Reserve next available operator seat with permanent local privileges',
+        icon: '🎟️',
+        shortcut: 'P',
+        action: () => {
+          onClose();
+          onOpenRoadmapModal?.();
+        },
+      },
+      {
         id: 'nav-overview',
         category: 'Navigation',
         label: 'Jump to Overview',
@@ -118,6 +144,17 @@ export function CodeCommandPalette({
         action: () => {
           onClose();
           onScrollToSection('overview');
+        },
+      },
+      {
+        id: 'nav-milestones',
+        category: 'Navigation',
+        label: 'Jump to Community Milestones & Swarm',
+        description: 'Live wave progress, seat allocation, and feature unlocks',
+        icon: '⚡',
+        action: () => {
+          onClose();
+          onScrollToSection('milestones');
         },
       },
       {

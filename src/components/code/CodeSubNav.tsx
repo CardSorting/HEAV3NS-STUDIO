@@ -11,6 +11,7 @@ interface NavSection {
 
 const SECTIONS: NavSection[] = [
   { id: 'overview', label: 'OVERVIEW' },
+  { id: 'milestones', label: 'MILESTONES', badge: '57%' },
   { id: 'showcase', label: 'INTERFACE' },
   { id: 'changelog', label: "WHAT'S NEW", badge: 'v0.1.0' },
   { id: 'specialists', label: 'SPECIALISTS' },
@@ -25,7 +26,9 @@ interface CodeSubNavProps {
   onOpenModal: () => void;
   onOpenCommandPalette?: () => void;
   onOpenTelemetry?: () => void;
+  onOpenRoadmap?: () => void;
   activeNodesCount?: number;
+  progressPercent?: number;
   platformLabel?: string;
 }
 
@@ -35,7 +38,9 @@ export function CodeSubNav({
   onOpenModal,
   onOpenCommandPalette,
   onOpenTelemetry,
+  onOpenRoadmap,
   activeNodesCount = 89,
+  progressPercent = 57,
   platformLabel = 'Apple Silicon',
 }: CodeSubNavProps) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -87,10 +92,22 @@ export function CodeSubNav({
               type="button"
               className="store-subnav__live-pill"
               onClick={onOpenTelemetry}
-              title="Inspect Sovereign Network & Active Nodes"
+              title="Inspect Sovereign Network & Active Nodes [Shortcut: T]"
             >
               <span className="status-dot status-dot--acid" />
               <span>{activeNodesCount} NODES</span>
+            </button>
+          )}
+
+          {onOpenRoadmap && (
+            <button
+              type="button"
+              className="store-subnav__wave-pill"
+              onClick={onOpenRoadmap}
+              title="View Tier 2 Community Roadmap & Unlocks [Shortcut: M]"
+            >
+              <span className="store-wave-dot">⚡</span>
+              <span>WAVE 2 ({progressPercent}%)</span>
             </button>
           )}
         </div>
