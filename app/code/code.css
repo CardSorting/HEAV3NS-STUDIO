@@ -4725,3 +4725,540 @@
   font-size: 10px;
 }
 
+/* ==========================================================================
+   HEAV3NS // FLIGHT FORCE — Flight Deck Manifest Styling
+   ========================================================================== */
+
+.flight-manifest {
+  position: relative;
+  margin-top: 80px;
+  margin-bottom: 80px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(14, 16, 12, 0.85) 0%, rgba(7, 8, 7, 0.95) 100%);
+  border: 1px solid var(--line-subtle);
+  box-shadow: 
+    0 24px 64px rgba(0, 0, 0, 0.7),
+    0 0 1px 1px rgba(203, 255, 24, 0.12),
+    inset 0 1px 0 rgba(244, 243, 236, 0.08);
+  overflow: hidden;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.flight-manifest__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.flight-manifest__scanline {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(244, 243, 236, 0.015) 0px,
+    rgba(244, 243, 236, 0.015) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.8;
+}
+
+.flight-manifest__radial-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(203, 255, 24, 0.08) 0%, rgba(0, 240, 255, 0.03) 40%, transparent 70%);
+}
+
+.flight-manifest__container {
+  position: relative;
+  z-index: 1;
+  padding: 48px;
+}
+
+.flight-manifest__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line-subtle);
+  margin-bottom: 36px;
+}
+
+.flight-manifest__registry {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.flight-manifest__serial {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--ash);
+  text-transform: uppercase;
+}
+
+.flight-manifest__badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.flight-manifest__hero {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.flight-manifest__kicker {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--ash);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.flight-manifest__title {
+  font-family: var(--display);
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--bone);
+  line-height: 1.05;
+  margin: 0 0 16px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.flight-manifest__title-accent {
+  color: var(--acid);
+  text-shadow: 0 0 30px var(--acid-glow);
+}
+
+.flight-manifest__operation-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(203, 255, 24, 0.08);
+  border: 1px solid rgba(203, 255, 24, 0.3);
+  padding: 8px 20px;
+  border-radius: 999px;
+  box-shadow: 0 0 20px rgba(203, 255, 24, 0.1);
+}
+
+.flight-manifest__op-icon {
+  font-size: 14px;
+  color: var(--acid);
+}
+
+.flight-manifest__op-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--acid);
+  text-transform: uppercase;
+}
+
+.flight-manifest__body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto 48px;
+}
+
+.flight-manifest__card {
+  background: rgba(20, 22, 18, 0.65);
+  border: 1px solid var(--line-subtle);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flight-manifest__card:hover {
+  border-color: rgba(203, 255, 24, 0.25);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+.flight-manifest__card-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.flight-manifest__ch-num {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--acid);
+  opacity: 0.7;
+}
+
+.flight-manifest__statement {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bone);
+  margin: 0;
+}
+
+.flight-manifest__statement--warning {
+  color: #ff9900;
+  text-shadow: 0 0 18px rgba(255, 153, 0, 0.3);
+}
+
+.flight-manifest__statement--highlight {
+  color: var(--cyan, #00f0ff);
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+}
+
+.flight-manifest__prose p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--silver-light);
+  margin: 0 0 8px;
+}
+
+.flight-manifest__lead {
+  font-size: 18px !important;
+  font-weight: 500;
+  color: var(--bone) !important;
+}
+
+.flight-manifest__pivot {
+  font-family: var(--mono);
+  font-size: 14px !important;
+  color: var(--ash) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 14px !important;
+}
+
+.flight-manifest__stanzas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.flight-manifest__stanza-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--silver);
+}
+
+.flight-manifest__bullet {
+  color: #ff9900;
+}
+
+.flight-manifest__refusal {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bone);
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-subtle);
+}
+
+.flight-manifest__negations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.negation-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 31, 125, 0.08);
+  border: 1px solid rgba(255, 31, 125, 0.25);
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: #ff99bb;
+}
+
+.negation-icon {
+  color: var(--pink);
+  font-weight: bold;
+}
+
+/* Triad Cards */
+.flight-manifest__triad {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.triad-card {
+  background: linear-gradient(180deg, rgba(22, 26, 20, 0.7) 0%, rgba(14, 16, 12, 0.8) 100%);
+  border: 1px solid var(--line-subtle);
+  border-radius: 18px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+.triad-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+.triad-card--cockpit::before {
+  background: var(--acid);
+  box-shadow: 0 0 12px var(--acid-glow);
+}
+
+.triad-card--clearance::before {
+  background: var(--cyan, #00f0ff);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+}
+
+.triad-card--sovereignty::before {
+  background: var(--pink);
+  box-shadow: 0 0 12px var(--pink-glow);
+}
+
+.triad-card__tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--ash);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.triad-card__title {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bone);
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.triad-card__desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--silver);
+  margin: 0;
+}
+
+/* Call to Arms */
+.flight-manifest__call-to-arms {
+  background: radial-gradient(circle at 50% 0%, rgba(203, 255, 24, 0.06) 0%, rgba(14, 16, 12, 0.8) 70%);
+  border: 1px solid rgba(203, 255, 24, 0.2);
+  border-radius: 24px;
+  padding: 36px 32px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.flight-manifest__battle-cry {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--silver-light);
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+
+.flight-manifest__imperatives {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.imperative-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(203, 255, 24, 0.1);
+  border: 1px solid var(--acid);
+  padding: 10px 22px;
+  border-radius: 999px;
+  box-shadow: 0 0 16px rgba(203, 255, 24, 0.15);
+}
+
+.imperative-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--acid);
+  box-shadow: 0 0 8px var(--acid-glow);
+}
+
+.imperative-text {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--bone);
+  text-transform: uppercase;
+}
+
+.flight-manifest__sky-proclamation {
+  padding-top: 20px;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.flight-manifest__altar-dismissal {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--ash);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.flight-manifest__sky-verdict {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--acid);
+  text-shadow: 0 0 24px var(--acid-glow);
+  margin: 0;
+}
+
+/* Signoff */
+.flight-manifest__signoff {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px 32px;
+  background: rgba(10, 12, 9, 0.7);
+  border: 1px solid var(--line-subtle);
+  border-radius: 18px;
+}
+
+.signoff-mantra {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mantra-line--primary {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--bone);
+  text-transform: uppercase;
+}
+
+.mantra-line--secondary {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--ash);
+  text-transform: uppercase;
+}
+
+.signoff-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--cyan, #00f0ff);
+  text-transform: uppercase;
+}
+
+.status-radar-beacon {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cyan, #00f0ff);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+  animation: pulse-beacon 2s infinite ease-in-out;
+}
+
+@keyframes pulse-beacon {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+.flight-manifest__actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.manifest-action-btn {
+  box-shadow: 0 8px 24px rgba(203, 255, 24, 0.25) !important;
+}
+
+.manifest-copy-btn,
+.manifest-radar-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 768px) {
+  .flight-manifest__container {
+    padding: 28px 20px;
+  }
+  .flight-manifest__card {
+    padding: 24px 20px;
+  }
+  .flight-manifest__signoff {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .flight-manifest__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .flight-manifest__actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+

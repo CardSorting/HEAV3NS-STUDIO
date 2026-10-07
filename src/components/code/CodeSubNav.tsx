@@ -19,6 +19,7 @@ const SECTIONS: NavSection[] = [
   { id: 'architecture', label: 'ARCHITECTURE' },
   { id: 'specs', label: 'SPECS & PRIVACY' },
   { id: 'benchmarks', label: 'BENCHMARKS' },
+  { id: 'flight-deck', label: 'FLIGHT DECK', badge: 'MANIFEST' },
 ];
 
 interface CodeSubNavProps {

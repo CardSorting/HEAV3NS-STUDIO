@@ -15,6 +15,7 @@ import { CodeGenesisPass } from './CodeGenesisPass';
 import { CodeSwarmRadar } from './CodeSwarmRadar';
 import { CodeFloatingDock } from './CodeFloatingDock';
 import { CodeSubNav } from './CodeSubNav';
+import { CodeFlightManifest } from './CodeFlightManifest';
 import { CodeToast, type ToastMessage } from './CodeToast';
 import { usePlatformDetection } from './usePlatformDetection';
 import {
@@ -170,7 +171,7 @@ export function CodeAppStore() {
     window.addEventListener('keydown', handleKeyDown);
 
     // IntersectionObserver to observe sections and update active sub-nav pill
-    const sectionIds = ['overview', 'showcase', 'changelog', 'specialists', 'architecture', 'specs', 'benchmarks'];
+    const sectionIds = ['overview', 'milestones', 'swarm-radar', 'showcase', 'changelog', 'specialists', 'architecture', 'specs', 'benchmarks', 'flight-deck'];
     const observers: IntersectionObserver[] = [];
 
     const observer = new IntersectionObserver(
@@ -751,6 +752,25 @@ export function CodeAppStore() {
             ))}
           </div>
         </section>
+
+        {/* Flight Deck Manifest */}
+        <CodeFlightManifest
+          onActivateNode={() => {
+            setModalInitialTab('direct');
+            setModalOpen(true);
+          }}
+          onScrollToRadar={() => {
+            const el = document.getElementById('swarm-radar');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }}
+          onShowToast={(msg) => {
+            setToast({
+              id: Date.now().toString(),
+              icon: '⚡',
+              message: msg,
+            });
+          }}
+        />
 
         {/* Final Download Call to Action */}
         <section className="store-footer-cta">
