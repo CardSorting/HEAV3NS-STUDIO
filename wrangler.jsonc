@@ -1,12 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "heav3ns-studio",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-10-04",
   "workers_dev": true,
   "assets": {
     "directory": "./out",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS"
   },
   "routes": [
     {
@@ -22,6 +24,12 @@
     {
       "binding": "RELEASES_BUCKET",
       "bucket_name": "heav3ns-releases"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "INSTALL_METRICS_KV",
+      "id": "1fe1c379d253401a8e98cca53b2d2635"
     }
   ]
 }

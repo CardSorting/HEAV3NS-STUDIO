@@ -27,7 +27,7 @@ export function CodeInstallModal({ isOpen, onClose }: { isOpen: boolean; onClose
   const directZipUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-v0.1.0-macOS-arm64.zip';
   const gumroadUrl = 'https://goldeneggie.gumroad.com/l/hkipiu';
   const terminalCommand = 'curl -fsSL https://heav3ns.com/install.sh | bash';
-  const dmgChecksum = 'cf6337e6b73f900080b03fc02f6180177abbb88e5a4fb62b9ba4336d4e951012';
+  const dmgChecksum = '75eee63a9e309a5cb325a38c2c7bcdf21eb33ac3923751b2ab0db46a0650d7c7';
   const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
   const verifyCommand = 'shasum -a 256 ~/Downloads/HEAV3NS-CODE-latest.dmg';
   const oneLineVerifyCommand = `echo "${dmgChecksum}  $HOME/Downloads/HEAV3NS-CODE-latest.dmg" | shasum -a 256 --check`;
@@ -145,7 +145,7 @@ export function CodeInstallModal({ isOpen, onClose }: { isOpen: boolean; onClose
                     <span>Download Apple Silicon DMG</span>
                   </div>
                   <small style={{ fontSize: '0.75rem', opacity: 0.85, fontWeight: 500, fontFamily: 'var(--mono)' }}>
-                    HEAV3NS-CODE-latest.dmg • ~198 MB
+                    HEAV3NS-CODE-latest.dmg • ~73 MB
                   </small>
                 </a>
 
@@ -171,7 +171,7 @@ export function CodeInstallModal({ isOpen, onClose }: { isOpen: boolean; onClose
                     <span>Download Standalone ZIP</span>
                   </div>
                   <small style={{ fontSize: '0.75rem', color: 'var(--silver)', fontWeight: 500, fontFamily: 'var(--mono)' }}>
-                    HEAV3NS-CODE-v0.1.0-macOS-arm64.zip • ~176 MB
+                    HEAV3NS-CODE-v0.1.0-macOS-arm64.zip • ~53 MB
                   </small>
                 </a>
               </div>

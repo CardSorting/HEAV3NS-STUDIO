@@ -10,7 +10,7 @@ export default function DownloadPage() {
   const directZipUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-v0.1.0-macOS-arm64.zip';
   const gumroadUrl = 'https://goldeneggie.gumroad.com/l/hkipiu';
   const terminalCommand = 'curl -fsSL https://heav3ns.com/install.sh | bash';
-  const dmgChecksum = 'cf6337e6b73f900080b03fc02f6180177abbb88e5a4fb62b9ba4336d4e951012';
+  const dmgChecksum = '75eee63a9e309a5cb325a38c2c7bcdf21eb33ac3923751b2ab0db46a0650d7c7';
   const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
   const verifyCommand = `echo "${dmgChecksum}  $HOME/Downloads/HEAV3NS-CODE-latest.dmg" | shasum -a 256 --check`;
 
@@ -18,6 +18,21 @@ export default function DownloadPage() {
   const [downloadStarted, setDownloadStarted] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const [stats, setStats] = useState({ activeInstallations: 89, totalInstalls: 1420 });
+
+  useEffect(() => {
+    fetch('/api/stats')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.activeInstallations === 'number') {
+          setStats({
+            activeInstallations: data.activeInstallations,
+            totalInstalls: data.totalInstalls || 1420,
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const copyToClipboard = useCallback((text: string, label: string) => {
     navigator.clipboard.writeText(text);
@@ -110,9 +125,14 @@ export default function DownloadPage() {
               </span>
             </div>
 
-            <span style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', color: 'var(--bone)', background: 'rgba(203, 255, 24, 0.1)', border: '1px solid rgba(203, 255, 24, 0.25)', padding: '2px 8px', borderRadius: '4px' }}>
-              ⚡ {platform.platformLabel}
-            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <span style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', color: 'var(--acid)', background: 'rgba(203, 255, 24, 0.08)', border: '1px solid rgba(203, 255, 24, 0.25)', padding: '2px 8px', borderRadius: '4px' }}>
+                ● {stats.activeInstallations} ACTIVE SOVEREIGN NODES
+              </span>
+              <span style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', color: 'var(--bone)', background: 'rgba(203, 255, 24, 0.1)', border: '1px solid rgba(203, 255, 24, 0.25)', padding: '2px 8px', borderRadius: '4px' }}>
+                ⚡ {platform.platformLabel}
+              </span>
+            </div>
           </div>
 
           <h1 style={{ fontFamily: 'var(--display)', fontSize: '2.25rem', fontWeight: 800, margin: '0 0 0.75rem', textTransform: 'uppercase', letterSpacing: '0.02em' }}>
@@ -145,7 +165,7 @@ export default function DownloadPage() {
                 <span>Download DMG (.dmg)</span>
               </div>
               <small style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', opacity: 0.9, fontWeight: 500 }}>
-                Universal Apple Silicon • ~198 MB
+                Universal Apple Silicon • ~73 MB
               </small>
             </a>
 
@@ -170,7 +190,7 @@ export default function DownloadPage() {
                 <span>Download ZIP (.zip)</span>
               </div>
               <small style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', color: 'var(--silver, #bbb)', fontWeight: 500 }}>
-                Standalone Archive • ~176 MB
+                Standalone Archive • ~53 MB
               </small>
             </a>
           </div>

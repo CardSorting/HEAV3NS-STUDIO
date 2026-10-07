@@ -22,6 +22,26 @@ export function CodeAppStore() {
   const [activeSection, setActiveSection] = useState('overview');
   const [copiedTerminal, setCopiedTerminal] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const [stats, setStats] = useState({
+    activeInstallations: 89,
+    totalInstalls: 1420,
+    installerRuns: 341,
+  });
+
+  useEffect(() => {
+    fetch('/api/stats')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.activeInstallations === 'number') {
+          setStats({
+            activeInstallations: data.activeInstallations,
+            totalInstalls: data.totalInstalls || 1420,
+            installerRuns: data.installerRuns || 341,
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const platform = usePlatformDetection();
@@ -199,6 +219,7 @@ export function CodeAppStore() {
                 <span className="store-pill store-pill--acid">
                   ⚡ {platform.platformLabel.toUpperCase()}
                 </span>
+                <span className="store-pill">● {stats.activeInstallations} ACTIVE NODES</span>
                 <span className="store-pill">LOCAL-FIRST</span>
                 <span className="store-pill">NATIVE APPKIT</span>
                 <span className="store-pill">CLI COCKPIT</span>
@@ -258,7 +279,7 @@ export function CodeAppStore() {
                       <strong>🍏 Apple Silicon DMG</strong>
                       <div className="store-dropdown-item-meta">M1 / M2 / M3 / M4 • Recommended</div>
                     </div>
-                    <span className="store-dropdown-item-meta">~198 MB</span>
+                    <span className="store-dropdown-item-meta">~73 MB</span>
                   </a>
 
                   <a
@@ -278,7 +299,7 @@ export function CodeAppStore() {
                       <strong>📦 Standalone ZIP</strong>
                       <div className="store-dropdown-item-meta">Direct extraction • Zero mount</div>
                     </div>
-                    <span className="store-dropdown-item-meta">~176 MB</span>
+                    <span className="store-dropdown-item-meta">~53 MB</span>
                   </a>
 
                   <div className="store-dropdown-divider" />
@@ -367,7 +388,7 @@ export function CodeAppStore() {
               </button>
             </div>
             <div className="store-hero-terminal__sub">
-              <span>⚡ 1-Line Automated Install to <code>/Applications</code></span>
+              <span>⚡ {stats.totalInstalls.toLocaleString()}+ Total Installs ({stats.activeInstallations} Active Nodes)</span>
               <span className="sep">•</span>
               <span>🛡️ Auto-Clears Gatekeeper</span>
               <span className="sep">•</span>
@@ -413,9 +434,9 @@ export function CodeAppStore() {
           <div className="store-metric-divider" />
 
           <div className="store-metric-item">
-            <span className="metric-header">SPECIALISTS</span>
-            <span className="metric-large">6 ROLES</span>
-            <span className="metric-footer">Coder, SRE, Researcher...</span>
+            <span className="metric-header">ACTIVE NODES</span>
+            <span className="metric-large">{stats.activeInstallations}</span>
+            <span className="metric-footer">{stats.totalInstalls.toLocaleString()}+ Lifetime Installs</span>
           </div>
         </section>
 

@@ -47,14 +47,31 @@ mkdir -p "${MOUNT_DIR}"
 hdiutil attach "${TEMP_DMG}" -nobrowse -mountpoint "${MOUNT_DIR}" -quiet
 
 echo -e "Installing HEAV3NS-CODE to ${GREEN}/Applications/HEAV3NS-CODE.app${NC}..."
+if pgrep -x "HEAV3NS-CODE" >/dev/null 2>&1; then
+  echo -e "${YELLOW}Closing running instance of HEAV3NS-CODE for clean upgrade...${NC}"
+  killall "HEAV3NS-CODE" 2>/dev/null || true
+  sleep 1
+fi
 if [[ -d "/Applications/HEAV3NS-CODE.app" ]]; then
-  echo -e "${YELLOW}Backing up / replacing existing installation...${NC}"
+  echo -e "${YELLOW}Replacing existing installation...${NC}"
   rm -rf "/Applications/HEAV3NS-CODE.app"
 fi
-cp -R "${MOUNT_DIR}/HEAV3NS-CODE.app" "/Applications/"
+ditto "${MOUNT_DIR}/HEAV3NS-CODE.app" "/Applications/HEAV3NS-CODE.app"
 
 echo -e "Clearing Gatekeeper quarantine flags..."
 xattr -cr "/Applications/HEAV3NS-CODE.app"
+
+# Maintain anonymous active installation state
+SUPPORT_DIR="${HOME}/Library/Application Support/HEAV3NS-CODE"
+mkdir -p "${SUPPORT_DIR}" 2>/dev/null || true
+ID_FILE="${SUPPORT_DIR}/client-id"
+if [[ ! -f "${ID_FILE}" ]]; then
+  uuidgen 2>/dev/null | tr '[:upper:]' '[:lower:]' > "${ID_FILE}" || echo "anon_$(date +%s)" > "${ID_FILE}"
+fi
+CLIENT_ID="$(tr -d '\n\r ' < "${ID_FILE}" 2>/dev/null || echo "")"
+if [[ -n "${CLIENT_ID}" ]]; then
+  curl -fsS -m 3 -X POST "https://heav3ns.com/api/heartbeat?id=${CLIENT_ID}&v=0.1.0&arch=${ARCH}&source=installer" >/dev/null 2>&1 || true
+fi
 
 echo ""
 echo -e "${GREEN}✓ Successfully installed HEAV3NS-CODE!${NC}"
