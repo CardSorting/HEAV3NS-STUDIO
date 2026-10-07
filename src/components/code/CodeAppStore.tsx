@@ -543,6 +543,17 @@ export function CodeAppStore() {
           />
         </section>
 
+        {/* Full-Width Cinematic Global Sovereign Swarm Radar & Adoption Curve */}
+        <section id="swarm-radar" aria-label="Global Sovereign Swarm Radar & Adoption Curve">
+          <CodeSwarmRadar
+            events={stats.recentActivity}
+            activeCount={stats.activeInstallations}
+            totalInstalls={stats.totalInstalls}
+            genesisRemaining={stats.genesisRemaining}
+            isCinematic={true}
+          />
+        </section>
+
         {/* Interactive Screenshot Showcase */}
         <section id="showcase">
           <CodeGallery />
@@ -715,12 +726,6 @@ export function CodeAppStore() {
                 </button>
               </div>
             </div>
-
-            {/* Live Sovereign Swarm Radar & Anycast Nodes */}
-            <CodeSwarmRadar
-              events={stats.recentActivity}
-              activeCount={stats.activeInstallations}
-            />
           </div>
         </section>
 

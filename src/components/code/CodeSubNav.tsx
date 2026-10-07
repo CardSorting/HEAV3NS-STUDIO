@@ -12,6 +12,7 @@ interface NavSection {
 const SECTIONS: NavSection[] = [
   { id: 'overview', label: 'OVERVIEW' },
   { id: 'milestones', label: 'MILESTONES', badge: '57%' },
+  { id: 'swarm-radar', label: 'SWARM RADAR', badge: 'LIVE' },
   { id: 'showcase', label: 'INTERFACE' },
   { id: 'changelog', label: "WHAT'S NEW", badge: 'v0.1.0' },
   { id: 'specialists', label: 'SPECIALISTS' },

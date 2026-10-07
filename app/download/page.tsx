@@ -589,6 +589,9 @@ export default function DownloadPage() {
               <CodeSwarmRadar
                 events={stats.recentActivity}
                 activeCount={stats.activeInstallations}
+                totalInstalls={stats.totalInstalls}
+                genesisRemaining={stats.genesisRemaining}
+                isCinematic={false}
               />
             </div>
           )}
@@ -647,6 +650,9 @@ export default function DownloadPage() {
           <CodeSwarmRadar
             events={stats.recentActivity}
             activeCount={stats.activeInstallations}
+            totalInstalls={stats.totalInstalls}
+            genesisRemaining={stats.genesisRemaining}
+            isCinematic={true}
           />
         )}
       </main>

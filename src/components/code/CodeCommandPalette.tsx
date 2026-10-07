@@ -158,6 +158,18 @@ export function CodeCommandPalette({
         },
       },
       {
+        id: 'nav-swarm-radar',
+        category: 'Navigation',
+        label: 'Jump to Cinematic Swarm Radar & Adoption Curve',
+        description: 'Global Anycast topology map, live 3D radar sweep, and S-Curve trajectory',
+        icon: '🌐',
+        shortcut: 'R',
+        action: () => {
+          onClose();
+          onScrollToSection('swarm-radar');
+        },
+      },
+      {
         id: 'nav-showcase',
         category: 'Navigation',
         label: 'Jump to Interface Showcase',
