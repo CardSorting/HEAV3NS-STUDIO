@@ -23,6 +23,9 @@ interface CodeSubNavProps {
   activeSection: string;
   onSelectSection: (id: string) => void;
   onOpenModal: () => void;
+  onOpenCommandPalette?: () => void;
+  onOpenTelemetry?: () => void;
+  activeNodesCount?: number;
   platformLabel?: string;
 }
 
@@ -30,14 +33,23 @@ export function CodeSubNav({
   activeSection,
   onSelectSection,
   onOpenModal,
+  onOpenCommandPalette,
+  onOpenTelemetry,
+  activeNodesCount = 89,
   platformLabel = 'Apple Silicon',
 }: CodeSubNavProps) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      // Show sticky sub-nav once user scrolls past the top masthead
       setIsScrolled(window.scrollY > 120);
+
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalHeight > 0) {
+        const progress = Math.min(100, Math.max(0, (window.scrollY / totalHeight) * 100));
+        setScrollProgress(progress);
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -51,7 +63,7 @@ export function CodeSubNav({
       role="navigation"
     >
       <div className="store-subnav__inner">
-        {/* Brand & Mini Specs */}
+        {/* Brand & Live Node Status */}
         <div className="store-subnav__brand">
           <button
             type="button"
@@ -69,6 +81,18 @@ export function CodeSubNav({
             <span className="store-subnav__brand-title">HEAV3NS-CODE</span>
           </button>
           <span className="store-subnav__version-tag">v0.1.0</span>
+
+          {onOpenTelemetry && (
+            <button
+              type="button"
+              className="store-subnav__live-pill"
+              onClick={onOpenTelemetry}
+              title="Inspect Sovereign Network & Active Nodes"
+            >
+              <span className="status-dot status-dot--acid" />
+              <span>{activeNodesCount} NODES</span>
+            </button>
+          )}
         </div>
 
         {/* Segmented Anchor Links */}
@@ -91,8 +115,20 @@ export function CodeSubNav({
           })}
         </div>
 
-        {/* Compact Right-Side Action Group */}
+        {/* Action Group: Command Palette & Downloads */}
         <div className="store-subnav__actions">
+          {onOpenCommandPalette && (
+            <button
+              type="button"
+              className="store-subnav__cmd-btn"
+              onClick={onOpenCommandPalette}
+              title="Open Command Palette [Shortcut: ⌘K]"
+              aria-label="Open Command Palette"
+            >
+              <span>⌘K</span>
+            </button>
+          )}
+
           <a
             href="https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg"
             className="store-subnav__download-btn"
@@ -113,6 +149,13 @@ export function CodeSubNav({
           </button>
         </div>
       </div>
+
+      {/* Subtle Glowing Reading Progress Bar */}
+      <div
+        className="store-subnav__progress"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
     </nav>
   );
 }

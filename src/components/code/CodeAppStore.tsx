@@ -5,7 +5,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CodeGallery } from './CodeGallery';
 import { SpecialistViewer } from './SpecialistViewer';
-import { CodeInstallModal } from './CodeInstallModal';
+import { CodeInstallModal, type TabKey } from './CodeInstallModal';
+import { CodeCommandPalette } from './CodeCommandPalette';
+import { CodeTelemetryModal } from './CodeTelemetryModal';
 import { CodeSubNav } from './CodeSubNav';
 import { CodeToast, type ToastMessage } from './CodeToast';
 import { usePlatformDetection } from './usePlatformDetection';
@@ -17,6 +19,9 @@ import {
 
 export function CodeAppStore() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [modalInitialTab, setModalInitialTab] = useState<TabKey>('direct');
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [telemetryModalOpen, setTelemetryModalOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showFloatingDock, setShowFloatingDock] = useState(false);
   const [activeSection, setActiveSection] = useState('overview');
@@ -72,6 +77,11 @@ export function CodeAppStore() {
     window.location.href = directDmgUrl;
   };
 
+  const openInstallModalWithTab = (tab: TabKey = 'direct') => {
+    setModalInitialTab(tab);
+    setModalOpen(true);
+  };
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -97,9 +107,14 @@ export function CodeAppStore() {
         return;
       }
 
-      if (e.key === 'Escape') {
+      if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setCommandPaletteOpen((prev) => !prev);
+      } else if (e.key === 'Escape') {
         setDropdownOpen(false);
         setModalOpen(false);
+        setCommandPaletteOpen(false);
+        setTelemetryModalOpen(false);
       } else if ((e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
         copyTerminal();
@@ -108,7 +123,10 @@ export function CodeAppStore() {
         triggerDirectDownload();
       } else if ((e.key === '?' || e.key === 'o' || e.key === 'O') && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
-        setModalOpen((prev) => !prev);
+        openInstallModalWithTab('direct');
+      } else if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        setTelemetryModalOpen((prev) => !prev);
       }
     };
 
@@ -184,7 +202,10 @@ export function CodeAppStore() {
       <CodeSubNav
         activeSection={activeSection}
         onSelectSection={scrollToSection}
-        onOpenModal={() => setModalOpen(true)}
+        onOpenModal={() => openInstallModalWithTab('direct')}
+        onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+        onOpenTelemetry={() => setTelemetryModalOpen(true)}
+        activeNodesCount={stats.activeInstallations}
         platformLabel={platform.platformLabel}
       />
 
@@ -219,7 +240,16 @@ export function CodeAppStore() {
                 <span className="store-pill store-pill--acid">
                   ⚡ {platform.platformLabel.toUpperCase()}
                 </span>
-                <span className="store-pill">● {stats.activeInstallations} ACTIVE NODES</span>
+                <button
+                  type="button"
+                  className="store-pill store-pill--interactive"
+                  onClick={() => setTelemetryModalOpen(true)}
+                  title="Click to view Sovereign Network & Telemetry HUD [T]"
+                >
+                  <span className="status-dot status-dot--acid" />
+                  <span>{stats.activeInstallations} ACTIVE NODES</span>
+                  <span className="store-pill-arrow">›</span>
+                </button>
                 <span className="store-pill">LOCAL-FIRST</span>
                 <span className="store-pill">NATIVE APPKIT</span>
                 <span className="store-pill">CLI COCKPIT</span>
@@ -433,10 +463,19 @@ export function CodeAppStore() {
 
           <div className="store-metric-divider" />
 
-          <div className="store-metric-item">
+          <div
+            className="store-metric-item store-metric-item--clickable"
+            onClick={() => setTelemetryModalOpen(true)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') setTelemetryModalOpen(true);
+            }}
+            aria-label="View active sovereign nodes telemetry details"
+          >
             <span className="metric-header">ACTIVE NODES</span>
             <span className="metric-large">{stats.activeInstallations}</span>
-            <span className="metric-footer">{stats.totalInstalls.toLocaleString()}+ Lifetime Installs</span>
+            <span className="metric-footer">{stats.totalInstalls.toLocaleString()}+ Lifetime Installs ›</span>
           </div>
         </section>
 
@@ -713,8 +752,30 @@ export function CodeAppStore() {
       {/* Tactile Floating Toast Notification */}
       <CodeToast toast={toast} onDismiss={() => setToast(null)} />
 
-      {/* Interactive Install Modal */}
-      <CodeInstallModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+      {/* Interactive Install Modal with Embedded WebCrypto Verifier */}
+      <CodeInstallModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        initialTab={modalInitialTab}
+      />
+
+      {/* Sovereign Network & Telemetry Inspector */}
+      <CodeTelemetryModal
+        isOpen={telemetryModalOpen}
+        onClose={() => setTelemetryModalOpen(false)}
+        initialStats={stats}
+      />
+
+      {/* Spotlight Command Palette (⌘K) */}
+      <CodeCommandPalette
+        isOpen={commandPaletteOpen}
+        onClose={() => setCommandPaletteOpen(false)}
+        onOpenInstallModal={(tab) => openInstallModalWithTab(tab as TabKey)}
+        onOpenTelemetryModal={() => setTelemetryModalOpen(true)}
+        onScrollToSection={scrollToSection}
+        onCopyTerminal={copyTerminal}
+        onDownloadDmg={triggerDirectDownload}
+      />
     </div>
   );
 }

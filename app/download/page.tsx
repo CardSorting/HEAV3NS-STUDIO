@@ -4,6 +4,8 @@ import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { usePlatformDetection } from '../../src/components/code/usePlatformDetection';
 import { CodeToast, type ToastMessage } from '../../src/components/code/CodeToast';
+import { CodeChecksumVerifier } from '../../src/components/code/CodeChecksumVerifier';
+import { CodeTelemetryModal } from '../../src/components/code/CodeTelemetryModal';
 
 export default function DownloadPage() {
   const directDmgUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg';
@@ -18,7 +20,8 @@ export default function DownloadPage() {
   const [downloadStarted, setDownloadStarted] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
-  const [stats, setStats] = useState({ activeInstallations: 89, totalInstalls: 1420 });
+  const [telemetryOpen, setTelemetryOpen] = useState(false);
+  const [stats, setStats] = useState({ activeInstallations: 89, totalInstalls: 1420, installerRuns: 341 });
 
   useEffect(() => {
     fetch('/api/stats')
@@ -28,6 +31,7 @@ export default function DownloadPage() {
           setStats({
             activeInstallations: data.activeInstallations,
             totalInstalls: data.totalInstalls || 1420,
+            installerRuns: data.installerRuns || 341,
           });
         }
       })
@@ -126,9 +130,27 @@ export default function DownloadPage() {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <span style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', color: 'var(--acid)', background: 'rgba(203, 255, 24, 0.08)', border: '1px solid rgba(203, 255, 24, 0.25)', padding: '2px 8px', borderRadius: '4px' }}>
-                ● {stats.activeInstallations} ACTIVE SOVEREIGN NODES
-              </span>
+              <button
+                type="button"
+                onClick={() => setTelemetryOpen(true)}
+                style={{
+                  fontFamily: 'var(--mono)',
+                  fontSize: '0.75rem',
+                  color: 'var(--acid)',
+                  background: 'rgba(203, 255, 24, 0.08)',
+                  border: '1px solid rgba(203, 255, 24, 0.3)',
+                  padding: '3px 9px',
+                  borderRadius: '4px',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                }}
+                title="Inspect Sovereign Network & Telemetry HUD"
+              >
+                <span className="status-dot status-dot--acid" style={{ width: '6px', height: '6px' }} />
+                <span>{stats.activeInstallations} ACTIVE NODES ›</span>
+              </button>
               <span style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', color: 'var(--bone)', background: 'rgba(203, 255, 24, 0.1)', border: '1px solid rgba(203, 255, 24, 0.25)', padding: '2px 8px', borderRadius: '4px' }}>
                 ⚡ {platform.platformLabel}
               </span>
@@ -274,11 +296,11 @@ export default function DownloadPage() {
             </pre>
           </div>
 
-          {/* Checksum verification */}
+          {/* Checksum verification with embedded WebCrypto dropzone */}
           <div style={{ background: 'rgba(0, 0, 0, 0.4)', borderRadius: '10px', padding: '1.25rem', marginBottom: '2rem', border: '1px solid rgba(244, 243, 236, 0.08)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-              <span style={{ fontSize: '0.75rem', fontFamily: 'var(--mono)', color: 'var(--ash, #888)' }}>
-                1-Line SHA-256 Integrity Verification:
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+              <span style={{ fontSize: '0.8rem', fontFamily: 'var(--mono)', color: 'var(--acid)', fontWeight: 700 }}>
+                🔑 Cryptographic Integrity Verification (SHA-256):
               </span>
               <button
                 type="button"
@@ -294,12 +316,18 @@ export default function DownloadPage() {
                   cursor: 'pointer',
                 }}
               >
-                {copiedKey === verifyCommand ? '✓ COPIED' : 'COPY VERIFICATION'}
+                {copiedKey === verifyCommand ? '✓ COPIED' : 'COPY CHECK COMMAND'}
               </button>
             </div>
-            <code style={{ display: 'block', wordBreak: 'break-all', fontFamily: 'var(--mono)', fontSize: '0.75rem', color: 'var(--acid, #cbff18)' }}>
-              {verifyCommand}
-            </code>
+
+            <CodeChecksumVerifier expectedChecksum={dmgChecksum} />
+
+            <div style={{ marginTop: '0.75rem' }}>
+              <span style={{ fontSize: '0.75rem', fontFamily: 'var(--mono)', color: 'var(--ash, #888)' }}>Terminal 1-Liner:</span>
+              <code style={{ display: 'block', wordBreak: 'break-all', fontFamily: 'var(--mono)', fontSize: '0.75rem', color: 'var(--acid, #cbff18)', marginTop: '0.25rem' }}>
+                {verifyCommand}
+              </code>
+            </div>
           </div>
 
           {/* Navigation Links */}
@@ -335,6 +363,12 @@ export default function DownloadPage() {
       </main>
 
       <CodeToast toast={toast} onDismiss={() => setToast(null)} />
+
+      <CodeTelemetryModal
+        isOpen={telemetryOpen}
+        onClose={() => setTelemetryOpen(false)}
+        initialStats={stats}
+      />
     </div>
   );
 }
