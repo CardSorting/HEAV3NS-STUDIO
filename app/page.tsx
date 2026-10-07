@@ -141,6 +141,13 @@ function HomeExperience() {
           >
             <span className="home-origin-full">ORIGIN ∕∕ </span>UTAH
           </Link>
+          <Link
+            href="/contact"
+            className="masthead__nav-link"
+            onClick={() => sound.playClick(1080, 0.02)}
+          >
+            CONTACT
+          </Link>
         </nav>
         <div className="home-masthead__controls">
           <MotionControl />

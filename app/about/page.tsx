@@ -94,6 +94,9 @@ export default function AboutPage() {
           <Link href="/self-activate" className="masthead__nav-link">
             SELF-ACTIVATE →
           </Link>
+          <Link href="/contact" className="masthead__nav-link" onClick={() => sound.playClick(1000, 0.02)}>
+            CONTACT
+          </Link>
           <Link href="/" className="masthead__nav-link" onClick={() => sound.playClick(900, 0.02)}>
             ← THE WORLD
           </Link>
