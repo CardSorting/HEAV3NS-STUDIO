@@ -834,8 +834,17 @@ export function ContactClient() {
 
               <div className="social-station__head">
                 <div className="social-station__brand">
-                  <div className="social-station__icon social-station__icon--discord">
-                    <DiscordIcon size={26} />
+                  <div className="social-station__avatar-wrap">
+                    <img
+                      src="/images/heav3ns_discord_server_icon.jpg"
+                      alt="HEAV3NS Flight Force Server Icon"
+                      className="social-station__avatar"
+                      width={52}
+                      height={52}
+                    />
+                    <span className="social-station__avatar-badge" aria-hidden="true">
+                      <DiscordIcon size={11} />
+                    </span>
                   </div>
                   <div>
                     <div className="social-station__label">COMMUNITY SWARM // REAL-TIME DISCOURSE</div>
@@ -924,12 +933,21 @@ export function ContactClient() {
                   {copiedKey === 'discord' ? 'INVITE COPIED ✓' : 'COPY INVITE LINK'}
                 </button>
                 <a
+                  href="/images/heav3ns_discord_server_icon.jpg"
+                  download="heav3ns_discord_server_icon.jpg"
+                  className="btn-station-ghost"
+                  onClick={() => sound.playClick(900, 0.02)}
+                  title="Download full-resolution (1024x1024) server icon"
+                >
+                  ICON ⤓
+                </a>
+                <a
                   href="discord://discord.gg/ua5UUXZTyz"
                   className="btn-station-ghost"
                   onClick={() => sound.playClick(900, 0.02)}
                   title="Launch local native Discord client"
                 >
-                  OPEN APP ↗
+                  APP ↗
                 </a>
               </div>
 
