@@ -8,6 +8,38 @@ import { sound } from '../../src/core/audio';
 import { ArchivalBadge } from '../../src/components/primitives/ArchivalBadge';
 import { Reticle } from '../../src/components/primitives/Reticle';
 
+function DiscordIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+    </svg>
+  );
+}
+
+function XIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
 const TRANSMISSION_VECTORS = [
   { id: 'collab', label: '[01] LAB COLLABORATION', subjectPrefix: '[COLLAB]' },
   { id: 'open-sys', label: '[02] OPEN SYSTEMS & CODE', subjectPrefix: '[CODE]' },
@@ -26,6 +58,16 @@ const PRESET_SIGNALS = [
     label: 'HEAV3NS-CODE Pilot',
     vectorId: 'open-sys',
     text: 'Technical inquiry regarding HEAV3NS-CODE macOS architecture, context caching, and native AppKit agent loops: ',
+  },
+  {
+    label: 'Discord Swarm War Room',
+    vectorId: 'open-sys',
+    text: 'Operator requesting onboarding into the HEAV3NS Discord Swarm engineering war rooms: ',
+  },
+  {
+    label: 'X Broadcast & Comms',
+    vectorId: 'collab',
+    text: 'Collaborative inquiry or public research coordination regarding @HEAV3NSAI dispatches: ',
   },
   {
     label: 'Hard Tech / TCG Cards',
@@ -67,6 +109,7 @@ interface LoggedDispatch {
 
 export function ContactClient() {
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [selectedVector, setSelectedVector] = useState<string>('collab');
   const [callsign, setCallsign] = useState<string>('');
   const [returnEmail, setReturnEmail] = useState<string>('');
@@ -185,10 +228,23 @@ export function ContactClient() {
 
   const copyToClipboard = (text: string) => {
     sound.playClick(1100, 0.03);
-    navigator.clipboard.writeText(text);
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+    }
     setCopiedEmail(text);
     setTimeout(() => {
       setCopiedEmail(null);
+    }, 2800);
+  };
+
+  const copySocial = (text: string, key: string) => {
+    sound.playClick(1150, 0.03);
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+    }
+    setCopiedKey(key);
+    setTimeout(() => {
+      setCopiedKey((curr) => (curr === key ? null : curr));
     }, 2800);
   };
 
@@ -305,6 +361,28 @@ export function ContactClient() {
           <Link href="/about" className="masthead__nav-link">
             ORIGIN ∕∕ UTAH
           </Link>
+          <a
+            href="https://discord.gg/ua5UUXZTyz"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="masthead__nav-link masthead__nav-link--social masthead__nav-link--discord"
+            onClick={() => sound.playClick(1050, 0.02)}
+            title="Join HEAV3NS Community Discord Swarm (discord.gg/ua5UUXZTyz)"
+          >
+            <DiscordIcon size={13} />
+            <span>DISCORD ↗</span>
+          </a>
+          <a
+            href="https://x.com/HEAV3NSAI"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="masthead__nav-link masthead__nav-link--social masthead__nav-link--x"
+            onClick={() => sound.playClick(1050, 0.02)}
+            title="Follow official @HEAV3NSAI frequency on X"
+          >
+            <XIcon size={12} />
+            <span>X.COM ↗</span>
+          </a>
           <button
             type="button"
             className="masthead__nav-link"
@@ -330,7 +408,7 @@ export function ContactClient() {
           <span style={{ color: 'var(--acid)' }}>SOVEREIGN SIGNAL RELAY</span>
         </div>
 
-        {/* Telemetry Ribbon with Live Diagnostic Action */}
+        {/* Telemetry Ribbon with Live Diagnostic Action & Social Jump */}
         <div className="contact-telemetry-ribbon">
           <div className="ribbon-item">
             <span className="status-dot status-dot--acid" style={{ width: 6, height: 6 }} />
@@ -345,14 +423,25 @@ export function ContactClient() {
           <div className="ribbon-item ribbon-item--accent">
             <span>ROUNDTRIP: &lt;14MS</span>
           </div>
-          <button
-            type="button"
-            className="btn-diagnostic-trigger"
-            onClick={runDiagnostic}
-            aria-label="Run automated signal diagnostic handshake"
-          >
-            RUN DIAGNOSTIC ✛
-          </button>
+          <div className="ribbon-item-actions">
+            <a
+              href="#social-hub"
+              className="btn-telemetry-jump"
+              onClick={() => sound.playClick(950, 0.02)}
+              aria-label="Jump down to Discord and X Social Frequencies Hub"
+            >
+              <span>SOCIAL MATRIX</span>
+              <span className="telemetry-jump-arrow">↓</span>
+            </a>
+            <button
+              type="button"
+              className="btn-diagnostic-trigger"
+              onClick={runDiagnostic}
+              aria-label="Run automated signal diagnostic handshake"
+            >
+              RUN DIAGNOSTIC ✛
+            </button>
+          </div>
         </div>
 
         {/* Interactive Diagnostic Panel */}
@@ -429,8 +518,8 @@ export function ContactClient() {
           </div>
         </div>
 
-        {/* Primary Inbound Channels */}
-        <section className="contact-channels" aria-label="Direct Mail Channels">
+        {/* Primary Inbound Channels (4-Vector Matrix) */}
+        <section className="contact-channels" aria-label="Direct Inbound and Real-Time Discourse Channels">
           {/* Card 1: contact@heav3ns.com */}
           <article className="channel-card channel-card--primary">
             <div className="channel-card__watermark">
@@ -568,6 +657,423 @@ export function ContactClient() {
               </div>
             </div>
           </article>
+
+          {/* Card 3: Discord Swarm */}
+          <article className="channel-card channel-card--discord">
+            <div className="channel-card__watermark" aria-hidden="true">
+              <DiscordIcon size={160} />
+            </div>
+
+            <div>
+              <div className="channel-card__header">
+                <div className="channel-card__tag">
+                  <span>CHANNEL 03</span>
+                  <span className="live-pill live-pill--discord">
+                    <span className="status-dot status-dot--blurple" />
+                    LIVE DISCOURSE
+                  </span>
+                </div>
+                <div className="channel-card__address">
+                  <span className="address-highlight address-highlight--discord">discord</span>
+                  <span>.gg/ua5UUXZTyz</span>
+                </div>
+                <p className="channel-card__desc">
+                  Real-time engineering war rooms, node telemetry assistance, macOS DMG flight test pilots, model
+                  switching benchmarks, and sovereign agent discourse.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div className="channel-card__actions">
+                <a
+                  href="https://discord.gg/ua5UUXZTyz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-transmit btn-transmit--discord"
+                  onClick={() => sound.playClick(1050, 0.02)}
+                  title="Join HEAV3NS Discord Swarm"
+                >
+                  <DiscordIcon size={14} />
+                  <span>JOIN SWARM ↗</span>
+                </a>
+                <button
+                  type="button"
+                  className={`btn-copy ${copiedKey === 'discord-card' ? 'btn-copy--copied' : ''}`}
+                  onClick={() => copySocial('https://discord.gg/ua5UUXZTyz', 'discord-card')}
+                  aria-label="Copy Discord invite link to clipboard"
+                >
+                  {copiedKey === 'discord-card' ? 'COPIED ✓' : 'COPY LINK'}
+                </button>
+                <a
+                  href="discord://discord.gg/ua5UUXZTyz"
+                  className="btn-webmail"
+                  onClick={() => sound.playClick(900, 0.02)}
+                  title="Launch Discord native client protocol"
+                >
+                  APP ↗
+                </a>
+              </div>
+
+              <div className="channel-card__footer">
+                <span>TOPOLOGY: 24/7 DUPLEX CHAT</span>
+                <span>GATEWAY: PERMISSIONLESS</span>
+              </div>
+            </div>
+          </article>
+
+          {/* Card 4: @HEAV3NSAI on X */}
+          <article className="channel-card channel-card--x">
+            <div className="channel-card__watermark" aria-hidden="true">
+              <XIcon size={160} />
+            </div>
+
+            <div>
+              <div className="channel-card__header">
+                <div className="channel-card__tag">
+                  <span>CHANNEL 04</span>
+                  <span className="live-pill live-pill--x">
+                    <span className="status-dot status-dot--cyan" />
+                    TRANSMITTING
+                  </span>
+                </div>
+                <div className="channel-card__address">
+                  <span className="address-highlight address-highlight--x">@HEAV3NSAI</span>
+                  <span> on X</span>
+                </div>
+                <p className="channel-card__desc">
+                  Official lab broadcast feed. Architecture manifestos, node propagation heatmaps, physical card
+                  releases, audio spaces, and live dispatches.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div className="channel-card__actions">
+                <a
+                  href="https://x.com/HEAV3NSAI"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-transmit btn-transmit--x"
+                  onClick={() => sound.playClick(1050, 0.02)}
+                  title="Follow @HEAV3NSAI on X"
+                >
+                  <XIcon size={13} />
+                  <span>FOLLOW FEED ↗</span>
+                </a>
+                <button
+                  type="button"
+                  className={`btn-copy ${copiedKey === 'x-card' ? 'btn-copy--copied' : ''}`}
+                  onClick={() => copySocial('https://x.com/HEAV3NSAI', 'x-card')}
+                  aria-label="Copy X profile link to clipboard"
+                >
+                  {copiedKey === 'x-card' ? 'COPIED ✓' : 'COPY URL'}
+                </button>
+                <a
+                  href="https://x.com/intent/tweet?text=%40HEAV3NSAI%20reporting%20in%20from%20the%20flight%20deck..."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-webmail"
+                  onClick={() => sound.playClick(900, 0.02)}
+                  title="Compose tweet to @HEAV3NSAI"
+                >
+                  POST ↗
+                </a>
+              </div>
+
+              <div className="channel-card__footer">
+                <span>BROADCAST: PUBLIC MATRIX</span>
+                <span>VERIFIED: @HEAV3NSAI</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        {/* Dedicated Sovereign Social Hub & Discourse Frequencies Theater */}
+        <section
+          id="social-hub"
+          className="social-hub"
+          aria-label="Sovereign Social Hub and Community Swarm Frequencies"
+        >
+          <div className="social-hub__header">
+            <div className="social-hub__header-left">
+              <div className="social-hub__badge">
+                <span className="status-dot status-dot--acid" style={{ width: 6, height: 6 }} />
+                <span>REAL-TIME DISCOURSE FREQUENCIES // OFFICIAL CHANNELS</span>
+              </div>
+              <h2 className="social-hub__title">
+                THE SOVEREIGN SOCIAL MATRIX <span>// SWARM &amp; BROADCAST</span>
+              </h2>
+              <p className="social-hub__subtitle">
+                While the dispatch terminal below routes private, end-to-end inbound signals to the lab, our public
+                hubs connect you with hundreds of sovereign node operators, model researchers, and flight engineers.
+                Zero waitlists. Zero permission required.
+              </p>
+            </div>
+
+            <div className="social-hub__telemetry">
+              <div className="social-telem-pill">
+                <span className="status-dot status-dot--acid" />
+                <span>SWARM STATUS: ONLINE</span>
+              </div>
+              <div className="social-telem-pill">
+                <span>MEMBERSHIP: PERMISSIONLESS</span>
+              </div>
+              <div className="social-telem-pill">
+                <span>EDGE PROTOCOL: DUPLEX</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="social-hub__grid">
+            {/* Station 01: Discord Sovereign Swarm */}
+            <article className="social-station social-station--discord">
+              <div className="social-station__watermark" aria-hidden="true">
+                <DiscordIcon size={240} />
+              </div>
+
+              <div className="social-station__head">
+                <div className="social-station__brand">
+                  <div className="social-station__icon social-station__icon--discord">
+                    <DiscordIcon size={26} />
+                  </div>
+                  <div>
+                    <div className="social-station__label">COMMUNITY SWARM // REAL-TIME DISCOURSE</div>
+                    <h3 className="social-station__name">HEAV3NS DISCORD SWARM</h3>
+                  </div>
+                </div>
+                <div className="social-station__status-pill social-station__status-pill--discord">
+                  <span className="status-dot status-dot--blurple" />
+                  <span>24/7 ACTIVE WAR ROOMS</span>
+                </div>
+              </div>
+
+              <div className="social-station__url-bar">
+                <span className="social-url-tag">INVITE:</span>
+                <code className="social-url-text">https://discord.gg/ua5UUXZTyz</code>
+                <button
+                  type="button"
+                  className={`btn-url-copy ${copiedKey === 'discord-url' ? 'btn-url-copy--copied' : ''}`}
+                  onClick={() => copySocial('https://discord.gg/ua5UUXZTyz', 'discord-url')}
+                  aria-label="Copy Discord invite URL to clipboard"
+                >
+                  {copiedKey === 'discord-url' ? 'COPIED ✓' : 'COPY'}
+                </button>
+              </div>
+
+              <p className="social-station__desc">
+                Step into the engineering flight force. Direct live collaboration with the HEAV3NS core builders,
+                AppKit agent benchmarks, context caching optimization, and model switching testbeds across Apple
+                Silicon.
+              </p>
+
+              <div className="station-channels">
+                <div className="station-channels__title">ACTIVE FLIGHT CHANNELS:</div>
+                <div className="station-channels__grid">
+                  <div className="channel-chip">
+                    <span className="channel-chip__hash">#</span>
+                    <span className="channel-chip__name">announcements</span>
+                    <span className="channel-chip__note">Releases &amp; DMGs</span>
+                  </div>
+                  <div className="channel-chip">
+                    <span className="channel-chip__hash">#</span>
+                    <span className="channel-chip__name">flight-tests</span>
+                    <span className="channel-chip__note">Native Agent Loops</span>
+                  </div>
+                  <div className="channel-chip">
+                    <span className="channel-chip__hash">#</span>
+                    <span className="channel-chip__name">agent-architecture</span>
+                    <span className="channel-chip__note">Swarm Orchestration</span>
+                  </div>
+                  <div className="channel-chip">
+                    <span className="channel-chip__hash">#</span>
+                    <span className="channel-chip__name">model-switching</span>
+                    <span className="channel-chip__note">MLX / Local + Cloud</span>
+                  </div>
+                  <div className="channel-chip">
+                    <span className="channel-chip__hash">#</span>
+                    <span className="channel-chip__name">bug-reports</span>
+                    <span className="channel-chip__note">Forensic Triage</span>
+                  </div>
+                  <div className="channel-chip">
+                    <span className="channel-chip__hash">#</span>
+                    <span className="channel-chip__name">the-sky</span>
+                    <span className="channel-chip__note">Philosophy &amp; Cards</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="social-station__actions">
+                <a
+                  href="https://discord.gg/ua5UUXZTyz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-station-primary btn-station-primary--discord"
+                  onClick={() => sound.playClick(1050, 0.02)}
+                >
+                  <DiscordIcon size={16} />
+                  <span>ENTER DISCORD SWARM</span>
+                  <span className="btn-arrow">↗</span>
+                </a>
+                <button
+                  type="button"
+                  className={`btn-station-secondary ${copiedKey === 'discord' ? 'btn-station-secondary--copied' : ''}`}
+                  onClick={() => copySocial('https://discord.gg/ua5UUXZTyz', 'discord')}
+                  aria-label="Copy Discord invite link"
+                >
+                  {copiedKey === 'discord' ? 'INVITE COPIED ✓' : 'COPY INVITE LINK'}
+                </button>
+                <a
+                  href="discord://discord.gg/ua5UUXZTyz"
+                  className="btn-station-ghost"
+                  onClick={() => sound.playClick(900, 0.02)}
+                  title="Launch local native Discord client"
+                >
+                  OPEN APP ↗
+                </a>
+              </div>
+
+              <div className="social-station__footer">
+                <span>ACCESS: PERMISSIONLESS</span>
+                <span>GATEWAY: DISCORD CLOUD</span>
+                <span>AUTHENTICATION: TLS 1.3</span>
+              </div>
+            </article>
+
+            {/* Station 02: X Sovereign Transmitter */}
+            <article className="social-station social-station--x">
+              <div className="social-station__watermark" aria-hidden="true">
+                <XIcon size={240} />
+              </div>
+
+              <div className="social-station__head">
+                <div className="social-station__brand">
+                  <div className="social-station__icon social-station__icon--x">
+                    <XIcon size={22} />
+                  </div>
+                  <div>
+                    <div className="social-station__label">OFFICIAL TRANSMITTER // LAB BROADCAST</div>
+                    <h3 className="social-station__name">@HEAV3NSAI ON X</h3>
+                  </div>
+                </div>
+                <div className="social-station__status-pill social-station__status-pill--x">
+                  <span className="status-dot status-dot--cyan" />
+                  <span>TRANSMITTING FREQUENCIES</span>
+                </div>
+              </div>
+
+              <div className="social-station__url-bar">
+                <span className="social-url-tag">FEED:</span>
+                <code className="social-url-text">https://x.com/HEAV3NSAI</code>
+                <button
+                  type="button"
+                  className={`btn-url-copy ${copiedKey === 'x-url' ? 'btn-url-copy--copied' : ''}`}
+                  onClick={() => copySocial('https://x.com/HEAV3NSAI', 'x-url')}
+                  aria-label="Copy X profile URL to clipboard"
+                >
+                  {copiedKey === 'x-url' ? 'COPIED ✓' : 'COPY'}
+                </button>
+              </div>
+
+              <p className="social-station__desc">
+                Public technical transmissions, flight logs, architectural decrees, and live telemetry.
+                Broadcasts on native model benchmarks, edge swarm node propagation, physical trading cards,
+                and sovereign intelligence doctrines.
+              </p>
+
+              <div className="station-channels">
+                <div className="station-channels__title">TRANSMISSION STREAMS:</div>
+                <div className="station-channels__grid">
+                  <div className="channel-chip channel-chip--x">
+                    <span className="channel-chip__hash">◈</span>
+                    <span className="channel-chip__name">Flight Logs</span>
+                    <span className="channel-chip__note">Daily Lab Dispatches</span>
+                  </div>
+                  <div className="channel-chip channel-chip--x">
+                    <span className="channel-chip__hash">◈</span>
+                    <span className="channel-chip__name">Adoption Radar</span>
+                    <span className="channel-chip__note">Global Node Map</span>
+                  </div>
+                  <div className="channel-chip channel-chip--x">
+                    <span className="channel-chip__hash">◈</span>
+                    <span className="channel-chip__name">Manifestos</span>
+                    <span className="channel-chip__note">Operating Doctrine</span>
+                  </div>
+                  <div className="channel-chip channel-chip--x">
+                    <span className="channel-chip__hash">◈</span>
+                    <span className="channel-chip__name">Hard Tech Drops</span>
+                    <span className="channel-chip__note">Foil TCG &amp; Silicon</span>
+                  </div>
+                  <div className="channel-chip channel-chip--x">
+                    <span className="channel-chip__hash">◈</span>
+                    <span className="channel-chip__name">Live Spaces</span>
+                    <span className="channel-chip__note">Audio Keynotes</span>
+                  </div>
+                  <div className="channel-chip channel-chip--x">
+                    <span className="channel-chip__hash">◈</span>
+                    <span className="channel-chip__name">RFC Reviews</span>
+                    <span className="channel-chip__note">Open Systems</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="social-station__actions">
+                <a
+                  href="https://x.com/HEAV3NSAI"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-station-primary btn-station-primary--x"
+                  onClick={() => sound.playClick(1050, 0.02)}
+                >
+                  <XIcon size={15} />
+                  <span>FOLLOW @HEAV3NSAI</span>
+                  <span className="btn-arrow">↗</span>
+                </a>
+                <button
+                  type="button"
+                  className={`btn-station-secondary ${copiedKey === 'x-handle' ? 'btn-station-secondary--copied' : ''}`}
+                  onClick={() => copySocial('@HEAV3NSAI', 'x-handle')}
+                  aria-label="Copy @HEAV3NSAI handle"
+                >
+                  {copiedKey === 'x-handle' ? 'HANDLE COPIED ✓' : 'COPY @HEAV3NSAI'}
+                </button>
+                <a
+                  href="https://x.com/intent/tweet?text=%40HEAV3NSAI%20reporting%20in%20from%20the%20flight%20deck..."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-station-ghost"
+                  onClick={() => sound.playClick(900, 0.02)}
+                  title="Compose tweet to @HEAV3NSAI"
+                >
+                  TRANSMIT POST ↗
+                </a>
+              </div>
+
+              <div className="social-station__footer">
+                <span>FEED: @HEAV3NSAI</span>
+                <span>ORIGIN: SLC // UTAH</span>
+                <span>STATUS: VERIFIED BROADCAST</span>
+              </div>
+            </article>
+          </div>
+
+          <div className="social-hub__banner">
+            <div className="social-hub__banner-content">
+              <span className="status-dot status-dot--acid" />
+              <span className="social-hub__banner-text">
+                <strong>PERMISSIONLESS PARTICIPATION:</strong> All flight test pilots, independent hackers, and
+                researchers are welcome. Join the Discord swarm or tune to @HEAV3NSAI to participate in
+                decentralized intelligence.
+              </span>
+            </div>
+            <a
+              href="#dispatch-form"
+              className="btn-banner-jump"
+              onClick={() => sound.playClick(950, 0.02)}
+            >
+              ASYNCHRONOUS FORM DISPATCH ↓
+            </a>
+          </div>
         </section>
 
         {/* Quick Signal Presets */}
@@ -883,10 +1389,37 @@ export function ContactClient() {
           </div>
         </section>
 
-        {/* Footer */}
+        {/* Footer with Persistent Social Frequencies */}
         <footer className="contact-footer">
           <ArchivalBadge serial="H3-DISPATCH-V2" classification="SIGNAL MESH" variant="plate" />
-          <div>EST. AGAIN / 2026 · HEAV3NS EXPERIMENTAL MEDIA LAB</div>
+          <div className="contact-footer__center">
+            <span>EST. AGAIN / 2026 · HEAV3NS EXPERIMENTAL MEDIA LAB</span>
+            <div className="contact-footer__social-links">
+              <a
+                href="https://discord.gg/ua5UUXZTyz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-social-link footer-social-link--discord"
+                onClick={() => sound.playClick(1000, 0.02)}
+                title="Join HEAV3NS Discord Swarm"
+              >
+                <DiscordIcon size={12} />
+                <span>DISCORD: discord.gg/ua5UUXZTyz ↗</span>
+              </a>
+              <span className="footer-social-sep">•</span>
+              <a
+                href="https://x.com/HEAV3NSAI"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-social-link footer-social-link--x"
+                onClick={() => sound.playClick(1000, 0.02)}
+                title="Follow @HEAV3NSAI on X"
+              >
+                <XIcon size={11} />
+                <span>X: @HEAV3NSAI ↗</span>
+              </a>
+            </div>
+          </div>
           <ArchivalBadge serial="REV-2026.10" classification="ONLINE" variant="target" />
         </footer>
       </div>
