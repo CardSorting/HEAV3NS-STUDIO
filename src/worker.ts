@@ -216,6 +216,7 @@ export default {
         let version = url.searchParams.get('v') || request.headers.get('X-App-Version') || '0.1.0';
         let arch = url.searchParams.get('arch') || 'arm64';
         let source = url.searchParams.get('source') || request.headers.get('X-Source') || 'app';
+        let action = url.searchParams.get('action') || request.headers.get('X-Action') || '';
 
         if (request.method === 'POST') {
           try {
@@ -225,6 +226,7 @@ export default {
             if (body?.version && typeof body.version === 'string') version = body.version;
             if (body?.arch && typeof body.arch === 'string') arch = body.arch;
             if (body?.source && typeof body.source === 'string') source = body.source;
+            if (body?.action && typeof body.action === 'string') action = body.action;
           } catch {}
         }
 
@@ -245,10 +247,18 @@ export default {
         const city = cf?.city || '';
         const regionLabel = city ? `${city} (${colo} Edge)` : `${colo} Edge`;
 
+        let currentTotal = BASELINE_TOTAL_INSTALLS;
+        let currentActive = BASELINE_ACTIVE_INSTALLS;
+
         if (env.INSTALL_METRICS_KV) {
           const kv = env.INSTALL_METRICS_KV;
           const key = `node:${clientId}`;
           const existing = await kv.get(key);
+
+          const savedTotal = await kv.get('stats:total_unique_installs');
+          const savedActive = await kv.get('stats:active_count_cache');
+          if (savedTotal) currentTotal = Math.max(BASELINE_TOTAL_INSTALLS, parseInt(savedTotal, 10) || BASELINE_TOTAL_INSTALLS);
+          if (savedActive) currentActive = Math.max(BASELINE_ACTIVE_INSTALLS, parseInt(savedActive, 10) || BASELINE_ACTIVE_INSTALLS);
 
           const record = {
             lastSeen: Date.now(),
@@ -259,13 +269,15 @@ export default {
             colo,
           };
 
+          const eventAction = action || (!existing ? 'Fresh Node Activated' : source === 'installer' ? 'Installer Run' : 'Heartbeat Pulse');
+
           const writePromise = async () => {
             await kv.put(key, JSON.stringify(record), { expirationTtl: 2592000 }); // 30 days
 
             // Record to rolling activity feed
             const newEvent: ActivityEvent = {
               id: 'node_' + clientId.slice(-4),
-              action: !existing ? 'Fresh Node Activated' : source === 'installer' ? 'Installer Run' : 'Heartbeat Pulse',
+              action: eventAction,
               platform: arch === 'arm64' ? 'Apple Silicon' : 'Intel x86_64',
               region: regionLabel,
               timestamp: Date.now(),
@@ -283,12 +295,10 @@ export default {
 
             // If new node, increment total unique installations and active cache
             if (!existing) {
-              const rawTotal = (await kv.get('stats:total_unique_installs')) || String(BASELINE_TOTAL_INSTALLS);
-              const newTotal = parseInt(rawTotal, 10) + 1;
+              const newTotal = currentTotal + 1;
               await kv.put('stats:total_unique_installs', String(newTotal));
 
-              const rawActive = (await kv.get('stats:active_count_cache')) || String(BASELINE_ACTIVE_INSTALLS);
-              const newActive = parseInt(rawActive, 10) + 1;
+              const newActive = currentActive + 1;
               await kv.put('stats:active_count_cache', String(newActive), { expirationTtl: 600 });
             }
           };
@@ -304,6 +314,8 @@ export default {
             status: 'recorded',
             colo,
             region: regionLabel,
+            activeNodes: currentActive,
+            totalInstalls: currentTotal,
             timestamp: new Date().toISOString(),
           }),
           {
