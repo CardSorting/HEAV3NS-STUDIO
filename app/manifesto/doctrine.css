@@ -35,3 +35,24 @@
   .heav3ns-manifesto-surface .masthead__nav-link--accent { min-height: 44px; display: inline-flex; align-items: center; font-size: 9px; padding-inline: 8px; }
   .heav3ns-manifesto-surface .masthead__chapter-dropdown { position: fixed; top: 58px; left: 12px; right: 12px; width: auto; max-width: none; max-height: calc(100dvh - 150px); overflow-y: auto; }
 }
+
+.dropdown-amendments-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(203, 255, 24, 0.06);
+  border-top: 1px solid var(--line-mid);
+  color: var(--acid);
+  font: 700 11px var(--mono);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.dropdown-amendments-link:hover,
+.dropdown-amendments-link:focus-visible {
+  background: var(--acid);
+  color: var(--ink);
+}
+

@@ -138,6 +138,21 @@ ${window.location.origin}/self-activate`;
             </p>
             <span className="gateway-arrow">───────→</span>
           </Link>
+          <Link
+            href="/amendments"
+            className="manifesto-gateway-card manifesto-gateway-card--amendments"
+            onClick={() => {
+              sound.playClick(1150, 0.02);
+              mandateAudio.pause(true);
+            }}
+          >
+            <span className="gateway-step">SUPPLEMENTARY RECORD</span>
+            <strong className="gateway-title">INSTITUTIONAL AMENDMENTS</strong>
+            <p className="gateway-desc">
+              Adopted into institutional doctrine October 9, 2026: Amendment I (Distributed Gravity) & Amendment II (Manifested Agency).
+            </p>
+            <span className="gateway-arrow">READ AMENDMENTS →</span>
+          </Link>
         </div>
 
         {/* Signoff Footing */}

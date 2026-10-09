@@ -128,6 +128,13 @@ function HomeExperience() {
             MANIFESTO
           </Link>
           <Link
+            href="/amendments"
+            className="masthead__nav-link"
+            onClick={() => sound.playClick(1060, 0.02)}
+          >
+            AMENDMENTS
+          </Link>
+          <Link
             href="/self-activate"
             className="masthead__nav-link masthead__nav-link--accent"
             onClick={() => sound.playClick(1120, 0.02)}

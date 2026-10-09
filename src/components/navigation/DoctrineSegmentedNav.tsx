@@ -1,0 +1,60 @@
+'use client';
+
+/** [LAYER: UI] Unified Doctrine Navigation Segmented Control: Mirrors Stripe, Linear, Apple */
+
+import React from 'react';
+import Link from 'next/link';
+import { sound } from '../../core/audio';
+import { mandateAudio } from '../../core/mandate-audio';
+
+interface DoctrineSegmentedNavProps {
+  activeDoc: 'manifesto' | 'amendments';
+  className?: string;
+}
+
+export function DoctrineSegmentedNav({ activeDoc, className = '' }: DoctrineSegmentedNavProps) {
+  const isManifesto = activeDoc === 'manifesto';
+  const isAmendments = activeDoc === 'amendments';
+
+  return (
+    <nav
+      className={`doctrine-segmented-nav ${className}`}
+      role="tablist"
+      aria-label="Institutional Doctrine Codices"
+    >
+      <Link
+        href="/manifesto"
+        role="tab"
+        aria-selected={isManifesto}
+        className={`doctrine-segmented-tab ${isManifesto ? 'doctrine-segmented-tab--active' : ''}`}
+        onClick={() => {
+          sound.playClick(900, 0.02);
+          if (!isManifesto) mandateAudio.pause(true);
+        }}
+        title="HEAV3NS Manifesto: 11 Codices for Augmented Creative Intelligence"
+      >
+        <span className="tab-pill-dot" />
+        <span className="tab-doc-id">DOC-001</span>
+        <span className="tab-doc-title">THE MANIFESTO</span>
+        <span className="tab-doc-count">11 CODICES</span>
+      </Link>
+
+      <Link
+        href="/amendments"
+        role="tab"
+        aria-selected={isAmendments}
+        className={`doctrine-segmented-tab ${isAmendments ? 'doctrine-segmented-tab--active' : ''}`}
+        onClick={() => {
+          sound.playClick(1050, 0.02);
+          mandateAudio.pause(true);
+        }}
+        title="Institutional Amendments: Adopted governing principles"
+      >
+        <span className="tab-pill-dot" />
+        <span className="tab-doc-id">DOC-002</span>
+        <span className="tab-doc-title">AMENDMENTS</span>
+        <span className="tab-doc-count">I & II · OCT 2026</span>
+      </Link>
+    </nav>
+  );
+}

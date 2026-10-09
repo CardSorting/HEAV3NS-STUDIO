@@ -200,12 +200,36 @@ export default function ManifestoPage() {
                   </button>
                 ))}
               </div>
+              <div className="chapter-dropdown-footer">
+                <Link
+                  href="/amendments"
+                  className="dropdown-amendments-link"
+                  onClick={() => {
+                    sound.playClick(1000, 0.02);
+                    mandateAudio.pause(true);
+                    setShowChapterMenu(false);
+                  }}
+                >
+                  <span className="ch-num">AMD</span>
+                  <span className="ch-title">INSTITUTIONAL AMENDMENTS I & II →</span>
+                </Link>
+              </div>
             </div>
           )}
         </div>
 
         <div className="masthead__actions">
           <span className="masthead__reading-metric">{Math.round(scrollProgress)}% READ</span>
+          <Link
+            href="/amendments"
+            className="masthead__nav-link"
+            onClick={() => {
+              sound.playClick(950, 0.02);
+              mandateAudio.pause(true);
+            }}
+          >
+            AMENDMENTS →
+          </Link>
           <Link
             href="/about"
             className="masthead__nav-link"
@@ -268,6 +292,19 @@ export default function ManifestoPage() {
               <span className="item-label">{chap.shortTitle}</span>
             </button>
           ))}
+          <Link
+            href="/amendments"
+            className="index-item"
+            style={{ textDecoration: 'none', borderTop: '1px solid var(--line-subtle)', marginTop: '8px', paddingTop: '8px' }}
+            aria-label="View Institutional Amendments I and II"
+            onClick={() => {
+              sound.playClick(1000, 0.02);
+              mandateAudio.pause(true);
+            }}
+          >
+            <span className="item-num">AMD</span>
+            <span className="item-label" style={{ color: 'var(--acid)' }}>AMENDMENTS</span>
+          </Link>
         </nav>
       </aside>
 

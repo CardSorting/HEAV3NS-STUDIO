@@ -7,6 +7,7 @@ import { ArchivalBadge } from '../primitives/ArchivalBadge';
 import { Reticle } from '../primitives/Reticle';
 import { sound } from '../../core/audio';
 import { mandateAudio, type MandateAudioState } from '../../core/mandate-audio';
+import { DoctrineSegmentedNav } from '../navigation/DoctrineSegmentedNav';
 
 export function ManifestoHero() {
   const [audioState, setAudioState] = useState<MandateAudioState>({
@@ -46,9 +47,12 @@ export function ManifestoHero() {
       <div className="manifesto-hero__inner">
         {/* Document Classification Header */}
         <div className="manifesto-hero__meta">
-          <MachineLabel accent dot prefix="DOCUMENT REGISTER">
-            HEAV3NS-DOC-001 // THE MANIFESTO
-          </MachineLabel>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            <MachineLabel accent dot prefix="DOCUMENT REGISTER">
+              HEAV3NS-DOC-001 // THE MANIFESTO
+            </MachineLabel>
+            <DoctrineSegmentedNav activeDoc="manifesto" />
+          </div>
           <div className="manifesto-hero__classification">
             <span>CLASSIFICATION: UNRESTRICTED BROADCAST</span>
             <span>EDITION: 2026.01 // RECOVERED</span>
@@ -149,6 +153,17 @@ export function ManifestoHero() {
               }}
             >
               TAKE UP THE WORK →
+            </Link>
+            <Link
+              href="/amendments"
+              className="hero-nav-chip"
+              style={{ border: '1px solid var(--line-mid)', color: 'var(--acid)' }}
+              onClick={() => {
+                sound.playClick(1050, 0.02);
+                mandateAudio.pause(true);
+              }}
+            >
+              INSTITUTIONAL AMENDMENTS (I & II) →
             </Link>
           </div>
         </div>
