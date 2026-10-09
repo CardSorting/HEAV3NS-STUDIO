@@ -5,7 +5,7 @@
 import React from 'react';
 import Link from 'next/link';
 import './amendments.css';
-import { Amendment, AMENDMENT_I, AMENDMENT_II } from '../../domain/amendments';
+import { Amendment, AMENDMENTS } from '../../domain/amendments';
 import { AmendmentReader } from './AmendmentReader';
 import { NoiseOverlay } from '../primitives/NoiseOverlay';
 import { sound } from '../../core/audio';
@@ -15,8 +15,12 @@ interface StandaloneAmendmentClientProps {
 }
 
 export function StandaloneAmendmentClient({ amendment }: StandaloneAmendmentClientProps) {
-  const isFirst = amendment.slug === '1';
-  const otherAmendment = isFirst ? AMENDMENT_II : AMENDMENT_I;
+  const accentColor =
+    amendment.slug === '1'
+      ? 'var(--acid)'
+      : amendment.slug === '2'
+      ? 'var(--cyan)'
+      : 'var(--amber)';
 
   return (
     <main className="heav3ns-experience heav3ns-amendments-surface">
@@ -45,7 +49,7 @@ export function StandaloneAmendmentClient({ amendment }: StandaloneAmendmentClie
             AMENDMENTS
           </Link>
           <span className="masthead__slash">∕</span>
-          <span className="masthead__route-tag" style={{ color: isFirst ? 'var(--acid)' : 'var(--cyan)' }}>
+          <span className="masthead__route-tag" style={{ color: accentColor }}>
             AMENDMENT {amendment.roman}
           </span>
         </div>
@@ -90,29 +94,46 @@ export function StandaloneAmendmentClient({ amendment }: StandaloneAmendmentClie
           <span>∕</span>
           <Link href="/amendments">AMENDMENTS</Link>
           <span>∕</span>
-          <span style={{ color: isFirst ? 'var(--acid)' : 'var(--cyan)' }}>{amendment.shortTitle}</span>
+          <span style={{ color: accentColor }}>{amendment.shortTitle}</span>
         </div>
 
         <AmendmentReader amendment={amendment} standalone />
 
         {/* Quick Transition between Amendments */}
-        <div style={{ marginTop: '48px', padding: '24px', background: 'rgba(18, 20, 17, 0.7)', border: '1px solid var(--line-mid)', borderRadius: '4px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-          <div>
-            <span style={{ font: '700 10px var(--mono)', color: 'var(--ash)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-              ACCOMPANYING CODEX
-            </span>
-            <div style={{ font: '750 18px var(--display)', color: 'var(--bone)', textTransform: 'uppercase', marginTop: '4px' }}>
-              {otherAmendment.title}
-            </div>
+        <div style={{ marginTop: '48px', padding: '24px', background: 'rgba(18, 20, 17, 0.7)', border: '1px solid var(--line-mid)', borderRadius: '4px' }}>
+          <span style={{ font: '700 10px var(--mono)', color: 'var(--ash)', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'block', marginBottom: '16px' }}>
+            ACCOMPANYING INSTITUTIONAL CODICES
+          </span>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
+            {AMENDMENTS.filter((a) => a.slug !== amendment.slug).map((other) => {
+              const otherAccent =
+                other.slug === '1'
+                  ? 'var(--acid)'
+                  : other.slug === '2'
+                  ? 'var(--cyan)'
+                  : 'var(--amber)';
+              return (
+                <div key={other.id} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '16px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--line-dim)', borderRadius: '4px' }}>
+                  <div style={{ marginBottom: '12px' }}>
+                    <span style={{ font: '700 10px var(--mono)', color: otherAccent }}>
+                      CODEX {other.roman} ∕∕ {other.number}
+                    </span>
+                    <div style={{ font: '750 16px var(--display)', color: 'var(--bone)', textTransform: 'uppercase', marginTop: '4px' }}>
+                      {other.title}
+                    </div>
+                  </div>
+                  <Link
+                    href={`/amendments/${other.slug}`}
+                    className="amendment-copy-btn"
+                    style={{ textDecoration: 'none', alignSelf: 'flex-start' }}
+                    onClick={() => sound.playClick(1000, 0.02)}
+                  >
+                    READ {other.shortTitle.toUpperCase()} →
+                  </Link>
+                </div>
+              );
+            })}
           </div>
-          <Link
-            href={`/amendments/${otherAmendment.slug}`}
-            className="amendment-copy-btn"
-            style={{ textDecoration: 'none' }}
-            onClick={() => sound.playClick(1000, 0.02)}
-          >
-            READ {otherAmendment.shortTitle.toUpperCase()} →
-          </Link>
         </div>
       </div>
     </main>

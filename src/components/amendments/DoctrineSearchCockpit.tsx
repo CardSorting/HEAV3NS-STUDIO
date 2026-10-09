@@ -5,7 +5,7 @@
 import React, { useRef, useEffect } from 'react';
 import { sound } from '../../core/audio';
 
-export type ViewMode = 'all' | 'amendment-1' | 'amendment-2';
+export type ViewMode = 'all' | 'amendment-1' | 'amendment-2' | 'amendment-3';
 
 interface DoctrineSearchCockpitProps {
   searchQuery: string;
@@ -14,6 +14,7 @@ interface DoctrineSearchCockpitProps {
   onViewModeChange: (mode: ViewMode) => void;
   matchCount?: number;
   totalArticles: number;
+  onOpenCommandPalette?: () => void;
 }
 
 const PRESET_TOPICS = [
@@ -24,6 +25,10 @@ const PRESET_TOPICS = [
   { label: 'Manifested Agency', query: 'manifest' },
   { label: 'Initiative', query: 'initiative' },
   { label: 'Cultural Gravity', query: 'gravity' },
+  { label: 'Institutional Identity', query: 'identity' },
+  { label: 'Authentic Provenance', query: 'provenance' },
+  { label: 'Living Artifact', query: 'artifact' },
+  { label: 'Permissible Inheritance', query: 'inheritance' },
 ];
 
 export function DoctrineSearchCockpit({
@@ -33,10 +38,11 @@ export function DoctrineSearchCockpit({
   onViewModeChange,
   matchCount,
   totalArticles,
+  onOpenCommandPalette,
 }: DoctrineSearchCockpitProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Global keyboard shortcut: Press '/' or 'Cmd+K' to focus search
+  // Global keyboard shortcut: Press '/' or 'Cmd+K' to focus search or open Spotlight
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
@@ -49,14 +55,21 @@ export function DoctrineSearchCockpit({
 
       if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key === 'k')) {
         e.preventDefault();
-        inputRef.current?.focus();
         sound.playClick(1000, 0.02);
+        if (onOpenCommandPalette) {
+          onOpenCommandPalette();
+        } else {
+          inputRef.current?.focus();
+        }
       } else if (e.key === '1') {
         onViewModeChange('amendment-1');
         sound.playClick(900, 0.02);
       } else if (e.key === '2') {
         onViewModeChange('amendment-2');
         sound.playClick(1050, 0.02);
+      } else if (e.key === '3') {
+        onViewModeChange('amendment-3');
+        sound.playClick(1100, 0.02);
       } else if (e.key === '0') {
         onViewModeChange('all');
         sound.playClick(950, 0.02);
@@ -79,7 +92,7 @@ export function DoctrineSearchCockpit({
             className="cockpit-input"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search doctrine articles or axioms (e.g. 'open source', 'manifest', 'gravity')..."
+            placeholder="Search doctrine articles or axioms (e.g. 'open source', 'manifest', 'identity')..."
             aria-label="Filter doctrine articles"
           />
           {searchQuery ? (
@@ -93,6 +106,15 @@ export function DoctrineSearchCockpit({
               title="Clear search [Esc]"
             >
               ✕
+            </button>
+          ) : onOpenCommandPalette ? (
+            <button
+              type="button"
+              className="cockpit-shortcut-badge"
+              title="Open Spotlight Command Palette (⌘K or /)"
+              onClick={onOpenCommandPalette}
+            >
+              /
             </button>
           ) : (
             <span className="cockpit-shortcut-badge" title="Press '/' to search">
@@ -141,6 +163,19 @@ export function DoctrineSearchCockpit({
           >
             <span>Ⅱ AGENCY</span>
             <kbd className="mode-kbd">2</kbd>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={viewMode === 'amendment-3'}
+            className={`cockpit-mode-btn ${viewMode === 'amendment-3' ? 'cockpit-mode-btn--active' : ''}`}
+            onClick={() => {
+              sound.playClick(1100, 0.02);
+              onViewModeChange('amendment-3');
+            }}
+          >
+            <span>Ⅲ IDENTITY</span>
+            <kbd className="mode-kbd">3</kbd>
           </button>
         </div>
       </div>

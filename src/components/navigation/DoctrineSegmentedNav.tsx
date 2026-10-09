@@ -51,12 +51,12 @@ export function DoctrineSegmentedNav({ activeDoc, className = '' }: DoctrineSegm
           sound.playClick(1050, 0.02);
           mandateAudio.pause(true);
         }}
-        title="Institutional Amendments: Adopted governing principles (I & II)"
+        title="Institutional Amendments: Adopted governing principles (I, II & III)"
       >
         <span className="tab-pill-dot" />
         <span className="tab-doc-id">DOC-002</span>
         <span className="tab-doc-title">AMENDMENTS</span>
-        <span className="tab-doc-count">I & II</span>
+        <span className="tab-doc-count">I, II & III</span>
       </Link>
 
       <Link

@@ -3,7 +3,7 @@
 /** [LAYER: UI] Sticky Table of Contents & Outline Rail: Mirrors Linear Method, Stripe Docs */
 
 import React from 'react';
-import { AMENDMENT_I, AMENDMENT_II } from '../../domain/amendments';
+import { AMENDMENT_I, AMENDMENT_II, AMENDMENT_III } from '../../domain/amendments';
 import { sound } from '../../core/audio';
 
 interface AmendmentsOutlineRailProps {
@@ -68,6 +68,33 @@ export function AmendmentsOutlineRail({ activeSection, onNavigate }: AmendmentsO
                 <button
                   type="button"
                   className={`outline-item outline-item--two ${activeSection === art.id ? 'outline-item--active' : ''}`}
+                  onClick={() => handleClick(art.id)}
+                  aria-current={activeSection === art.id ? 'location' : undefined}
+                >
+                  <span className="art-roman">{art.roman}</span>
+                  <span className="art-label">{art.shortLabel}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Amendment III Group */}
+        <div className="outline-group outline-group--three">
+          <button
+            type="button"
+            className={`outline-group__title ${activeSection === 'amendment-3' ? 'outline-group__title--active' : ''}`}
+            onClick={() => handleClick('amendment-3')}
+          >
+            <span className="outline-num">03</span>
+            <span className="outline-label">AMENDMENT III</span>
+          </button>
+          <ul className="outline-sublist">
+            {AMENDMENT_III.articles.map((art) => (
+              <li key={art.id}>
+                <button
+                  type="button"
+                  className={`outline-item outline-item--three ${activeSection === art.id ? 'outline-item--active' : ''}`}
                   onClick={() => handleClick(art.id)}
                   aria-current={activeSection === art.id ? 'location' : undefined}
                 >

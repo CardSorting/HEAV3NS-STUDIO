@@ -4,7 +4,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import type { Amendment } from '../../domain/amendments';
+import type { Amendment, AmendmentArticle } from '../../domain/amendments';
 import { MachineLabel } from '../primitives/MachineLabel';
 import { sound } from '../../core/audio';
 
@@ -13,6 +13,27 @@ interface AmendmentReaderProps {
   standalone?: boolean;
   searchQuery?: string;
   onToast?: (message: string, icon?: string) => void;
+  onOpenCitation?: (article: AmendmentArticle) => void;
+}
+
+function highlightMatch(text: string, query: string): React.ReactNode {
+  const clean = query.trim();
+  if (!clean) return text;
+  try {
+    const regex = new RegExp(`(${clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    const parts = text.split(regex);
+    return parts.map((part, i) =>
+      regex.test(part) ? (
+        <mark key={i} className="doctrine-search-highlight">
+          {part}
+        </mark>
+      ) : (
+        part
+      )
+    );
+  } catch {
+    return text;
+  }
 }
 
 export function AmendmentReader({
@@ -20,9 +41,11 @@ export function AmendmentReader({
   standalone = false,
   searchQuery = '',
   onToast,
+  onOpenCitation,
 }: AmendmentReaderProps) {
   const [copyStatus, setCopyStatus] = useState<string>('');
   const isSecond = amendment.slug === '2';
+  const isThird = amendment.slug === '3';
 
   const cleanQuery = searchQuery.trim().toLowerCase();
 
@@ -93,12 +116,12 @@ export function AmendmentReader({
   return (
     <article
       id={amendment.id}
-      className={`amendment-section ${isSecond ? 'amendment-section--two' : ''}`}
+      className={`amendment-section ${isSecond ? 'amendment-section--two' : ''} ${isThird ? 'amendment-section--three' : ''}`}
       aria-labelledby={`${amendment.id}-heading`}
     >
       <header className="amendment-section__header">
         <div className="amendment-section__topline">
-          <MachineLabel accent={!isSecond} dot prefix={`CODEX // ${amendment.number}`}>
+          <MachineLabel accent={!isSecond && !isThird} dot prefix={`CODEX // ${amendment.number}`}>
             {amendment.classification}
           </MachineLabel>
           <div className="amendment-telemetry-meta">
@@ -144,9 +167,9 @@ export function AmendmentReader({
                 <span className="article-block__numeral">Article {art.roman}</span>
                 <span style={{ color: 'var(--ash)' }}>—</span>
                 <h3 id={`${art.id}-title`} className="article-block__title">
-                  {art.title}
+                  {highlightMatch(art.title, searchQuery)}
                 </h3>
-                {/* Permallink Anchor Button */}
+                {/* Permalink Anchor Button */}
                 <button
                   type="button"
                   className="article-anchor-btn"
@@ -156,6 +179,20 @@ export function AmendmentReader({
                 >
                   <span className="anchor-hash">#</span>
                   <span className="anchor-tooltip">Copy Link</span>
+                </button>
+                {/* Inline Citation Generator Trigger */}
+                <button
+                  type="button"
+                  className="article-cite-btn"
+                  onClick={() => {
+                    sound.playClick(1000, 0.02);
+                    onOpenCitation?.(art);
+                  }}
+                  title={`Generate citation for Article ${art.roman}`}
+                  aria-label={`Generate citation for Article ${art.roman}: ${art.title}`}
+                >
+                  <span className="cite-icon">⚖</span>
+                  <span className="cite-label">CITE</span>
                 </button>
               </div>
               {art.tag && <span className="article-block__tag">[{art.tag}]</span>}
@@ -168,7 +205,7 @@ export function AmendmentReader({
                   return (
                     <div key={pIdx} className="article-axiom-wrapper">
                       <blockquote className="article-block__axiom">
-                        {p}
+                        {highlightMatch(p, searchQuery)}
                       </blockquote>
                       <button
                         type="button"
@@ -183,7 +220,7 @@ export function AmendmentReader({
                     </div>
                   );
                 }
-                return <p key={pIdx}>{p}</p>;
+                return <p key={pIdx}>{highlightMatch(p, searchQuery)}</p>;
               })}
             </div>
           </section>

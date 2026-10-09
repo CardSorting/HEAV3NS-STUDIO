@@ -3,7 +3,7 @@
 /** [LAYER: UI] Mobile Fast Article Jump Dock & Drawer */
 
 import React, { useState } from 'react';
-import { AMENDMENT_I, AMENDMENT_II } from '../../domain/amendments';
+import { AMENDMENT_I, AMENDMENT_II, AMENDMENT_III } from '../../domain/amendments';
 import { sound } from '../../core/audio';
 
 interface AmendmentsMobileDockProps {
@@ -37,7 +37,7 @@ export function AmendmentsMobileDock({ activeSection, onNavigate }: AmendmentsMo
           aria-haspopup="dialog"
         >
           <span className="dock-icon">📑</span>
-          <span className="dock-label">JUMP TO ARTICLE (11)</span>
+          <span className="dock-label">JUMP TO ARTICLE (17)</span>
           <span className="dock-chevron">{isOpen ? '▼' : '▲'}</span>
         </button>
       </div>
@@ -109,6 +109,31 @@ export function AmendmentsMobileDock({ activeSection, onNavigate }: AmendmentsMo
                       key={art.id}
                       type="button"
                       className={`drawer-art-btn drawer-art-btn--two ${activeSection === art.id ? 'drawer-art-btn--active' : ''}`}
+                      onClick={() => handleSelect(art.id)}
+                    >
+                      <span className="art-btn-num">{art.roman}</span>
+                      <span className="art-btn-title">{art.shortLabel}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Amendment III */}
+              <div className="drawer-section drawer-section--three">
+                <button
+                  type="button"
+                  className="drawer-sec-title"
+                  onClick={() => handleSelect('amendment-3')}
+                >
+                  <span className="sec-tag">AMD 03</span>
+                  <span>THE INTEGRITY OF INSTITUTIONAL IDENTITY</span>
+                </button>
+                <div className="drawer-items-grid">
+                  {AMENDMENT_III.articles.map((art) => (
+                    <button
+                      key={art.id}
+                      type="button"
+                      className={`drawer-art-btn drawer-art-btn--three ${activeSection === art.id ? 'drawer-art-btn--active' : ''}`}
                       onClick={() => handleSelect(art.id)}
                     >
                       <span className="art-btn-num">{art.roman}</span>

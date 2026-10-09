@@ -5,12 +5,16 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import './amendments.css';
-import { AMENDMENT_I, AMENDMENT_II, AMENDMENTS, searchDoctrine } from '../../domain/amendments';
+import { AMENDMENT_I, AMENDMENT_II, AMENDMENT_III, AMENDMENTS, searchDoctrine, type AmendmentArticle } from '../../domain/amendments';
 import { AmendmentReader } from './AmendmentReader';
 import { AmendmentsOutlineRail } from './AmendmentsOutlineRail';
 import { DoctrineSearchCockpit, type ViewMode } from './DoctrineSearchCockpit';
 import { AmendmentsMobileDock } from './AmendmentsMobileDock';
 import { DoctrineToast, type DoctrineToastMessage } from './DoctrineToast';
+import { AmendmentsCommandPalette } from './AmendmentsCommandPalette';
+import { AmendmentsCitationModal } from './AmendmentsCitationModal';
+import { AmendmentsShortcutsModal } from './AmendmentsShortcutsModal';
+import { AmendmentsStickyBar } from './AmendmentsStickyBar';
 import { DoctrineSegmentedNav } from '../navigation/DoctrineSegmentedNav';
 import { NoiseOverlay } from '../primitives/NoiseOverlay';
 import { MachineLabel } from '../primitives/MachineLabel';
@@ -24,6 +28,16 @@ export function AmendmentsPageClient() {
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [toast, setToast] = useState<DoctrineToastMessage | null>(null);
 
+  // World-class UX & Ergonomics States
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+  const [isCitationOpen, setIsCitationOpen] = useState(false);
+  const [citationArticle, setCitationArticle] = useState<AmendmentArticle | null>(null);
+  const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
+  const [isFocusMode, setIsFocusMode] = useState(false);
+  const [isStickyBarVisible, setIsStickyBarVisible] = useState(false);
+  const [typographyScale, setTypographyScale] = useState<'standard' | 'comfortable' | 'spacious'>('standard');
+  const [isAudioEnabled, setIsAudioEnabled] = useState(sound.enabled);
+
   const sectionRefs = useRef<Record<string, HTMLElement>>({});
 
   // Trigger toast notification
@@ -35,6 +49,85 @@ export function AmendmentsPageClient() {
     });
   }, []);
 
+  const openCitationModal = useCallback((article?: AmendmentArticle) => {
+    setCitationArticle(article || null);
+    setIsCitationOpen(true);
+  }, []);
+
+  const toggleFocusMode = useCallback(() => {
+    sound.playClick(1150, 0.02);
+    setIsFocusMode((prev) => {
+      const next = !prev;
+      showToast(next ? 'Entered Distraction-Free Focus Mode' : 'Exited Focus Mode', '⛶');
+      return next;
+    });
+  }, [showToast]);
+
+  const cycleTypography = useCallback(() => {
+    sound.playClick(1050, 0.02);
+    setTypographyScale((prev) => {
+      if (prev === 'standard') {
+        showToast('Typography: Comfortable Reading (+12%)', 'A');
+        return 'comfortable';
+      }
+      if (prev === 'comfortable') {
+        showToast('Typography: Spacious Reading (+25%)', 'A');
+        return 'spacious';
+      }
+      showToast('Typography: Standard Canonical (100%)', 'A');
+      return 'standard';
+    });
+  }, [showToast]);
+
+  const toggleAudio = useCallback(() => {
+    const next = sound.toggle();
+    setIsAudioEnabled(next);
+    showToast(next ? 'Audio Synthesizer: Active' : 'Audio Synthesizer: Muted', next ? '🔊' : '🔇');
+  }, [showToast]);
+
+  const copyCodex = useCallback(
+    (codexNum: 1 | 2 | 3 | 'all') => {
+      sound.playClick(1100, 0.02);
+      let text = '';
+      if (codexNum === 'all') {
+        text = AMENDMENTS.map((amd) => {
+          let amdText = `${amd.title}\n${amd.subtitle || ''}\n${amd.date} · ${amd.status}\n\n`;
+          if (amd.preamble) amdText += amd.preamble.join('\n\n') + '\n\n';
+          amd.articles.forEach((art) => {
+            amdText += `Article ${art.roman} — ${art.title}\n${art.paragraphs.join('\n\n')}\n\n`;
+          });
+          if (amd.ratification) {
+            amdText += `Ratification:\n${amd.ratification.principles.join('\n')}\n${amd.ratification.closingInjunction}\n${amd.ratification.signoff}\n`;
+          }
+          return amdText;
+        }).join('\n==============================\n\n');
+        showToast('Copied full 17-article Institutional Codex to clipboard', '✓');
+      } else {
+        const amd = AMENDMENTS[codexNum - 1];
+        if (amd) {
+          text = `${amd.title}\n${amd.subtitle || ''}\n${amd.date} · ${amd.status}\n\n`;
+          if (amd.preamble) text += amd.preamble.join('\n\n') + '\n\n';
+          amd.articles.forEach((art) => {
+            text += `Article ${art.roman} — ${art.title}\n${art.paragraphs.join('\n\n')}\n\n`;
+          });
+          if (amd.ratification) {
+            text += `Ratification:\n${amd.ratification.principles.join('\n')}\n${amd.ratification.closingInjunction}\n${amd.ratification.signoff}\n`;
+          }
+          showToast(`Copied verbatim text of ${amd.shortTitle}`, '✓');
+        }
+      }
+      if (text) {
+        navigator.clipboard.writeText(text.trim()).catch(() => {});
+      }
+    },
+    [showToast]
+  );
+
+  const scrollToTop = useCallback(() => {
+    sound.playClick(1000, 0.02);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   // Compute matched articles count when searching
   const searchMatches = useMemo(() => {
     if (!searchQuery.trim()) return null;
@@ -42,7 +135,7 @@ export function AmendmentsPageClient() {
   }, [searchQuery]);
 
   const totalArticleCount = useMemo(() => {
-    return AMENDMENT_I.articles.length + AMENDMENT_II.articles.length;
+    return AMENDMENT_I.articles.length + AMENDMENT_II.articles.length + AMENDMENT_III.articles.length;
   }, []);
 
   const matchedArticleCount = useMemo(() => {
@@ -50,7 +143,7 @@ export function AmendmentsPageClient() {
     return searchMatches.length;
   }, [searchMatches, totalArticleCount]);
 
-  // Track Scroll Progress Percentage (0-100)
+  // Track Scroll Progress Percentage (0-100) & Sticky Bar Visibility
   useEffect(() => {
     const handleScroll = () => {
       const totalH = document.documentElement.scrollHeight - window.innerHeight;
@@ -58,11 +151,83 @@ export function AmendmentsPageClient() {
         const p = Math.min(100, Math.max(0, (window.scrollY / totalH) * 100));
         setScrollProgress(p);
       }
+      setIsStickyBarVisible(window.scrollY > 280);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Global Keyboard Navigation Shortcuts
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      const activeEl = document.activeElement;
+      const isInput =
+        activeEl instanceof HTMLInputElement ||
+        activeEl instanceof HTMLTextAreaElement ||
+        activeEl instanceof HTMLSelectElement;
+
+      // ⌘K or Ctrl+K or / (outside inputs) -> Open Spotlight Command Palette
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsPaletteOpen(true);
+        return;
+      }
+      if (!isInput && e.key === '/') {
+        e.preventDefault();
+        setIsPaletteOpen(true);
+        return;
+      }
+
+      // If any modal is open, let the modal handle Esc, etc.
+      if (isPaletteOpen || isCitationOpen || isShortcutsOpen) {
+        return;
+      }
+
+      if (isInput) return;
+
+      if (e.key === '?') {
+        e.preventDefault();
+        sound.playClick(1000, 0.02);
+        setIsShortcutsOpen(true);
+      } else if (e.key.toLowerCase() === 'c') {
+        e.preventDefault();
+        sound.playClick(1050, 0.02);
+        setIsCitationOpen(true);
+      } else if (e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        toggleFocusMode();
+      } else if (e.key.toLowerCase() === 't') {
+        e.preventDefault();
+        cycleTypography();
+      } else if (e.key.toLowerCase() === 'm') {
+        e.preventDefault();
+        toggleAudio();
+      } else if (e.key === '0') {
+        e.preventDefault();
+        sound.playClick(900, 0.02);
+        setViewMode('all');
+      } else if (e.key === '1') {
+        e.preventDefault();
+        sound.playClick(950, 0.02);
+        setViewMode('amendment-1');
+        scrollTo('amendment-1');
+      } else if (e.key === '2') {
+        e.preventDefault();
+        sound.playClick(1000, 0.02);
+        setViewMode('amendment-2');
+        scrollTo('amendment-2');
+      } else if (e.key === '3') {
+        e.preventDefault();
+        sound.playClick(1050, 0.02);
+        setViewMode('amendment-3');
+        scrollTo('amendment-3');
+      }
+    };
+
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, [isPaletteOpen, isCitationOpen, isShortcutsOpen, toggleFocusMode, cycleTypography, toggleAudio]);
 
   // Track Intersection for Outline ScrollSpy
   useEffect(() => {
@@ -71,6 +236,8 @@ export function AmendmentsPageClient() {
       ...AMENDMENT_I.articles.map((a) => a.id),
       'amendment-2',
       ...AMENDMENT_II.articles.map((a) => a.id),
+      'amendment-3',
+      ...AMENDMENT_III.articles.map((a) => a.id),
     ];
 
     const observer = new IntersectionObserver(
@@ -121,7 +288,11 @@ export function AmendmentsPageClient() {
   };
 
   return (
-    <main className="heav3ns-experience heav3ns-amendments-surface">
+    <main
+      className={`heav3ns-experience heav3ns-amendments-surface ${
+        isFocusMode ? 'heav3ns-amendments-surface--focus' : ''
+      } typography-scale--${typographyScale}`}
+    >
       <a className="skip-link" href="#doctrine-content">
         Skip to Amendments
       </a>
@@ -135,6 +306,25 @@ export function AmendmentsPageClient() {
 
       {/* Persistent Analog Texture */}
       <NoiseOverlay />
+
+      {/* Apple / Stripe-style Sticky Reading Context Bar */}
+      <AmendmentsStickyBar
+        isVisible={isStickyBarVisible}
+        activeSection={activeSection}
+        viewMode={viewMode}
+        onSelectViewMode={setViewMode}
+        scrollProgress={scrollProgress}
+        onOpenCommandPalette={() => setIsPaletteOpen(true)}
+        onOpenCitation={() => openCitationModal()}
+        onOpenShortcuts={() => setIsShortcutsOpen(true)}
+        onToggleFocusMode={toggleFocusMode}
+        isFocusMode={isFocusMode}
+        onCycleTypography={cycleTypography}
+        typographyScale={typographyScale}
+        isAudioEnabled={isAudioEnabled}
+        onToggleAudio={toggleAudio}
+        onScrollToTop={scrollToTop}
+      />
 
       {/* World-Class Masthead with Unified Doctrine Segmented Control */}
       <header className="masthead" role="banner">
@@ -210,8 +400,8 @@ export function AmendmentsPageClient() {
           <ArchivalBadge serial="H3-DOC-002" classification="SOVEREIGN DOCTRINE" variant="barcode" accent />
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <span className="telemetry-pill">RATIFIED OCT 9, 2026</span>
-            <span className="telemetry-pill">11 ARTICLES CODIFIED</span>
-            <span className="telemetry-pill">~4 MIN TOTAL READ</span>
+            <span className="telemetry-pill">17 ARTICLES CODIFIED</span>
+            <span className="telemetry-pill">~6 MIN TOTAL READ</span>
           </div>
         </div>
 
@@ -221,12 +411,12 @@ export function AmendmentsPageClient() {
 
         <p className="amendments-hero__lead">
           These amendments supplement the existing HEAV3NS institutional mandate and its thirty-year horizon.
-          They formalize the distribution of computational agency beyond concentrated authority and codify the
-          sovereignty of manifested action.
+          They formalize the distribution of computational agency beyond concentrated authority, codify the
+          sovereignty of manifested action, and protect the authentic integrity of institutional identity.
         </p>
 
         {/* Quick Directory Cards (Always accessible for rapid skimming) */}
-        {!searchQuery && viewMode === 'all' && (
+        {!isFocusMode && !searchQuery && viewMode === 'all' && (
           <div className="amendments-deck" id="amendments-deck" role="region" aria-label="Amendment Directory">
             {/* Card 1 */}
             <a
@@ -301,6 +491,43 @@ export function AmendmentsPageClient() {
                 <span>───────→</span>
               </div>
             </a>
+
+            {/* Card 3 */}
+            <a
+              href="#amendment-3"
+              className="amendment-card amendment-card--three"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo('amendment-3');
+              }}
+            >
+              <div>
+                <div className="amendment-card__head">
+                  <span className="amendment-card__badge">AMENDMENT 03 ∕∕ 6 ARTICLES</span>
+                  <span className="amendment-card__roman">III</span>
+                </div>
+                <h2 className="amendment-card__title">
+                  The Integrity of Institutional Identity
+                </h2>
+                <div className="amendments-card__meta-strip">
+                  <span>~2 MIN READ</span>
+                  <span>·</span>
+                  <span>360 WORDS</span>
+                  <span>·</span>
+                  <span>REVISED GOVERNING TEXT</span>
+                </div>
+                <p className="amendment-card__desc">
+                  {AMENDMENT_III.summary}
+                </p>
+                <div className="amendment-card__quote">
+                  "{AMENDMENT_III.axiom}"
+                </div>
+              </div>
+              <div className="amendment-card__action">
+                <span>JUMP TO CODEX III</span>
+                <span>───────→</span>
+              </div>
+            </a>
           </div>
         )}
 
@@ -312,16 +539,24 @@ export function AmendmentsPageClient() {
           onViewModeChange={setViewMode}
           matchCount={matchedArticleCount}
           totalArticles={totalArticleCount}
+          onOpenCommandPalette={() => setIsPaletteOpen(true)}
         />
       </section>
 
       {/* Dual Layout: Outline Rail + Reading Surface */}
-      <div className="amendments-dual-layout" id="doctrine-content">
-        {/* Sticky Desktop Outline Rail */}
-        <AmendmentsOutlineRail
-          activeSection={activeSection}
-          onNavigate={scrollTo}
-        />
+      <div
+        className={`amendments-dual-layout ${
+          isFocusMode ? 'amendments-dual-layout--focus' : ''
+        }`}
+        id="doctrine-content"
+      >
+        {/* Sticky Desktop Outline Rail (Hidden in Focus Mode) */}
+        {!isFocusMode && (
+          <AmendmentsOutlineRail
+            activeSection={activeSection}
+            onNavigate={scrollTo}
+          />
+        )}
 
         {/* Main Content Area */}
         <div className="amendments-content">
@@ -331,6 +566,7 @@ export function AmendmentsPageClient() {
               amendment={AMENDMENT_I}
               searchQuery={searchQuery}
               onToast={showToast}
+              onOpenCitation={openCitationModal}
             />
           )}
 
@@ -340,6 +576,17 @@ export function AmendmentsPageClient() {
               amendment={AMENDMENT_II}
               searchQuery={searchQuery}
               onToast={showToast}
+              onOpenCitation={openCitationModal}
+            />
+          )}
+
+          {/* Amendment III */}
+          {(viewMode === 'all' || viewMode === 'amendment-3') && (
+            <AmendmentReader
+              amendment={AMENDMENT_III}
+              searchQuery={searchQuery}
+              onToast={showToast}
+              onOpenCitation={openCitationModal}
             />
           )}
 
@@ -351,7 +598,7 @@ export function AmendmentsPageClient() {
                 No matching articles found
               </h3>
               <p style={{ color: 'var(--silver)', fontSize: '14px', margin: '0 0 20px' }}>
-                No articles matched "{searchQuery}". Try searching for "commons", "open source", "manifest", "gravity", or "agency".
+                No articles matched "{searchQuery}". Try searching for "commons", "open source", "manifest", "gravity", "identity", "provenance", or "agency".
               </p>
               <button
                 type="button"
@@ -442,6 +689,32 @@ export function AmendmentsPageClient() {
 
       {/* Tactile Notification Toast */}
       <DoctrineToast toast={toast} onDismiss={() => setToast(null)} />
+
+      {/* Raycast / Linear Spotlight Command Palette (⌘K or /) */}
+      <AmendmentsCommandPalette
+        isOpen={isPaletteOpen}
+        onClose={() => setIsPaletteOpen(false)}
+        onSelectViewMode={setViewMode}
+        onScrollTo={scrollTo}
+        onOpenCitation={openCitationModal}
+        onCopyCodex={copyCodex}
+        onToggleFocusMode={toggleFocusMode}
+        isFocusMode={isFocusMode}
+      />
+
+      {/* Institutional Legal & Academic Citation Generator Modal (C) */}
+      <AmendmentsCitationModal
+        isOpen={isCitationOpen}
+        onClose={() => setIsCitationOpen(false)}
+        initialArticle={citationArticle}
+        onToast={showToast}
+      />
+
+      {/* Power-User Keyboard Navigation Shortcuts Guide Modal (?) */}
+      <AmendmentsShortcutsModal
+        isOpen={isShortcutsOpen}
+        onClose={() => setIsShortcutsOpen(false)}
+      />
     </main>
   );
 }

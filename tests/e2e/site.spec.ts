@@ -96,7 +96,7 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     );
   });
 
-  test('amendments page loads, displays both amendments with full text and links to them', async ({
+  test('amendments page loads, displays all three amendments with full text and links to them', async ({
     page,
   }) => {
     const res = await page.goto('/amendments');
@@ -105,13 +105,16 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     // Title and heading
     await expect(page.locator('.amendments-title')).toContainText('INSTITUTIONAL AMENDMENTS');
 
-    // Directory links to both amendments
+    // Directory links to all amendments
     await expect(page.locator('#amendments-deck')).toBeVisible();
     await expect(page.locator('#amendments-deck')).toContainText(
       'The Rebellion Against Concentrated Gravity',
     );
     await expect(page.locator('#amendments-deck')).toContainText(
       'The Doctrine of Manifested Agency',
+    );
+    await expect(page.locator('#amendments-deck')).toContainText(
+      'The Integrity of Institutional Identity',
     );
 
     // Amendment I full text presence
@@ -127,6 +130,16 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(amd2).toContainText('We do not wait to be chosen.');
     await expect(amd2).toContainText('The artist does not pitch. The institution opens the doors.');
     await expect(amd2).toContainText('Doctrine of Manifested Agency');
+
+    // Amendment III full text presence
+    const amd3 = page.locator('#amendment-3');
+    await expect(amd3).toBeVisible();
+    await expect(amd3).toContainText('Freedom of Artistic Expression');
+    await expect(amd3).toContainText('Resemblance does not constitute succession.');
+    await expect(amd3).toContainText(
+      'The freedom to borrow does not confer the authority to impersonate.',
+    );
+    await expect(amd3).toContainText('Controversy may emerge from the work.');
 
     // Reciprocal link back to manifesto
     const manifestoLink = page.locator('a[href="/manifesto"]').first();
@@ -151,12 +164,21 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     expect(res1?.status()).toBe(200);
     await expect(page.locator('h2')).toContainText('Institutional Amendment I');
     await expect(page.locator('a[href="/amendments/2"]')).toBeVisible();
+    await expect(page.locator('a[href="/amendments/3"]')).toBeVisible();
 
     // Amendment 2 standalone
     const res2 = await page.goto('/amendments/2');
     expect(res2?.status()).toBe(200);
     await expect(page.locator('h2')).toContainText('Amendment II');
     await expect(page.locator('a[href="/amendments/1"]')).toBeVisible();
+    await expect(page.locator('a[href="/amendments/3"]')).toBeVisible();
+
+    // Amendment 3 standalone
+    const res3 = await page.goto('/amendments/3');
+    expect(res3?.status()).toBe(200);
+    await expect(page.locator('h2')).toContainText('Amendment III');
+    await expect(page.locator('a[href="/amendments/1"]')).toBeVisible();
+    await expect(page.locator('a[href="/amendments/2"]')).toBeVisible();
   });
 
   test('doctrine search cockpit and outline rail function smoothly', async ({ page }) => {
@@ -167,6 +189,7 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(outlineRail).toBeVisible();
     await expect(outlineRail).toContainText('AMENDMENT I');
     await expect(outlineRail).toContainText('AMENDMENT II');
+    await expect(outlineRail).toContainText('AMENDMENT III');
 
     // Search Cockpit input
     const searchInput = page.locator('.cockpit-input');
@@ -186,13 +209,96 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(manifestoTab).toBeVisible();
   });
 
-  test('charter page loads with all 10 articles, preamble, and institutional covenant', async ({ page }) => {
+  test('amendments spotlight command palette opens via keyboard and executes actions', async ({
+    page,
+  }) => {
+    await page.goto('/amendments');
+
+    // Open command palette via keyboard shortcut
+    await page.keyboard.press('ControlOrMeta+KeyK');
+    const palette = page.locator('.amendments-palette-card');
+    await expect(palette).toBeVisible();
+
+    // Search for "identity"
+    const paletteInput = page.locator('.amendments-palette-input');
+    await paletteInput.fill('identity');
+    await expect(page.locator('.amendments-palette-item').first()).toContainText(
+      'Institutional Identity',
+    );
+
+    // Press Escape to dismiss
+    await page.keyboard.press('Escape');
+    await expect(palette).not.toBeVisible();
+  });
+
+  test('amendments legal citation generator and keyboard shortcuts guide open properly', async ({
+    page,
+  }) => {
+    await page.goto('/amendments');
+
+    // Press 'c' to open citation modal
+    await page.locator('body').click();
+    await page.keyboard.press('c');
+    const citationModal = page.locator('.amendments-modal-card');
+    await expect(citationModal).toBeVisible();
+    await expect(page.locator('.amendments-modal-title')).toContainText(
+      'INSTITUTIONAL CITATION GENERATOR',
+    );
+
+    // Switch to Markdown format
+    await page.locator('button.citation-format-btn:has-text("Markdown Blockquote")').click();
+    await expect(page.locator('.citation-code')).toContainText('>');
+
+    // Close citation modal
+    await page.keyboard.press('Escape');
+    await expect(citationModal).not.toBeVisible();
+
+    // Press '?' to open keyboard shortcuts
+    await page.keyboard.press('?');
+    const shortcutsModal = page.locator('.amendments-modal-card--shortcuts');
+    await expect(shortcutsModal).toBeVisible();
+    await expect(page.locator('.amendments-modal-title')).toContainText('KEYBOARD SHORTCUTS');
+
+    // Close shortcuts modal via Escape
+    await page.keyboard.press('Escape');
+    await expect(shortcutsModal).not.toBeVisible();
+  });
+
+  test('amendments focus mode and sticky bar operate seamlessly', async ({ page }) => {
+    await page.goto('/amendments');
+
+    // Initial state: deck is visible
+    await expect(page.locator('#amendments-deck')).toBeVisible();
+
+    // Press 'f' to toggle Focus / Distraction-free mode
+    await page.keyboard.press('f');
+    await expect(page.locator('main.heav3ns-amendments-surface')).toHaveClass(
+      /heav3ns-amendments-surface--focus/,
+    );
+    await expect(page.locator('#amendments-deck')).not.toBeVisible();
+
+    // Toggle back
+    await page.keyboard.press('f');
+    await expect(page.locator('#amendments-deck')).toBeVisible();
+
+    // Scroll down to trigger sticky bar
+    await page.evaluate(() => window.scrollTo(0, 800));
+    const stickyBar = page.locator('.amendments-sticky-bar');
+    await expect(stickyBar).toBeVisible();
+    await expect(stickyBar).toContainText('DOC-002');
+  });
+
+  test('charter page loads with all 10 articles, preamble, and institutional covenant', async ({
+    page,
+  }) => {
     const res = await page.goto('/charter');
     expect(res?.status()).toBe(200);
 
     // Title and lead
     await expect(page.locator('.charter-title')).toContainText('CHARTER OF PUBLIC PARTICIPATION');
-    await expect(page.locator('.thesis-plaque-text')).toContainText('The work is present. Participation is voluntary.');
+    await expect(page.locator('.thesis-plaque-text')).toContainText(
+      'The work is present. Participation is voluntary.',
+    );
 
     // Preamble
     const preamble = page.locator('#preamble');
@@ -204,7 +310,9 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     const art1 = page.locator('#article-1-freedom-of-artistic-expression');
     await expect(art1).toBeVisible();
     await expect(art1).toContainText('Freedom of Artistic Expression');
-    await expect(art1).toContainText('Freedom of expression does not create an automatic right to exhibition');
+    await expect(art1).toContainText(
+      'Freedom of expression does not create an automatic right to exhibition',
+    );
 
     // Article II — Curatorial Sovereignty
     const art2 = page.locator('#article-2-curatorial-sovereignty');
@@ -216,7 +324,9 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     const art4 = page.locator('#article-4-integrity-of-works-and-provenance');
     await expect(art4).toBeVisible();
     await expect(art4).toContainText('Integrity of Works and Provenance');
-    await expect(art4).toContainText('Provenance is a historical record, not a test of artistic worth');
+    await expect(art4).toContainText(
+      'Provenance is a historical record, not a test of artistic worth',
+    );
 
     // Article VII — Partnerships & Sponsors
     const art7 = page.locator('#article-7-sponsors-patrons-and-commercial-partners');
@@ -273,7 +383,9 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(searchInput).toHaveValue('');
   });
 
-  test('charter spotlight command palette opens via keyboard and executes actions', async ({ page }) => {
+  test('charter spotlight command palette opens via keyboard and executes actions', async ({
+    page,
+  }) => {
     await page.goto('/charter');
 
     // Trigger palette with Cmd+K / Ctrl+K
@@ -283,14 +395,18 @@ test.describe('HEAV3NS site navigation and rendering', () => {
 
     // Type query "sponsor"
     await page.locator('.charter-palette-input').fill('sponsor');
-    await expect(page.locator('.charter-palette-list')).toContainText('Sponsors, Patrons, and Commercial Partners');
+    await expect(page.locator('.charter-palette-list')).toContainText(
+      'Sponsors, Patrons, and Commercial Partners',
+    );
 
     // Press Escape to dismiss
     await page.keyboard.press('Escape');
     await expect(palette).not.toBeVisible();
   });
 
-  test('charter legal citation generator and keyboard shortcuts guide open properly', async ({ page }) => {
+  test('charter legal citation generator and keyboard shortcuts guide open properly', async ({
+    page,
+  }) => {
     await page.goto('/charter');
 
     // Trigger shortcuts modal with '?'
@@ -324,7 +440,9 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     const partBriefing = page.locator('.persona-briefing-card');
     await expect(partBriefing).toBeVisible();
     await expect(partBriefing).toContainText('PARTNERSHIPS BRIEFING');
-    await expect(partBriefing).toContainText('Financial support does not confer curatorial authority');
+    await expect(partBriefing).toContainText(
+      'Financial support does not confer curatorial authority',
+    );
 
     // Artist policy briefing
     await page.goto('/artist-policy');
@@ -334,4 +452,3 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(artistBriefing).toContainText('Provenance is history');
   });
 });
-
