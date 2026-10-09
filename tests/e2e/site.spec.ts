@@ -185,4 +185,153 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     const manifestoTab = page.locator('.doctrine-segmented-tab[href="/manifesto"]').first();
     await expect(manifestoTab).toBeVisible();
   });
+
+  test('charter page loads with all 10 articles, preamble, and institutional covenant', async ({ page }) => {
+    const res = await page.goto('/charter');
+    expect(res?.status()).toBe(200);
+
+    // Title and lead
+    await expect(page.locator('.charter-title')).toContainText('CHARTER OF PUBLIC PARTICIPATION');
+    await expect(page.locator('.thesis-plaque-text')).toContainText('The work is present. Participation is voluntary.');
+
+    // Preamble
+    const preamble = page.locator('#preamble');
+    await expect(preamble).toBeVisible();
+    await expect(preamble).toContainText('HEAV3NS is an independent cultural media institution');
+    await expect(preamble).toContainText('open to interpretation, but not to disorder');
+
+    // Article I — Freedom of Artistic Expression
+    const art1 = page.locator('#article-1-freedom-of-artistic-expression');
+    await expect(art1).toBeVisible();
+    await expect(art1).toContainText('Freedom of Artistic Expression');
+    await expect(art1).toContainText('Freedom of expression does not create an automatic right to exhibition');
+
+    // Article II — Curatorial Sovereignty
+    const art2 = page.locator('#article-2-curatorial-sovereignty');
+    await expect(art2).toBeVisible();
+    await expect(art2).toContainText('Curatorial Sovereignty');
+    await expect(art2).toContainText('The institution has the right to determine what it presents');
+
+    // Article IV — Provenance
+    const art4 = page.locator('#article-4-integrity-of-works-and-provenance');
+    await expect(art4).toBeVisible();
+    await expect(art4).toContainText('Integrity of Works and Provenance');
+    await expect(art4).toContainText('Provenance is a historical record, not a test of artistic worth');
+
+    // Article VII — Partnerships & Sponsors
+    const art7 = page.locator('#article-7-sponsors-patrons-and-commercial-partners');
+    await expect(art7).toBeVisible();
+    await expect(art7).toContainText('Sponsors, Patrons, and Commercial Partners');
+    await expect(art7).toContainText('Financial support does not confer curatorial authority');
+
+    // Institutional Covenant and Final Declaration
+    const cov = page.locator('#institutional-covenant');
+    await expect(cov).toBeVisible();
+    await expect(cov).toContainText('The Institutional Covenant');
+    await expect(cov).toContainText('You are free to disagree.');
+    await expect(cov).toContainText('THE CONDITIONS OF PARTICIPATION ARE BINDING.');
+    await expect(cov).toContainText('WE ARE ALL BENEATH THE HEAV3NS.');
+  });
+
+  test('dedicated partnerships and artist-policy routes load pre-filtered', async ({ page }) => {
+    // Partnerships route
+    const resPartnerships = await page.goto('/partnerships');
+    expect(resPartnerships?.status()).toBe(200);
+    await expect(page.locator('#article-7-sponsors-patrons-and-commercial-partners')).toBeVisible();
+    await expect(page.locator('.doctrine-segmented-tab--active')).toContainText('CHARTER');
+
+    // Artist Policy route
+    const resArtist = await page.goto('/artist-policy');
+    expect(resArtist?.status()).toBe(200);
+    await expect(page.locator('#article-1-freedom-of-artistic-expression')).toBeVisible();
+    await expect(page.locator('#article-2-curatorial-sovereignty')).toBeVisible();
+    await expect(page.locator('#article-4-integrity-of-works-and-provenance')).toBeVisible();
+
+    // Charter alias route
+    const resAlias = await page.goto('/charter-for-participants');
+    expect(resAlias?.status()).toBe(200);
+    await expect(page.locator('.charter-title')).toContainText('CHARTER OF PUBLIC PARTICIPATION');
+  });
+
+  test('charter search cockpit filters articles in real-time', async ({ page }) => {
+    await page.goto('/charter');
+
+    const searchInput = page.locator('.cockpit-input');
+    await expect(searchInput).toBeVisible();
+
+    // Search for "sponsor"
+    await searchInput.fill('sponsor');
+    await expect(page.locator('.cockpit-match-metric')).toContainText('MATCH');
+    await expect(page.locator('#article-7-sponsors-patrons-and-commercial-partners')).toBeVisible();
+
+    // Search for "provenance"
+    await searchInput.fill('provenance');
+    await expect(page.locator('#article-4-integrity-of-works-and-provenance')).toBeVisible();
+
+    // Clear search
+    await page.locator('.cockpit-clear-btn').click();
+    await expect(searchInput).toHaveValue('');
+  });
+
+  test('charter spotlight command palette opens via keyboard and executes actions', async ({ page }) => {
+    await page.goto('/charter');
+
+    // Trigger palette with Cmd+K / Ctrl+K
+    await page.keyboard.press('Meta+k');
+    const palette = page.locator('.charter-palette-card');
+    await expect(palette).toBeVisible();
+
+    // Type query "sponsor"
+    await page.locator('.charter-palette-input').fill('sponsor');
+    await expect(page.locator('.charter-palette-list')).toContainText('Sponsors, Patrons, and Commercial Partners');
+
+    // Press Escape to dismiss
+    await page.keyboard.press('Escape');
+    await expect(palette).not.toBeVisible();
+  });
+
+  test('charter legal citation generator and keyboard shortcuts guide open properly', async ({ page }) => {
+    await page.goto('/charter');
+
+    // Trigger shortcuts modal with '?'
+    await page.keyboard.press('?');
+    const shortcutsModal = page.locator('.charter-modal-card');
+    await expect(shortcutsModal).toBeVisible();
+    await expect(shortcutsModal).toContainText('KEYBOARD ERGONOMICS');
+
+    // Dismiss with Escape
+    await page.keyboard.press('Escape');
+    await expect(shortcutsModal).not.toBeVisible();
+
+    // Trigger citation modal with 'c'
+    await page.keyboard.press('c');
+    const citationModal = page.locator('.charter-modal-card');
+    await expect(citationModal).toBeVisible();
+    await expect(citationModal).toContainText('LEGAL CITATION GENERATOR');
+
+    // Switch format to BibTeX
+    await page.getByRole('tab', { name: /BibTeX/ }).click();
+    await expect(page.locator('.modal-code-box code')).toContainText('@misc');
+
+    // Dismiss
+    await page.locator('.charter-modal-close-btn').click();
+    await expect(citationModal).not.toBeVisible();
+  });
+
+  test('partnerships and artist-policy pages render persona briefings', async ({ page }) => {
+    // Partnerships briefing
+    await page.goto('/partnerships');
+    const partBriefing = page.locator('.persona-briefing-card');
+    await expect(partBriefing).toBeVisible();
+    await expect(partBriefing).toContainText('PARTNERSHIPS BRIEFING');
+    await expect(partBriefing).toContainText('Financial support does not confer curatorial authority');
+
+    // Artist policy briefing
+    await page.goto('/artist-policy');
+    const artistBriefing = page.locator('.persona-briefing-card');
+    await expect(artistBriefing).toBeVisible();
+    await expect(artistBriefing).toContainText('ARTIST & PARTICIPANT BRIEFING');
+    await expect(artistBriefing).toContainText('Provenance is history');
+  });
 });
+

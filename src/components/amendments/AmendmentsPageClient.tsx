@@ -166,6 +166,13 @@ export function AmendmentsPageClient() {
             ← MANIFESTO
           </Link>
           <Link
+            href="/charter"
+            className="masthead__nav-link"
+            onClick={() => sound.playClick(1000, 0.02)}
+          >
+            CHARTER →
+          </Link>
+          <Link
             href="/self-activate"
             className="masthead__nav-link masthead__nav-link--accent"
             onClick={() => sound.playClick(1050, 0.02)}

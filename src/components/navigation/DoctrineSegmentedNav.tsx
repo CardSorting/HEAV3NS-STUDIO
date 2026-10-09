@@ -7,14 +7,17 @@ import Link from 'next/link';
 import { sound } from '../../core/audio';
 import { mandateAudio } from '../../core/mandate-audio';
 
+export type DoctrineDocType = 'manifesto' | 'amendments' | 'charter' | 'partnerships' | 'artist-policy';
+
 interface DoctrineSegmentedNavProps {
-  activeDoc: 'manifesto' | 'amendments';
+  activeDoc: DoctrineDocType;
   className?: string;
 }
 
 export function DoctrineSegmentedNav({ activeDoc, className = '' }: DoctrineSegmentedNavProps) {
   const isManifesto = activeDoc === 'manifesto';
   const isAmendments = activeDoc === 'amendments';
+  const isCharter = activeDoc === 'charter' || activeDoc === 'partnerships' || activeDoc === 'artist-policy';
 
   return (
     <nav
@@ -35,7 +38,7 @@ export function DoctrineSegmentedNav({ activeDoc, className = '' }: DoctrineSegm
       >
         <span className="tab-pill-dot" />
         <span className="tab-doc-id">DOC-001</span>
-        <span className="tab-doc-title">THE MANIFESTO</span>
+        <span className="tab-doc-title">MANIFESTO</span>
         <span className="tab-doc-count">11 CODICES</span>
       </Link>
 
@@ -48,12 +51,29 @@ export function DoctrineSegmentedNav({ activeDoc, className = '' }: DoctrineSegm
           sound.playClick(1050, 0.02);
           mandateAudio.pause(true);
         }}
-        title="Institutional Amendments: Adopted governing principles"
+        title="Institutional Amendments: Adopted governing principles (I & II)"
       >
         <span className="tab-pill-dot" />
         <span className="tab-doc-id">DOC-002</span>
         <span className="tab-doc-title">AMENDMENTS</span>
-        <span className="tab-doc-count">I & II · OCT 2026</span>
+        <span className="tab-doc-count">I & II</span>
+      </Link>
+
+      <Link
+        href="/charter"
+        role="tab"
+        aria-selected={isCharter}
+        className={`doctrine-segmented-tab ${isCharter ? 'doctrine-segmented-tab--active' : ''}`}
+        onClick={() => {
+          sound.playClick(1150, 0.02);
+          mandateAudio.pause(true);
+        }}
+        title="Charter of Public Participation: Partnerships & Artist Policy (10 Articles)"
+      >
+        <span className="tab-pill-dot" />
+        <span className="tab-doc-id">DOC-003</span>
+        <span className="tab-doc-title">CHARTER</span>
+        <span className="tab-doc-count">POLICY</span>
       </Link>
     </nav>
   );

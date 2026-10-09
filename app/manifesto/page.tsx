@@ -213,6 +213,19 @@ export default function ManifestoPage() {
                   <span className="ch-num">AMD</span>
                   <span className="ch-title">INSTITUTIONAL AMENDMENTS I & II →</span>
                 </Link>
+                <Link
+                  href="/charter"
+                  className="dropdown-amendments-link"
+                  style={{ borderTop: 'none', background: 'rgba(100, 210, 255, 0.06)', color: '#64d2ff' }}
+                  onClick={() => {
+                    sound.playClick(1000, 0.02);
+                    mandateAudio.pause(true);
+                    setShowChapterMenu(false);
+                  }}
+                >
+                  <span className="ch-num">CHT</span>
+                  <span className="ch-title">CHARTER: PARTNERSHIPS & ARTISTS →</span>
+                </Link>
               </div>
             </div>
           )}
@@ -229,6 +242,16 @@ export default function ManifestoPage() {
             }}
           >
             AMENDMENTS →
+          </Link>
+          <Link
+            href="/charter"
+            className="masthead__nav-link"
+            onClick={() => {
+              sound.playClick(950, 0.02);
+              mandateAudio.pause(true);
+            }}
+          >
+            CHARTER →
           </Link>
           <Link
             href="/about"
@@ -304,6 +327,19 @@ export default function ManifestoPage() {
           >
             <span className="item-num">AMD</span>
             <span className="item-label" style={{ color: 'var(--acid)' }}>AMENDMENTS</span>
+          </Link>
+          <Link
+            href="/charter"
+            className="index-item"
+            style={{ textDecoration: 'none', borderTop: '1px solid var(--line-subtle)', marginTop: '4px', paddingTop: '4px' }}
+            aria-label="View Charter for Participants: Partnerships and Artist Policy"
+            onClick={() => {
+              sound.playClick(1000, 0.02);
+              mandateAudio.pause(true);
+            }}
+          >
+            <span className="item-num">CHT</span>
+            <span className="item-label" style={{ color: '#64d2ff' }}>CHARTER</span>
           </Link>
         </nav>
       </aside>

@@ -86,6 +86,28 @@
   color: var(--acid);
 }
 
+@media (max-width: 768px) {
+  .doctrine-segmented-tab .tab-doc-count {
+    display: none;
+  }
+  .doctrine-segmented-tab {
+    padding: 5px 10px;
+    font-size: 10px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .doctrine-segmented-tab .tab-doc-id {
+    display: none;
+  }
+  .doctrine-segmented-tab {
+    padding: 4px 8px;
+    font-size: 9px;
+    gap: 4px;
+  }
+}
+
 /* Amendments Hero & Header */
 .amendments-hero {
   padding: clamp(96px, 14vh, 150px) 24px clamp(32px, 5vh, 60px);

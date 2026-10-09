@@ -165,6 +165,17 @@ export function ManifestoHero() {
             >
               INSTITUTIONAL AMENDMENTS (I & II) →
             </Link>
+            <Link
+              href="/charter"
+              className="hero-nav-chip"
+              style={{ border: '1px solid var(--line-mid)', color: '#64d2ff' }}
+              onClick={() => {
+                sound.playClick(1100, 0.02);
+                mandateAudio.pause(true);
+              }}
+            >
+              CHARTER: PARTNERSHIPS & ARTISTS →
+            </Link>
           </div>
         </div>
 

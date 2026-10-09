@@ -153,6 +153,22 @@ ${window.location.origin}/self-activate`;
             </p>
             <span className="gateway-arrow">READ AMENDMENTS →</span>
           </Link>
+          <Link
+            href="/charter"
+            className="manifesto-gateway-card"
+            style={{ borderLeft: '2px solid #64d2ff' }}
+            onClick={() => {
+              sound.playClick(1180, 0.02);
+              mandateAudio.pause(true);
+            }}
+          >
+            <span className="gateway-step" style={{ color: '#64d2ff' }}>BINDING CHARTER // DOC-003</span>
+            <strong className="gateway-title">PARTNERSHIPS & ARTIST POLICY</strong>
+            <p className="gateway-desc">
+              Charter of Public Participation and Curatorial Conduct: Freedom of expression, curatorial sovereignty, and commercial independence.
+            </p>
+            <span className="gateway-arrow" style={{ color: '#64d2ff' }}>READ CHARTER →</span>
+          </Link>
         </div>
 
         {/* Signoff Footing */}
