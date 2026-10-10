@@ -8,6 +8,45 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(page.locator('.home-masthead__identity')).toContainText('EXPERIMENTAL MEDIA LAB');
   });
 
+  test('home page renders Lab soundtrack cartridge pill with interactive hovercard on desktop', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const deck = page.locator('.soundchip.chiptune-deck');
+    await expect(deck).toBeVisible();
+
+    const openBtn = page.getByRole('button', { name: 'Open soundtrack player' });
+    await expect(openBtn).toContainText('Lab soundtrack');
+    await expect(openBtn).toContainText('THE RETURN');
+
+    // Trigger hover over the soundchip deck
+    await openBtn.hover();
+    const hovercard = page.locator('.soundchip-hovercard');
+    await expect(hovercard).toBeVisible();
+    await expect(hovercard).toContainText('128 BPM');
+    await expect(hovercard.locator('.soundchip-scope')).toBeVisible();
+    await expect(hovercard.locator('.soundchip-virtualizer')).toBeVisible();
+
+    // Expand the full console
+    await openBtn.click();
+    await expect(page.locator('.soundchip.chiptune-deck--expanded')).toBeVisible();
+    await expect(page.locator('.soundchip-header')).toContainText('HEAV3NS / SOUND CHIP');
+
+    // Press escape to minimize
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.soundchip.chiptune-deck--expanded')).not.toBeVisible();
+  });
+
+  test('home page hides Lab soundtrack deck on mobile viewports per ergonomics specification', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const deck = page.locator('.soundchip.chiptune-deck');
+    await expect(deck).toBeHidden();
+  });
+
   test('cinematics page loads successfully', async ({ page }) => {
     const res = await page.goto('/cinematics');
     expect(res?.status()).toBe(200);

@@ -17,7 +17,9 @@ export function Comp01Return({ onProceed }: Comp01ReturnProps) {
         <div className="home-return__thesis">
           <p>We are an experimental media lab.</p>
           <span>Software, systems, media, and physical artifacts for the agent age.</span>
-          <ChiptuneDeck />
+          <div className="home-return__soundtrack-dock">
+            <ChiptuneDeck />
+          </div>
         </div>
         <div className="home-return__actions">
           <button type="button" className="home-enter" onClick={() => { sound.playChirp(720, 0.08); onProceed(); }}>

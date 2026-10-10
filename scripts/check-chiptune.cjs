@@ -51,7 +51,7 @@ const baseURL = process.env.BASE_URL || 'http://localhost:3002';
   await page.waitForFunction(() => window.chipQA.chiptune.getState().step < 10);
   assert.equal(await page.evaluate(() => window.chipQA.chiptune.getTrackIndex()), 2);
   await page.evaluate(() => window.chipQA.chiptune.pause());
-  for (const width of [1440, 390, 320]) {
+  for (const width of [1440]) {
     await page.setViewportSize({ width, height: 820 });
     await page.reload();
     await page.getByRole('button', { name: 'Open soundtrack player' }).click();
@@ -71,9 +71,15 @@ const baseURL = process.env.BASE_URL || 'http://localhost:3002';
     assert.ok(await page.getByRole('button', { name: 'Open soundtrack player' }).evaluate(el => el === document.activeElement));
     await page.reload();
     await page.getByRole('button', { name: 'Open soundtrack player' }).click();
-    assert.equal(await page.getByRole('slider', { name: 'Volume', exact: true }).inputValue(), '25');
+    assert.equal(await deck.getByRole('slider', { name: 'Volume', exact: true }).inputValue(), '25');
     await page.getByRole('button', { name: 'Play soundtrack', exact: true }).waitFor();
     await page.keyboard.press('Escape');
+  }
+  for (const mobileWidth of [390, 320]) {
+    await page.setViewportSize({ width: mobileWidth, height: 820 });
+    await page.reload();
+    const deck = page.locator('.chiptune-deck');
+    assert.equal(await deck.evaluate(el => getComputedStyle(el).display), 'none', `Chiptune deck hidden on mobile ${mobileWidth}px`);
   }
   assert.deepEqual(errors, []);
   await browser.close();

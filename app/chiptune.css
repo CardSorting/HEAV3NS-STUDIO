@@ -1,52 +1,628 @@
-/* A compact listening surface with the lab's existing ink, bone and acid palette. */
-.soundchip.chiptune-deck { background: var(--ink); backdrop-filter: none; border: 1px solid var(--line-mid); border-radius: 12px; box-shadow: none; transition: border-color 180ms ease; max-width: calc(100vw - 32px); bottom: max(20px, env(safe-area-inset-bottom)); right: 20px; left: auto; }
-.soundchip.chiptune-deck--expanded { width: 376px; max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain; scrollbar-color: var(--ash) var(--ink); }
-.soundchip button { min-height: 44px; font: 500 12px var(--sans); cursor: pointer; }
-.soundchip button:hover { color: var(--acid); }
-.soundchip :is(button, input, summary):focus-visible { outline: 2px solid var(--acid); outline-offset: -3px; }
-.soundchip-mini { display: flex; align-items: center; padding: 6px; gap: 8px; }
-.soundchip-mini > button:first-child, .soundchip-mini > button:last-child { width: 44px; display: grid; place-items: center; flex-shrink: 0; }
-.soundchip-mini__play { color: var(--acid); }
-.soundchip-mini__open { display: grid; text-align: left; gap: 3px; align-content: center; min-width: 132px; }
-.soundchip-mini__open span { color: var(--silver); font-size: 11px; }
-.soundchip-mini__open strong { color: var(--bone); font-size: 12px; }
-.soundchip-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--line-subtle); padding: 8px 16px; }
-.soundchip-header > span { font: 500 10px var(--mono); color: var(--silver-light); }
-.soundchip-header button { color: var(--silver-light); }
-.soundchip-body { padding: 20px; }
-.soundchip-now > span { font-size: 11px; color: var(--silver); }
-.soundchip-now h2 { margin: 10px 0; font: 700 32px/1.05 var(--display); color: var(--bone); }
-.soundchip-now p { margin: 0 0 20px; font-size: 13px; line-height: 1.6; color: var(--silver-light); min-height: 42px; }
-.soundchip-position { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--silver); font-variant-numeric: tabular-nums; }
-.soundchip-position > span:first-child { color: var(--acid); }
-.soundchip-progress { height: 3px; background: var(--line-subtle); margin-top: 10px; }
-.soundchip-progress > span { display: block; height: 100%; background: var(--acid); transform-origin: left; }
-.soundchip-transport { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 8px; margin-top: 18px; }
-.soundchip-transport .soundchip-play { background: var(--acid); color: var(--ink); border-radius: 4px; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 750; }
-.soundchip-transport .soundchip-play:hover { background: var(--bone); color: var(--ink); }
-.soundchip-volume { display: flex; align-items: center; gap: 10px; margin: 12px 0 16px; }
-.soundchip-volume button { min-width: 48px; text-align: left; }
-.soundchip-volume input { width: 100%; min-width: 0; }
-.soundchip input[type=range] { accent-color: var(--acid); min-height: 44px; cursor: pointer; }
-.soundchip-volume > span { font: 11px var(--mono); color: var(--silver); min-width: 36px; text-align: right; }
-.soundchip-volume__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.soundchip-queue-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line-subtle); padding-top: 8px; }
-.soundchip-queue-heading h3 { font-size: 12px; font-weight: 500; color: var(--silver-light); margin: 0; }
-.soundchip-queue-heading button { color: var(--silver-light); }
-.soundchip-queue-heading button[aria-pressed=true] { color: var(--acid); }
-.soundchip-queue { margin: 0; padding: 0; list-style: none; }
-.soundchip-queue button { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; text-align: left; gap: 8px; width: 100%; padding: 8px; border-radius: 4px; }
-.soundchip-queue button[aria-current] { background: var(--ink-plate); color: var(--acid); }
-.soundchip-queue strong { font-size: 12px; font-weight: 600; }
-.soundchip-queue span { font-size: 10px; color: var(--silver); font-variant-numeric: tabular-nums; }
-.soundchip-warp { margin-top: 12px; border-top: 1px solid var(--line-subtle); font-size: 12px; color: var(--silver-light); }
-.soundchip-warp summary { min-height: 44px; align-content: center; cursor: pointer; }
-.soundchip-warp label { display: flex; justify-content: space-between; margin-top: 8px; }
-.soundchip-warp input { width: 100%; }
-.soundchip-warp button:disabled { opacity: .5; cursor: default; }
-.soundchip-error { padding: 0 16px 12px; font-size: 12px; line-height: 1.6; color: var(--bone); max-width: 300px; }
-@media (max-width: 600px) {
-  .soundchip.chiptune-deck { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); }
-  .soundchip.chiptune-deck--expanded { max-height: calc(100dvh - 80px); }
-  .soundchip-body { padding: 16px; }
+/* ====================================================================
+   HEAV3NS SOVEREIGN SOUND CHIP & LAB SOUNDTRACK DECK
+   High-Aesthetic Hardware Pill & Worldclass Interactive Hovercard
+   ==================================================================== */
+
+.soundchip.chiptune-deck {
+  background: rgba(12, 16, 12, 0.92);
+  backdrop-filter: blur(20px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  z-index: 35;
+}
+
+.soundchip.chiptune-deck--active {
+  border-color: rgba(184, 255, 44, 0.7);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.75), 0 0 24px rgba(184, 255, 44, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.soundchip.chiptune-deck--minimized:hover,
+.soundchip.chiptune-deck--minimized:focus-within {
+  border-color: rgba(184, 255, 44, 0.55);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.8), 0 0 20px rgba(184, 255, 44, 0.16);
+  transform: translateY(-1px);
+}
+
+.soundchip button {
+  font: 500 12px var(--sans);
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--bone);
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.soundchip :is(button, input, summary):focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 2px;
+}
+
+/* ====================================================================
+   MINIMIZED HARDWARE CARTRIDGE PILL (Initial Load & Scrolled State)
+   ==================================================================== */
+.soundchip-mini {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px 4px 6px;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.soundchip-mini__play {
+  width: 34px;
+  height: 34px;
+  border-radius: 50% !important;
+  background: rgba(184, 255, 44, 0.12) !important;
+  border: 1px solid rgba(184, 255, 44, 0.3) !important;
+  color: var(--acid) !important;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.soundchip-mini__play:hover {
+  background: var(--acid) !important;
+  color: var(--ink) !important;
+  transform: scale(1.08) !important;
+  box-shadow: 0 0 16px var(--acid-glow) !important;
+}
+
+.soundchip-mini__open {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 2px 6px;
+  text-align: left;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.soundchip-mini__meta {
+  display: grid;
+  gap: 2px;
+}
+
+.soundchip-mini__category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 9px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.soundchip-mini__led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e5a93c;
+  display: inline-block;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.soundchip-mini__led.is-active {
+  background: var(--acid);
+  box-shadow: 0 0 8px var(--acid);
+  animation: soundchipLedPulse 0.9s infinite alternate ease-in-out;
+}
+
+@keyframes soundchipLedPulse {
+  from { opacity: 0.6; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.soundchip-mini__title {
+  font: 700 12px/1.2 var(--sans);
+  color: var(--bone);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.soundchip-mini__open:hover .soundchip-mini__title {
+  color: var(--acid);
+}
+
+/* 4-Bar Mini Dynamic Equalizer */
+.soundchip-mini__eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+  padding: 0 2px;
+}
+
+.soundchip-mini__eq-bar {
+  width: 2px;
+  height: 4px;
+  background: rgba(184, 255, 44, 0.45);
+  border-radius: 1px;
+  transition: height 160ms ease, background-color 160ms ease;
+}
+
+.soundchip-mini__open:hover .soundchip-mini__eq-bar {
+  background: var(--acid);
+  height: 8px;
+}
+
+.soundchip-mini__eq.is-playing .soundchip-mini__eq-bar {
+  background: var(--acid);
+  box-shadow: 0 0 4px rgba(184, 255, 44, 0.4);
+}
+
+.soundchip-mini__eq.is-playing .soundchip-mini__eq-bar:nth-child(1) {
+  animation: eqBounce1 0.55s infinite alternate ease-in-out;
+}
+.soundchip-mini__eq.is-playing .soundchip-mini__eq-bar:nth-child(2) {
+  animation: eqBounce2 0.45s infinite alternate ease-in-out 0.1s;
+}
+.soundchip-mini__eq.is-playing .soundchip-mini__eq-bar:nth-child(3) {
+  animation: eqBounce3 0.65s infinite alternate ease-in-out 0.2s;
+}
+.soundchip-mini__eq.is-playing .soundchip-mini__eq-bar:nth-child(4) {
+  animation: eqBounce4 0.5s infinite alternate ease-in-out 0.15s;
+}
+
+@keyframes eqBounce1 { from { height: 3px; } to { height: 12px; } }
+@keyframes eqBounce2 { from { height: 11px; } to { height: 4px; } }
+@keyframes eqBounce3 { from { height: 5px; } to { height: 14px; } }
+@keyframes eqBounce4 { from { height: 13px; } to { height: 5px; } }
+
+.soundchip-mini__next {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% !important;
+  display: grid;
+  place-items: center;
+  color: var(--silver) !important;
+  flex-shrink: 0;
+  transition: all 180ms ease !important;
+}
+
+.soundchip-mini__next:hover {
+  color: var(--bone) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ====================================================================
+   COMPRESSED MINIMALIST HOVER PREVIEW
+   Compact, non-intrusive micro-HUD (never overlaps the page)
+   ==================================================================== */
+.soundchip-hovercard {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: 260px;
+  max-width: calc(100vw - 32px);
+  background: rgba(10, 14, 10, 0.94);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 12px rgba(184, 255, 44, 0.06);
+  padding: 8px 12px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1), visibility 160ms ease;
+  z-index: 60;
+}
+
+/* Safe hover bridge between mini pill and hovercard */
+.soundchip-hovercard::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
+/* Align right when docked on the right side of the screen */
+.home-experience[data-at-origin=false] .soundchip-hovercard {
+  left: auto;
+  right: 0;
+}
+
+.soundchip-hovercard.is-visible,
+.soundchip.chiptune-deck--minimized:hover .soundchip-hovercard,
+.soundchip.chiptune-deck--minimized:focus-within .soundchip-hovercard {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.soundchip-hovercard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font: 500 9px var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.soundchip-hovercard__phase {
+  color: var(--acid);
+  text-transform: uppercase;
+}
+
+.soundchip-hovercard__spec {
+  color: var(--silver-light);
+}
+
+.soundchip-hovercard__bar-count {
+  color: var(--silver);
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+
+/* Oscilloscope Scope Container */
+.soundchip-scope-wrap {
+  width: 100%;
+  height: 26px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--line-subtle);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.soundchip-scope {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 4-Voice Synthesizer Matrix & 16-Step Sequencer Grid */
+.soundchip-virtualizer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.soundchip-voices {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.soundchip-voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  padding: 1px 4px;
+  transition: all 100ms ease;
+}
+
+.soundchip-voice__tag {
+  font: 700 8px var(--mono);
+  color: var(--silver);
+}
+
+.soundchip-voice__pip {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: var(--line-mid);
+  transition: all 100ms ease;
+}
+
+.soundchip-voice.is-active {
+  background: rgba(184, 255, 44, 0.12);
+  border-color: rgba(184, 255, 44, 0.4);
+}
+
+.soundchip-voice.is-active .soundchip-voice__tag {
+  color: var(--acid);
+}
+
+.soundchip-voice.is-active .soundchip-voice__pip {
+  background: var(--acid);
+  box-shadow: 0 0 5px var(--acid);
+  transform: scale(1.2);
+}
+
+/* 16-Step Radar Sequencer */
+.soundchip-step-grid {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+}
+
+.soundchip-step-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background-color 80ms ease, transform 80ms ease;
+}
+
+.soundchip-step-dot.is-beat {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.soundchip-step-dot.is-current {
+  background: var(--acid);
+  box-shadow: 0 0 6px var(--acid);
+  transform: scale(1.6);
+}
+
+.soundchip-hovercard__progress {
+  height: 2px;
+  background: var(--line-subtle);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.soundchip-hovercard__progress span {
+  display: block;
+  height: 100%;
+  background: var(--acid);
+  transform-origin: left;
+  transition: transform 100ms linear;
+}
+
+/* ====================================================================
+   EXPANDED HARDWARE CONSOLE PANEL
+   ==================================================================== */
+.soundchip.chiptune-deck--expanded {
+  width: 376px;
+  border-radius: 14px;
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--ash) var(--ink);
+  z-index: 50;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+}
+
+.soundchip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line-subtle);
+  padding: 10px 18px;
+}
+
+.soundchip-header > span {
+  font: 600 10px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--silver-light);
+}
+
+.soundchip-header button {
+  color: var(--silver-light);
+  font: 500 11px var(--mono);
+}
+
+.soundchip-header button:hover {
+  color: var(--acid);
+}
+
+.soundchip-body {
+  padding: 20px;
+}
+
+.soundchip-now > span {
+  font-size: 11px;
+  color: var(--silver);
+}
+
+.soundchip-now h2 {
+  margin: 10px 0;
+  font: 700 32px/1.05 var(--display);
+  color: var(--bone);
+}
+
+.soundchip-now p {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--silver-light);
+  min-height: 42px;
+}
+
+.soundchip-position {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--silver);
+  font-variant-numeric: tabular-nums;
+}
+
+.soundchip-position > span:first-child {
+  color: var(--acid);
+}
+
+.soundchip-progress {
+  height: 3px;
+  background: var(--line-subtle);
+  margin-top: 10px;
+}
+
+.soundchip-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--acid);
+  transform-origin: left;
+}
+
+.soundchip-transport {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.soundchip-transport .soundchip-play {
+  background: var(--acid);
+  color: var(--ink);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 750;
+}
+
+.soundchip-transport .soundchip-play:hover {
+  background: var(--bone);
+  color: var(--ink);
+}
+
+.soundchip-volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+
+.soundchip-volume button {
+  min-width: 48px;
+  text-align: left;
+}
+
+.soundchip-volume input {
+  width: 100%;
+  min-width: 0;
+}
+
+.soundchip input[type=range] {
+  accent-color: var(--acid);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.soundchip-volume > span {
+  font: 11px var(--mono);
+  color: var(--silver);
+  min-width: 36px;
+  text-align: right;
+}
+
+.soundchip-volume__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.soundchip-queue-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--line-subtle);
+  padding-top: 10px;
+}
+
+.soundchip-queue-heading h3 {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--silver-light);
+  margin: 0;
+}
+
+.soundchip-queue-heading button {
+  color: var(--silver-light);
+}
+
+.soundchip-queue-heading button[aria-pressed=true] {
+  color: var(--acid);
+}
+
+.soundchip-queue {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.soundchip-queue button {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.soundchip-queue button[aria-current] {
+  background: var(--ink-plate);
+  color: var(--acid);
+}
+
+.soundchip-queue strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.soundchip-queue span {
+  font-size: 10px;
+  color: var(--silver);
+  font-variant-numeric: tabular-nums;
+}
+
+.soundchip-warp {
+  margin-top: 14px;
+  border-top: 1px solid var(--line-subtle);
+  font-size: 12px;
+  color: var(--silver-light);
+}
+
+.soundchip-warp summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.soundchip-warp label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.soundchip-warp input {
+  width: 100%;
+}
+
+.soundchip-warp button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.soundchip-error {
+  padding: 0 16px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--bone);
+  max-width: 300px;
+}
+
+/* ====================================================================
+   MOBILE RESPONSIVENESS: STRICT HIDING ON MOBILE VIEWPORTS
+   "not shown on mobile the current showing is basically hidden"
+   ==================================================================== */
+@media (max-width: 768px) {
+  .soundchip.chiptune-deck,
+  .home-return__soundtrack-dock {
+    display: none !important;
+  }
 }

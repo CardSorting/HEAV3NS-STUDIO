@@ -43,15 +43,10 @@
 .home-position__number { color: var(--acid); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .home-position select { display: none; color: var(--bone); background: var(--ink); border: 0; border-radius: 0; min-height: 44px; max-width: 110px; font: 400 10px var(--mono); cursor: pointer; }
 .home-experience[data-at-origin=true] .home-position { visibility: hidden; }
-.home-experience .soundchip.chiptune-deck { border-radius: 0; right: var(--home-gutter); bottom: 20px; }
-.home-experience .soundchip-mini { padding: 2px 4px; }
-.home-experience .soundchip-mini__open { min-width: 112px; }
-.home-experience .soundchip-mini__open span { font-size: 9px; }
-.home-experience .soundchip-mini__open strong { font-size: 10px; }
-.home-experience[data-at-origin=true] .soundchip.chiptune-deck--minimized { position: relative; inset: auto; display: inline-flex; margin-top: 12px; border: 0; max-width: 100%; z-index: 1; }
-.home-experience[data-at-origin=true] .soundchip-mini { padding-left: 0; }
-.home-experience[data-at-origin=true] .soundchip-mini__open { min-width: 112px; }
-.home-experience[data-at-origin=true] .soundchip-mini__play { justify-content: start; width: 32px; }
+.home-return__soundtrack-dock { position: relative; display: inline-flex; margin-top: 20px; }
+.home-experience[data-at-origin=true] .soundchip.chiptune-deck--minimized { position: relative; inset: auto; display: inline-flex; max-width: 100%; z-index: 30; }
+.home-experience[data-at-origin=false] .soundchip.chiptune-deck--minimized { position: fixed; right: var(--home-gutter); bottom: 20px; z-index: 45; }
+.home-experience .soundchip.chiptune-deck--expanded { position: fixed; right: var(--home-gutter); bottom: 20px; z-index: 50; }
 
 /* Supporting motion acknowledges a selection. It does not replay on every scroll. */
 .home-experience .objects__display-case[data-indexed] .specimen-mock { animation: h3-index-material var(--motion-index) var(--motion-ease) both; }
@@ -100,13 +95,8 @@
   .home-position__signal { display: none; }
   .home-position select { display: block; width: 100%; min-width: 0; }
   .home-position__number { font-size: 8px; }
-  .home-experience .soundchip.chiptune-deck { right: 12px; bottom: 12px; }
-  .home-experience .soundchip-mini { gap: 4px; }
-  .home-experience .soundchip-mini > button:last-child { display: none; }
-  .home-experience .soundchip-mini__open { min-width: 74px; max-width: 74px; }
-  .home-experience .soundchip-mini__open strong { max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .home-experience[data-at-origin=true] .soundchip-mini__open { min-width: 112px; }
-  .home-experience[data-at-origin=true] .soundchip-mini__open strong { max-width: none; }
+  .home-return__soundtrack-dock,
+  .soundchip.chiptune-deck { display: none !important; }
 }
 @media (max-width: 360px) {
   .home-experience { --home-gutter: 16px; }
