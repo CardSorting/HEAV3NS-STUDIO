@@ -3,6 +3,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import './system.css';
+import './footer.css';
+import { SiteFooter } from '../src/components/navigation/SiteFooter';
 
 export const metadata: Metadata = {
   title: 'HEAV3NS — Experimental Media Lab',
@@ -36,6 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           FINISH: artifacts lead into open systems, media, Hard Tech, ACI, doctrine, research, and history.
         */}
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

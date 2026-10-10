@@ -89,6 +89,5 @@ export function Cinematics() {
 
       <section className="cinema-afterword" aria-labelledby="afterword-title"><div><h2 id="afterword-title">The story keeps going.</h2><p>HEAV3NS is an experimental media lab.<br />Explore the work, the place, and the ideas behind the films.</p></div><Link className="cinema-text-link" href="/about">Explore our story <span aria-hidden="true">↗</span></Link></section>
     </main>
-    <footer className="cinema-footer"><Link href="/" className="wordmark">HEAV<span>3</span>NS</Link><p>WE ARE ALL BENEATH THE HEAV3NS. KEEP BUILDING.</p><a href="#cinema-main">Back to top ↑</a></footer>
   </div>;
 }

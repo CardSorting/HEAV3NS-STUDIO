@@ -202,22 +202,22 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     const res1 = await page.goto('/amendments/1');
     expect(res1?.status()).toBe(200);
     await expect(page.locator('h2')).toContainText('Institutional Amendment I');
-    await expect(page.locator('a[href="/amendments/2"]')).toBeVisible();
-    await expect(page.locator('a[href="/amendments/3"]')).toBeVisible();
+    await expect(page.locator('a[href="/amendments/2"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/amendments/3"]').first()).toBeVisible();
 
     // Amendment 2 standalone
     const res2 = await page.goto('/amendments/2');
     expect(res2?.status()).toBe(200);
     await expect(page.locator('h2')).toContainText('Amendment II');
-    await expect(page.locator('a[href="/amendments/1"]')).toBeVisible();
-    await expect(page.locator('a[href="/amendments/3"]')).toBeVisible();
+    await expect(page.locator('a[href="/amendments/1"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/amendments/3"]').first()).toBeVisible();
 
     // Amendment 3 standalone
     const res3 = await page.goto('/amendments/3');
     expect(res3?.status()).toBe(200);
     await expect(page.locator('h2')).toContainText('Amendment III');
-    await expect(page.locator('a[href="/amendments/1"]')).toBeVisible();
-    await expect(page.locator('a[href="/amendments/2"]')).toBeVisible();
+    await expect(page.locator('a[href="/amendments/1"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/amendments/2"]').first()).toBeVisible();
   });
 
   test('doctrine search cockpit and outline rail function smoothly', async ({ page }) => {
@@ -489,5 +489,113 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(artistBriefing).toBeVisible();
     await expect(artistBriefing).toContainText('ARTIST & PARTICIPANT BRIEFING');
     await expect(artistBriefing).toContainText('Provenance is history');
+  });
+
+  test('traditional SEO searchable footer renders with complete layered link directory and Schema.org metadata', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const footer = page.locator('#site-footer');
+    await expect(footer).toBeVisible();
+    await expect(footer.locator('.site-footer__brand-link')).toContainText('HEAV3NS');
+    await expect(footer.locator('.site-footer__brand-pill')).toContainText(
+      'EXPERIMENTAL MEDIA LAB',
+    );
+    await expect(footer.locator('.site-footer__telemetry')).toContainText('SLC, UTAH');
+
+    // Verify structured Schema.org JSON-LD script for SEO sitelinks
+    const jsonLdScript = footer.locator('script[type="application/ld+json"]');
+    await expect(jsonLdScript).toBeAttached();
+    const jsonLdContent = await jsonLdScript.textContent();
+    expect(jsonLdContent).toContain('SiteNavigationElement');
+    expect(jsonLdContent).toContain('https://heav3ns.com/code');
+    expect(jsonLdContent).toContain('https://heav3ns.com/manifesto');
+
+    // Verify presence of all 5 layered directory categories
+    const categories = footer.locator('.site-footer__col');
+    await expect(categories).toHaveCount(5);
+
+    // Verify key crawlable links across all layers
+    await expect(footer.locator('.site-footer__link[href="/#return"]')).toBeVisible();
+    await expect(footer.locator('.site-footer__link[href="/#soundchip"]')).toBeVisible();
+    await expect(footer.locator('.site-footer__link[href="/code"]')).toBeVisible();
+    await expect(footer.locator('.site-footer__link[href="/download"]')).toBeVisible();
+    await expect(footer.locator('.site-footer__link[href="/manifesto"]')).toBeVisible();
+    await expect(footer.locator('.site-footer__link[href="/amendments"]')).toBeVisible();
+    await expect(footer.locator('.site-footer__link[href="/charter"]')).toBeVisible();
+    await expect(footer.locator('.site-footer__link[href="/cinematics"]')).toBeVisible();
+    await expect(footer.locator('.site-footer__link[href="/broadcast"]')).toBeVisible();
+    await expect(footer.locator('.site-footer__link[href="/about"]')).toBeVisible();
+    await expect(footer.locator('.site-footer__link[href="/contact"]')).toBeVisible();
+
+    // Verify footer is also present on sub-pages
+    await page.goto('/about');
+    await expect(page.locator('#site-footer')).toBeVisible();
+    await page.goto('/manifesto');
+    await expect(page.locator('#site-footer')).toBeVisible();
+  });
+
+  test('searchable footer directory cockpit filters links and highlights matches in real time', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const footer = page.locator('#site-footer');
+
+    const searchInput = footer.locator('.site-footer__search-input');
+    await expect(searchInput).toBeVisible();
+
+    // Verify keyboard shortcut '/' focuses search input
+    await page.keyboard.press('/');
+    await expect(searchInput).toBeFocused();
+
+    // Filter by 'amendment'
+    await searchInput.fill('amendment');
+    await expect(footer.locator('.site-footer__match-count')).toContainText(
+      'SHOWING 4 OF 37 NODES',
+    );
+
+    // Matching highlights should appear
+    const highlights = footer.locator('.site-footer__highlight');
+    await expect(highlights.first()).toBeVisible();
+
+    // Clear search using clear button
+    const clearBtn = footer.locator('.site-footer__search-clear');
+    await expect(clearBtn).toBeVisible();
+    await clearBtn.click();
+    await expect(footer.locator('.site-footer__match-count')).toContainText(
+      'SHOWING 37 OF 37 NODES',
+    );
+
+    // Filter by category quick chip
+    const softwareChip = footer.getByRole('button', { name: /SOFTWARE & SUBSTRATE/ });
+    await softwareChip.click();
+    await expect(footer.locator('.site-footer__match-count')).toContainText(
+      'SHOWING 6 OF 37 NODES',
+    );
+
+    // Reset to All Layers
+    const allChip = footer.getByRole('button', { name: /ALL LAYERS/ });
+    await allChip.click();
+    await expect(footer.locator('.site-footer__match-count')).toContainText(
+      'SHOWING 37 OF 37 NODES',
+    );
+  });
+
+  test('searchable footer back-to-top button smoothly scrolls to top', async ({ page }) => {
+    await page.goto('/');
+    const footer = page.locator('#site-footer');
+
+    // Scroll to bottom
+    await footer.scrollIntoViewIfNeeded();
+
+    const backToTop = footer.locator('.site-footer__back-to-top');
+    await expect(backToTop).toBeVisible();
+    await backToTop.click();
+
+    // Page should scroll toward top
+    await page.waitForFunction(() => window.scrollY < 200);
+    const scrollY = await page.evaluate(() => window.scrollY);
+    expect(scrollY).toBeLessThan(200);
   });
 });
