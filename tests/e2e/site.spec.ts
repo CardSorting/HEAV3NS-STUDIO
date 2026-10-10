@@ -8,43 +8,64 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(page.locator('.home-masthead__identity')).toContainText('EXPERIMENTAL MEDIA LAB');
   });
 
-  test('home page renders Lab soundtrack cartridge pill with interactive hovercard on desktop', async ({
+  test('home page renders permanent sticky Sound Chip audio dock with 3 zones on desktop', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    const deck = page.locator('.soundchip.chiptune-deck');
-    await expect(deck).toBeVisible();
 
-    const openBtn = page.getByRole('button', { name: 'Open soundtrack player' });
-    await expect(openBtn).toContainText('Lab soundtrack');
-    await expect(openBtn).toContainText('THE RETURN');
+    // Permanent sticky audio dock pinned at viewport bottom
+    const dock = page.locator('.soundchip-master-dock');
+    await expect(dock).toBeVisible();
 
-    // Trigger hover over the soundchip deck
-    await openBtn.hover();
-    const hovercard = page.locator('.soundchip-hovercard');
-    await expect(hovercard).toBeVisible();
-    await expect(hovercard).toContainText('128 BPM');
-    await expect(hovercard.locator('.soundchip-scope')).toBeVisible();
-    await expect(hovercard.locator('.soundchip-virtualizer')).toBeVisible();
+    // Zone 1: Track Identity
+    const trackTitle = dock.locator('.track-title');
+    await expect(trackTitle).toContainText('THE RETURN');
 
-    // Expand the full console
-    await openBtn.click();
-    await expect(page.locator('.soundchip.chiptune-deck--expanded')).toBeVisible();
-    await expect(page.locator('.soundchip-header')).toContainText('HEAV3NS / SOUND CHIP');
+    // Zone 2: Monumental Transport
+    const playBtn = dock.locator('.transport-btn--play');
+    await expect(playBtn).toBeVisible();
+    await expect(playBtn).toContainText('TRANSMIT');
 
-    // Press escape to minimize
+    // Zone 3: Inline Waveform Scope & Cockpit Trigger
+    await expect(dock.locator('.soundchip-scope')).toBeVisible();
+    const scopeBtn = dock.getByRole('button', { name: 'Toggle Scope Cockpit' });
+    await expect(scopeBtn).toBeVisible();
+
+    // Expand the Scope Cockpit Drawer
+    await scopeBtn.click();
+    const drawer = page.locator('.dock-cockpit-drawer');
+    await expect(drawer).toBeVisible();
+    await expect(drawer).toContainText('SOUND CHIP');
+
+    // Press Escape to collapse drawer
     await page.keyboard.press('Escape');
-    await expect(page.locator('.soundchip.chiptune-deck--expanded')).not.toBeVisible();
+    await expect(drawer).not.toBeVisible();
+
+    // Minimize to floating pill
+    const minBtn = dock.getByRole('button', { name: 'Minimize Audio Dock' });
+    await minBtn.click();
+    const pill = page.locator('.dock-pill');
+    await expect(pill).toBeVisible();
+    await expect(pill).toContainText('CHIP');
+
+    // Restore from pill
+    const expandBtn = pill.getByRole('button', { name: 'Expand Sound Chip Dock' });
+    await expandBtn.click();
+    await expect(dock.locator('.dock-bar')).toBeVisible();
+
+    // Hero soundtrack launcher in scene 1
+    const heroTrigger = page.locator('.home-soundtrack-trigger');
+    await expect(heroTrigger).toBeVisible();
+    await expect(heroTrigger).toContainText('4-VOICE SOUND CHIP');
   });
 
-  test('home page hides Lab soundtrack deck on mobile viewports per ergonomics specification', async ({
-    page,
-  }) => {
+  test('home page renders mobile sticky audio dock cleanly', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
-    const deck = page.locator('.soundchip.chiptune-deck');
-    await expect(deck).toBeHidden();
+    const dock = page.locator('.soundchip-master-dock');
+    await expect(dock).toBeVisible();
+    await expect(dock.locator('.transport-btn--play')).toBeVisible();
   });
 
   test('cinematics page loads successfully', async ({ page }) => {

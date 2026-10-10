@@ -44,9 +44,36 @@
 .home-position select { display: none; color: var(--bone); background: var(--ink); border: 0; border-radius: 0; min-height: 44px; max-width: 110px; font: 400 10px var(--mono); cursor: pointer; }
 .home-experience[data-at-origin=true] .home-position { visibility: hidden; }
 .home-return__soundtrack-dock { position: relative; display: inline-flex; margin-top: 20px; }
-.home-experience[data-at-origin=true] .soundchip.chiptune-deck--minimized { position: relative; inset: auto; display: inline-flex; max-width: 100%; z-index: 30; }
-.home-experience[data-at-origin=false] .soundchip.chiptune-deck--minimized { position: fixed; right: var(--home-gutter); bottom: 20px; z-index: 45; }
-.home-experience .soundchip.chiptune-deck--expanded { position: fixed; right: var(--home-gutter); bottom: 20px; z-index: 50; }
+.home-soundtrack-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(14, 18, 14, 0.92);
+  border: 1px solid var(--line-mid);
+  padding: 8px 16px;
+  color: var(--bone);
+  font: 700 9px var(--mono);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.home-soundtrack-trigger:hover,
+.home-soundtrack-trigger--active {
+  border-color: var(--acid);
+  box-shadow: 0 0 20px rgba(200, 255, 0, 0.16);
+  transform: translateY(-1px);
+}
+.home-soundtrack-trigger .trigger-tag { color: var(--silver); }
+.home-soundtrack-trigger .trigger-divider { color: var(--line-mid); }
+.home-soundtrack-trigger .trigger-title { color: var(--bone); }
+.home-soundtrack-trigger .trigger-icon {
+  color: var(--acid);
+  margin-left: 4px;
+  background: rgba(200, 255, 0, 0.1);
+  padding: 2px 6px;
+  border: 1px solid rgba(200, 255, 0, 0.25);
+}
 
 /* Supporting motion acknowledges a selection. It does not replay on every scroll. */
 .home-experience .objects__display-case[data-indexed] .specimen-mock { animation: h3-index-material var(--motion-index) var(--motion-ease) both; }
@@ -94,9 +121,8 @@
   .home-position { bottom: 12px; left: 12px; gap: 6px; padding: 0 8px; max-width: calc(100vw - 164px); }
   .home-position__signal { display: none; }
   .home-position select { display: block; width: 100%; min-width: 0; }
-  .home-position__number { font-size: 8px; }
-  .home-return__soundtrack-dock,
-  .soundchip.chiptune-deck { display: none !important; }
+  .home-return__soundtrack-dock { width: 100%; margin-top: 14px; }
+  .home-soundtrack-trigger { width: 100%; justify-content: space-between; padding: 7px 12px; font-size: 8px; }
 }
 @media (max-width: 360px) {
   .home-experience { --home-gutter: 16px; }

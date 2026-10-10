@@ -20,6 +20,7 @@ import { Comp07Propagation } from '../src/components/compositions/Comp07Propagat
 import { Comp08Feats } from '../src/components/compositions/Comp08Feats';
 import { Comp09Objects } from '../src/components/compositions/Comp09Objects';
 import { Comp10Mandate } from '../src/components/compositions/Comp10Mandate';
+import { ChiptuneDeck } from '../src/components/primitives/ChiptuneDeck';
 import { mandateAudio } from '../src/core/mandate-audio';
 
 export default function Home() {
@@ -256,6 +257,8 @@ function HomeExperience() {
       <Comp09Objects />
       <Comp10Mandate gateState={gateState} onEnterThreshold={handleGateThreshold} />
 
+      {/* Permanent Sticky Sound Chip Audio Dock (mirrors https://www.heav3ns.com/manifesto MandateAudioPlayer) */}
+      <ChiptuneDeck />
     </main>
   );
 }

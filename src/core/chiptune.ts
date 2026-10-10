@@ -400,9 +400,11 @@ class ChiptuneEngine {
       }
       await this.ctx.resume();
       if (request !== this.generation) return;
-      if (this.ctx.state !== 'running') throw new Error('Audio unavailable');
-      const { mandateAudio } = require('./mandate-audio');
-      mandateAudio.pause();
+      try {
+        if (typeof window !== 'undefined') {
+          import('./mandate-audio').then((m) => m.mandateAudio.pause(true)).catch(() => {});
+        }
+      } catch {}
       this.publish({ playing: true, starting: false });
       this.begin();
     } catch {
@@ -439,6 +441,17 @@ class ChiptuneEngine {
   }
   nextTrack() { this.setTrack(this.state.trackIndex + 1); }
   prevTrack() { this.setTrack(this.state.step > 24 ? this.state.trackIndex : this.state.trackIndex - 1); }
+  seekStep(step: number) {
+    if (!Number.isFinite(step)) return;
+    const clamped = Math.max(0, Math.min(CHIP_STEPS - 1, Math.floor(step)));
+    const playing = this.state.playing;
+    this.stopScheduled();
+    this.publish({ step: clamped });
+    if (playing) {
+      this.nextStep = clamped;
+      this.begin();
+    }
+  }
   private schedule() {
     if (!this.ctx || !this.bus || !this.noise || !this.state.playing) return;
     const now = this.ctx.currentTime;

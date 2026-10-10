@@ -1,8 +1,9 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { HorizonSequence } from '../motion/HorizonSequence';
-import { ChiptuneDeck } from '../primitives/ChiptuneDeck';
+import { chiptune, CHIPTUNE_TRACKS, type ChipState } from '../../core/chiptune';
 import { sound } from '../../core/audio';
 
 interface Comp01ReturnProps {
@@ -10,6 +11,15 @@ interface Comp01ReturnProps {
 }
 
 export function Comp01Return({ onProceed }: Comp01ReturnProps) {
+  const [chipState, setChipState] = useState<ChipState>(() => chiptune.getState());
+
+  useEffect(() => {
+    return chiptune.subscribe(setChipState);
+  }, []);
+
+  const currentTrack = CHIPTUNE_TRACKS[chipState.trackIndex];
+  const isPlaying = chipState.playing || chipState.starting;
+
   return (
     <section id="return" className="scene home-return" aria-label="The Return">
       <HorizonSequence />
@@ -18,7 +28,22 @@ export function Comp01Return({ onProceed }: Comp01ReturnProps) {
           <p>We are an experimental media lab.</p>
           <span>Software, systems, media, and physical artifacts for the agent age.</span>
           <div className="home-return__soundtrack-dock">
-            <ChiptuneDeck />
+            <button
+              type="button"
+              className={`home-soundtrack-trigger ${isPlaying ? 'home-soundtrack-trigger--active' : ''}`}
+              onClick={() => {
+                sound.playClick(1300, 0.02);
+                chiptune.togglePlay();
+              }}
+              title={isPlaying ? 'Pause Lab Soundtrack (Space)' : 'Transmit Lab Soundtrack (Space)'}
+              aria-label={isPlaying ? 'Pause Lab Soundtrack' : 'Transmit Lab Soundtrack'}
+            >
+              <span className={`status-led ${isPlaying ? 'status-led--active' : ''}`} />
+              <span className="trigger-tag">4-VOICE SOUND CHIP</span>
+              <span className="trigger-divider">//</span>
+              <strong className="trigger-title">{currentTrack.number}. {currentTrack.title}</strong>
+              <span className="trigger-icon">{isPlaying ? '❚❚ PAUSE' : '▶ TRANSMIT'}</span>
+            </button>
           </div>
         </div>
         <div className="home-return__actions">

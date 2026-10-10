@@ -7678,8 +7678,27 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   }
 
   .master-audio-dock--minimized {
-    bottom: 1rem;
+    bottom: 80px;
     right: 1rem;
+  }
+}
+
+/* Elevate floating MAJO trigger and chapter rail readouts above the master audio dock */
+body:has(.master-audio-dock:not(.master-audio-dock--minimized)) .majo-global-trigger-container {
+  bottom: 84px;
+}
+
+body:has(.master-audio-dock:not(.master-audio-dock--minimized)) .home-position {
+  bottom: 78px;
+}
+
+@media (max-width: 900px) {
+  body:has(.master-audio-dock:not(.master-audio-dock--minimized)) .majo-global-trigger-container {
+    bottom: 96px;
+  }
+
+  body:has(.master-audio-dock:not(.master-audio-dock--minimized)) .home-position {
+    bottom: 96px;
   }
 }
 
@@ -7700,7 +7719,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .master-audio-dock--minimized {
-  bottom: 1.5rem;
+  bottom: 80px;
   right: 1.5rem;
   left: auto;
   border-top: none;
