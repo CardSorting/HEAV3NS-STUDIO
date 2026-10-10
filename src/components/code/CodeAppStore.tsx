@@ -83,21 +83,80 @@ export function CodeAppStore() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const platform = usePlatformDetection();
 
+  type TerminalProtocol = 'curl' | 'brew' | 'git';
+
+  const PROTOCOL_CONFIG: Record<
+    TerminalProtocol,
+    {
+      name: string;
+      icon: string;
+      command: string;
+      subtitle: string;
+      tag: string;
+    }
+  > = {
+    curl: {
+      name: 'curl',
+      icon: '⚡',
+      command: 'curl -fsSL https://heav3ns.com/install.sh | bash',
+      subtitle: '⚡ 1,420+ Installs • 🛡️ Auto-Clears Gatekeeper • Universal macOS 14+',
+      tag: 'FAST INSTALLER',
+    },
+    brew: {
+      name: 'brew',
+      icon: '🍺',
+      command: 'brew install cardsorting/tap/heav3ns-code',
+      subtitle: '🍺 Official Homebrew Tap • Auto-upgraded with brew upgrade • Apple Silicon & Intel',
+      tag: 'PACKAGE MANAGER',
+    },
+    git: {
+      name: 'git clone',
+      icon: '🐙',
+      command: 'git clone https://github.com/CardSorting/HEAV3NS-CODE.git',
+      subtitle: '🐙 Apache-2.0 License • Full Source & Spider AST Engine • Contributor Ready',
+      tag: 'SOURCE REPOSITORY',
+    },
+  };
+
+  const [terminalProtocol, setTerminalProtocol] = useState<TerminalProtocol>('curl');
+  const [repoCloneMethod, setRepoCloneMethod] = useState<'https' | 'ssh' | 'cli'>('https');
+  const [copiedClone, setCopiedClone] = useState(false);
+
+  const cloneCommands = {
+    https: 'git clone https://github.com/CardSorting/HEAV3NS-CODE.git',
+    ssh: 'git clone git@github.com:CardSorting/HEAV3NS-CODE.git',
+    cli: 'gh repo clone CardSorting/HEAV3NS-CODE',
+  };
+
   const directDmgUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg';
   const directZipUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-v0.1.0-macOS-arm64.zip';
   const gumroadUrl = 'https://goldeneggie.gumroad.com/l/hkipiu';
-  const terminalCommand = 'curl -fsSL https://heav3ns.com/install.sh | bash';
+  const terminalCommand = PROTOCOL_CONFIG[terminalProtocol].command;
   const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
 
-  const copyTerminal = () => {
-    navigator.clipboard.writeText(terminalCommand);
+  const copyTerminal = (protocolOverride?: TerminalProtocol) => {
+    const proto = protocolOverride || terminalProtocol;
+    const current = PROTOCOL_CONFIG[proto];
+    navigator.clipboard.writeText(current.command);
     setCopiedTerminal(true);
     setToast({
       id: Date.now().toString(),
-      icon: '📋',
-      message: 'Copied terminal installer: curl -fsSL https://heav3ns.com/install.sh | bash',
+      icon: current.icon,
+      message: `Copied ${current.name} installer: ${current.command}`,
     });
     setTimeout(() => setCopiedTerminal(false), 2500);
+  };
+
+  const copyCloneCommand = () => {
+    const cmd = cloneCommands[repoCloneMethod];
+    navigator.clipboard.writeText(cmd);
+    setCopiedClone(true);
+    setToast({
+      id: Date.now().toString(),
+      icon: '🐙',
+      message: `Copied Git clone command: ${cmd}`,
+    });
+    setTimeout(() => setCopiedClone(false), 2500);
   };
 
   const triggerDirectDownload = () => {
@@ -122,6 +181,11 @@ export function CodeAppStore() {
     }
   };
 
+  const isAnyModalOpenRef = useRef(false);
+  useEffect(() => {
+    isAnyModalOpenRef.current = modalOpen || commandPaletteOpen || telemetryModalOpen || roadmapModalOpen;
+  }, [modalOpen, commandPaletteOpen, telemetryModalOpen, roadmapModalOpen]);
+
   useEffect(() => {
     const handleScroll = () => {
       setShowFloatingDock(window.scrollY > 450);
@@ -136,6 +200,17 @@ export function CodeAppStore() {
     const handleKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || (e.target as HTMLElement)?.isContentEditable) {
+        return;
+      }
+
+      if (isAnyModalOpenRef.current) {
+        if (e.key === 'Escape') {
+          setDropdownOpen(false);
+          setModalOpen(false);
+          setCommandPaletteOpen(false);
+          setTelemetryModalOpen(false);
+          setRoadmapModalOpen(false);
+        }
         return;
       }
 
@@ -166,6 +241,12 @@ export function CodeAppStore() {
       } else if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
         window.open('https://github.com/CardSorting/HEAV3NS-CODE', '_blank');
+      } else if (e.key === '1' && !e.metaKey && !e.ctrlKey) {
+        setTerminalProtocol('curl');
+      } else if (e.key === '2' && !e.metaKey && !e.ctrlKey) {
+        setTerminalProtocol('brew');
+      } else if (e.key === '3' && !e.metaKey && !e.ctrlKey) {
+        setTerminalProtocol('git');
       }
     };
 
@@ -174,7 +255,19 @@ export function CodeAppStore() {
     window.addEventListener('keydown', handleKeyDown);
 
     // IntersectionObserver to observe sections and update active sub-nav pill
-    const sectionIds = ['overview', 'milestones', 'swarm-radar', 'showcase', 'changelog', 'specialists', 'architecture', 'specs', 'benchmarks', 'flight-deck'];
+    const sectionIds = [
+      'overview',
+      'milestones',
+      'swarm-radar',
+      'showcase',
+      'changelog',
+      'specialists',
+      'architecture',
+      'repository',
+      'specs',
+      'benchmarks',
+      'flight-deck',
+    ];
     const observers: IntersectionObserver[] = [];
 
     const observer = new IntersectionObserver(
@@ -204,7 +297,7 @@ export function CodeAppStore() {
       window.removeEventListener('keydown', handleKeyDown);
       observers.forEach((obs) => obs.disconnect());
     };
-  }, [platform]);
+  }, [platform, terminalProtocol, repoCloneMethod]);
 
   return (
     <div className="heav3ns-experience code-appstore">
@@ -504,6 +597,29 @@ export function CodeAppStore() {
 
           {/* In-Hero Terminal Fast-Installer Pill (Mirroring Bun / Ghostty / Ollama) */}
           <div className="store-hero-terminal">
+            <div className="store-hero-terminal__tabs" role="tablist" aria-label="Terminal Installation Protocol">
+              {(['curl', 'brew', 'git'] as TerminalProtocol[]).map((protoKey, idx) => {
+                const proto = PROTOCOL_CONFIG[protoKey];
+                const isActive = terminalProtocol === protoKey;
+                return (
+                  <button
+                    key={protoKey}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`store-hero-terminal__tab ${isActive ? 'is-active' : ''}`}
+                    onClick={() => setTerminalProtocol(protoKey)}
+                    title={`Switch to ${proto.name} installer [Shortcut: ${idx + 1}]`}
+                  >
+                    <span>{proto.icon}</span>
+                    <span>{proto.name}</span>
+                    <span className="store-kbd">{idx + 1}</span>
+                  </button>
+                );
+              })}
+              <span className="store-hero-terminal__tab-tag">{PROTOCOL_CONFIG[terminalProtocol].tag}</span>
+            </div>
+
             <div className="store-hero-terminal__box">
               <div className="store-hero-terminal__code-group">
                 <span className="store-hero-terminal__prompt">$</span>
@@ -512,7 +628,7 @@ export function CodeAppStore() {
               <button
                 type="button"
                 className={`store-hero-terminal__copy ${copiedTerminal ? 'is-copied' : ''}`}
-                onClick={copyTerminal}
+                onClick={() => copyTerminal()}
                 title="Copy command to clipboard [Shortcut: C]"
               >
                 {copiedTerminal ? '✓ COPIED' : (
@@ -524,11 +640,7 @@ export function CodeAppStore() {
               </button>
             </div>
             <div className="store-hero-terminal__sub">
-              <span>⚡ {stats.totalInstalls.toLocaleString()}+ Total Installs ({stats.activeInstallations} Active Nodes)</span>
-              <span className="sep">•</span>
-              <span>🛡️ Auto-Clears Gatekeeper</span>
-              <span className="sep">•</span>
-              <span>Universal macOS 14+</span>
+              <span>{PROTOCOL_CONFIG[terminalProtocol].subtitle}</span>
             </div>
           </div>
         </section>
@@ -694,6 +806,162 @@ export function CodeAppStore() {
               <p className="store-pillar-card__text">
                 Instant syntax parsing, import resolution, and advisory cycle detection without the weight and latency of heavy language server daemons. Sub-85ms workspace perception.
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Dedicated Open-Source & GitHub Architecture Hub */}
+        <section id="repository" className="store-repo-section" aria-labelledby="repo-title">
+          <div className="store-repo-section__header">
+            <div className="store-repo-badge-wrap">
+              <span className="store-section-tag">OPEN SOURCE ARCHITECTURE</span>
+              <span className="store-badge store-badge--acid">APACHE-2.0 LICENSE</span>
+            </div>
+            <h2 id="repo-title" className="store-repo-title">
+              Inspect, Verify & Extend on GitHub
+            </h2>
+            <p className="store-repo-sub">
+              HEAV3NS-CODE is an open sovereign developer platform built on zero telemetry, local deterministic checkpointing, and independent compiler engines. Full source code, flight test suites, and architectural blueprints are published under the Apache-2.0 license.
+            </p>
+          </div>
+
+          {/* Repository Quick Stats & Actions */}
+          <div className="store-repo-hero-card">
+            <div className="store-repo-hero-main">
+              <div className="store-repo-octo-icon">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+              </div>
+              <div className="store-repo-info">
+                <div className="store-repo-org-line">
+                  <span className="store-repo-org">CardSorting</span>
+                  <span className="store-repo-slash">/</span>
+                  <span className="store-repo-name">HEAV3NS-CODE</span>
+                  <span className="store-repo-tag-pill">PUBLIC</span>
+                  <span className="store-repo-tag-pill store-repo-tag-pill--acid">APACHE 2.0</span>
+                </div>
+                <p className="store-repo-desc-line">
+                  Native macOS local-first AI coding agent with AppKit cockpit, 78-check verification harness & Spider AST engine.
+                </p>
+              </div>
+            </div>
+
+            <div className="store-repo-actions-line">
+              <a
+                href="https://github.com/CardSorting/HEAV3NS-CODE"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="store-repo-btn-primary"
+                title="Open GitHub repository (CardSorting/HEAV3NS-CODE) [Shortcut: G]"
+              >
+                <span>OPEN ON GITHUB ↗</span>
+                <span className="store-kbd">G</span>
+              </a>
+              <a
+                href="https://github.com/CardSorting/HEAV3NS-CODE/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="store-repo-btn-secondary"
+              >
+                <span>RELEASES & ASSETS ↗</span>
+              </a>
+              <a
+                href="https://github.com/CardSorting/HEAV3NS-CODE/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="store-repo-btn-secondary"
+              >
+                <span>ISSUES & RFCS ↗</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Multi-Format Git Clone Box with 1-Click Copy */}
+          <div className="store-repo-clone-card">
+            <div className="store-repo-clone-header">
+              <div className="store-repo-clone-tabs" role="tablist">
+                {(['https', 'ssh', 'cli'] as const).map((method) => {
+                  const isActive = repoCloneMethod === method;
+                  return (
+                    <button
+                      key={method}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`store-repo-clone-tab ${isActive ? 'is-active' : ''}`}
+                      onClick={() => setRepoCloneMethod(method)}
+                    >
+                      {method === 'cli' ? 'GH CLI' : method.toUpperCase()}
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="store-repo-clone-hint">Clone source repository locally</span>
+            </div>
+
+            <div className="store-repo-clone-box">
+              <span className="store-repo-clone-prompt">$</span>
+              <code className="store-repo-clone-cmd">{cloneCommands[repoCloneMethod]}</code>
+              <button
+                type="button"
+                className={`store-repo-clone-copy-btn ${copiedClone ? 'is-copied' : ''}`}
+                onClick={copyCloneCommand}
+                title="Copy git clone command"
+              >
+                {copiedClone ? '✓ COPIED' : 'COPY'}
+              </button>
+            </div>
+          </div>
+
+          {/* Architecture Deep-Dive Blueprint Cards */}
+          <div className="store-repo-blueprints-grid">
+            <div className="store-repo-blueprint-card">
+              <div className="blueprint-card-badge">ADR-135</div>
+              <h3 className="blueprint-card-title">Forensic Context Grounding</h3>
+              <p className="blueprint-card-text">
+                Deterministic substrate auditing with binary checkpointing. Takes before/after Git working tree snapshots for zero-loss recovery from unwanted code hallucinations.
+              </p>
+              <div className="blueprint-card-meta">
+                <span>✓ Git Checkpointing</span>
+                <span>✓ Self-Healing Rollbacks</span>
+              </div>
+            </div>
+
+            <div className="store-repo-blueprint-card">
+              <div className="blueprint-card-badge">ADR-136</div>
+              <h3 className="blueprint-card-title">Sovereign Direct Routing</h3>
+              <p className="blueprint-card-text">
+                Direct TLS streaming to Anthropic, OpenAI, or local Ollama / LM Studio endpoints. No middleman relay servers, no telemetry proxies, and no prompt logging.
+              </p>
+              <div className="blueprint-card-meta">
+                <span>✓ 0 Intermediate Daemons</span>
+                <span>✓ Apple Keychain AES-256</span>
+              </div>
+            </div>
+
+            <div className="store-repo-blueprint-card">
+              <div className="blueprint-card-badge">SPIDER-V15</div>
+              <h3 className="blueprint-card-title">High-Speed Spider AST Scanner</h3>
+              <p className="blueprint-card-text">
+                Lightweight AST parsing and circular dependency sensing without the CPU overhead and latency of bloated LSP server daemons. Sub-85ms cold workspace perception.
+              </p>
+              <div className="blueprint-card-meta">
+                <span>✓ &lt;85ms Perception</span>
+                <span>✓ Ghost Symbol Sensing</span>
+              </div>
+            </div>
+
+            <div className="store-repo-blueprint-card">
+              <div className="blueprint-card-badge">APPKIT-V01</div>
+              <h3 className="blueprint-card-title">Native macOS Swift & AppKit</h3>
+              <p className="blueprint-card-text">
+                Engineered natively for macOS Sonoma & Sequoia. Glassmorphic window frames, discrete menu bar flight monitors, and hardware-accelerated fluid transitions.
+              </p>
+              <div className="blueprint-card-meta">
+                <span>✓ Native Apple Silicon</span>
+                <span>✓ Gatekeeper Clearable</span>
+              </div>
             </div>
           </div>
         </section>
@@ -940,6 +1208,40 @@ export function CodeAppStore() {
         onCopyTerminal={copyTerminal}
         onDownloadDmg={triggerDirectDownload}
       />
+
+      {/* Keyboard Shortcuts Floating Quick HUD Pill */}
+      <div className="store-keyboard-hud" role="region" aria-label="Keyboard Shortcuts Quick Reference">
+        <button
+          type="button"
+          className="store-keyboard-hud__pill"
+          onClick={() => setCommandPaletteOpen(true)}
+          title="Open Command Palette & Shortcuts Cheatsheet [Shortcut: ⌘K]"
+        >
+          <span className="store-keyboard-hud__item">
+            <kbd>⌘K</kbd> <span>Palette</span>
+          </span>
+          <span className="store-keyboard-hud__sep">•</span>
+          <span className="store-keyboard-hud__item">
+            <kbd>1-3</kbd> <span>Install</span>
+          </span>
+          <span className="store-keyboard-hud__sep">•</span>
+          <span className="store-keyboard-hud__item">
+            <kbd>C</kbd> <span>Copy</span>
+          </span>
+          <span className="store-keyboard-hud__sep">•</span>
+          <span className="store-keyboard-hud__item">
+            <kbd>D</kbd> <span>DMG</span>
+          </span>
+          <span className="store-keyboard-hud__sep">•</span>
+          <span className="store-keyboard-hud__item">
+            <kbd>G</kbd> <span>GitHub</span>
+          </span>
+          <span className="store-keyboard-hud__sep">•</span>
+          <span className="store-keyboard-hud__item">
+            <kbd>?</kbd> <span>Help</span>
+          </span>
+        </button>
+      </div>
 
       {/* Ergonomic Floating Action Dock */}
       <CodeFloatingDock

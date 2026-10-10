@@ -96,7 +96,23 @@ export function CodeFloatingDock({
 
         <span className="floating-dock-sep" />
 
-        {/* 5. Command Palette */}
+        {/* 5. GitHub Open Source Repository */}
+        <a
+          href="https://github.com/CardSorting/HEAV3NS-CODE"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="floating-dock-item"
+          title="Open GitHub repository (CardSorting/HEAV3NS-CODE) [Shortcut: G]"
+          style={{ textDecoration: 'none' }}
+        >
+          <span className="floating-dock-icon">🐙</span>
+          <span className="floating-dock-label">GITHUB</span>
+          <span className="store-kbd">G</span>
+        </a>
+
+        <span className="floating-dock-sep" />
+
+        {/* 6. Command Palette */}
         <button
           type="button"
           className="floating-dock-item floating-dock-item--cmd"

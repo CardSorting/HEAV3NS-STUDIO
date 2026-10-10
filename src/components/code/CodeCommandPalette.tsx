@@ -214,6 +214,18 @@ export function CodeCommandPalette({
         },
       },
       {
+        id: 'nav-repository',
+        category: 'Navigation',
+        label: 'Jump to Open Source Repository & Architecture Hub',
+        description: 'CardSorting/HEAV3NS-CODE Apache-2.0 blueprints, git clone & ADR specs',
+        icon: '🐙',
+        shortcut: 'S',
+        action: () => {
+          onClose();
+          onScrollToSection('repository');
+        },
+      },
+      {
         id: 'nav-specs',
         category: 'Navigation',
         label: 'Jump to Specs & Privacy Matrix',
@@ -265,6 +277,7 @@ export function CodeCommandPalette({
       onCopyTerminal,
       onOpenInstallModal,
       onOpenTelemetryModal,
+      onOpenRoadmapModal,
       onScrollToSection,
     ]
   );

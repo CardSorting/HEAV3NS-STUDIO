@@ -2003,15 +2003,60 @@
 }
 
 @media (max-width: 900px) {
+  .store-subnav__inner {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 8px 16px;
+    gap: 8px;
+  }
+
+  .store-subnav__brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .store-subnav__actions {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
   .store-subnav__pills {
-    display: none;
+    width: 100%;
+    order: 3;
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 3px 6px;
+    mask-image: linear-gradient(to right, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+  }
+
+  .store-subnav__pill {
+    padding: 4px 10px;
+    font-size: 9.5px;
+    flex-shrink: 0;
   }
 }
 
 @media (max-width: 600px) {
+  .store-subnav__inner {
+    padding: 6px 12px;
+  }
+
+  .store-subnav__brand-title {
+    font-size: 11px;
+  }
+
+  .store-subnav__live-pill span:not(.status-dot),
+  .store-subnav__wave-pill {
+    display: none;
+  }
+
   .store-subnav__gh-btn span {
     display: none;
   }
+
   .store-subnav__gh-btn {
     padding: 0 7px;
   }
@@ -2024,6 +2069,64 @@
   margin-top: 18px;
   width: 100%;
   max-width: 600px;
+}
+
+/* Hero Terminal Multi-Protocol Tabs */
+.store-hero-terminal__tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.store-hero-terminal__tab {
+  background: rgba(244, 243, 236, 0.05);
+  border: 1px solid rgba(244, 243, 236, 0.12);
+  color: var(--silver);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.store-hero-terminal__tab:hover {
+  background: rgba(203, 255, 24, 0.08);
+  color: var(--bone);
+  border-color: rgba(203, 255, 24, 0.3);
+}
+
+.store-hero-terminal__tab.is-active {
+  background: rgba(203, 255, 24, 0.16);
+  border-color: var(--acid);
+  color: var(--acid);
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(203, 255, 24, 0.2);
+}
+
+.store-hero-terminal__tab .store-kbd {
+  font-size: 8px;
+  padding: 0 4px;
+  margin-left: 2px;
+}
+
+.store-hero-terminal__tab-tag {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--acid);
+  background: rgba(203, 255, 24, 0.08);
+  border: 1px solid rgba(203, 255, 24, 0.25);
+  padding: 2px 7px;
+  border-radius: 4px;
+  text-transform: uppercase;
 }
 
 .store-hero-terminal__box {
@@ -5289,6 +5392,438 @@
   .flight-manifest__actions button {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   OPEN-SOURCE REPOSITORY & ARCHITECTURE HUB (#repository)
+   ========================================================================== */
+.store-repo-section {
+  margin-top: 64px;
+  padding: 36px;
+  background: rgba(8, 12, 8, 0.65);
+  border: 1px solid rgba(203, 255, 24, 0.22);
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7), 0 0 32px rgba(203, 255, 24, 0.04);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.store-repo-section__header {
+  margin-bottom: 28px;
+}
+
+.store-repo-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.store-repo-title {
+  font-family: var(--sans);
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+  margin: 0 0 10px;
+}
+
+.store-repo-sub {
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--silver);
+  max-width: 820px;
+  margin: 0;
+}
+
+.store-repo-hero-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: rgba(5, 7, 5, 0.85);
+  border: 1px solid rgba(244, 243, 236, 0.12);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.store-repo-hero-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1 1 400px;
+}
+
+.store-repo-octo-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(203, 255, 24, 0.1);
+  border: 1px solid rgba(203, 255, 24, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--acid);
+  flex-shrink: 0;
+}
+
+.store-repo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.store-repo-org-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+
+.store-repo-org {
+  color: var(--silver);
+}
+
+.store-repo-slash {
+  color: var(--ash);
+}
+
+.store-repo-name {
+  color: var(--bone);
+}
+
+.store-repo-tag-pill {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(244, 243, 236, 0.2);
+  color: var(--silver);
+}
+
+.store-repo-tag-pill--acid {
+  border-color: rgba(203, 255, 24, 0.4);
+  color: var(--acid);
+  background: rgba(203, 255, 24, 0.08);
+}
+
+.store-repo-desc-line {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--silver);
+  margin: 0;
+}
+
+.store-repo-actions-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.store-repo-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--acid);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.store-repo-btn-primary:hover {
+  background: #d8ff44;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(203, 255, 24, 0.3);
+}
+
+.store-repo-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(244, 243, 236, 0.06);
+  border: 1px solid rgba(244, 243, 236, 0.16);
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.store-repo-btn-secondary:hover {
+  border-color: var(--acid);
+  color: var(--acid);
+  background: rgba(203, 255, 24, 0.08);
+}
+
+/* Multi-Format Git Clone Card */
+.store-repo-clone-card {
+  background: rgba(5, 8, 5, 0.9);
+  border: 1px solid rgba(203, 255, 24, 0.28);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 28px;
+}
+
+.store-repo-clone-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.store-repo-clone-tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(244, 243, 236, 0.1);
+  padding: 2px;
+  border-radius: 6px;
+}
+
+.store-repo-clone-tab {
+  background: transparent;
+  border: none;
+  color: var(--silver);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.store-repo-clone-tab:hover {
+  color: var(--bone);
+}
+
+.store-repo-clone-tab.is-active {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+.store-repo-clone-hint {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ash);
+}
+
+.store-repo-clone-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(244, 243, 236, 0.08);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.store-repo-clone-prompt {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--acid);
+  user-select: none;
+}
+
+.store-repo-clone-cmd {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--bone);
+  flex: 1;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.store-repo-clone-copy-btn {
+  background: rgba(203, 255, 24, 0.12);
+  border: 1px solid rgba(203, 255, 24, 0.35);
+  color: var(--acid);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.store-repo-clone-copy-btn:hover {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+.store-repo-clone-copy-btn.is-copied {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+/* Architecture Blueprints Grid */
+.store-repo-blueprints-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.store-repo-blueprint-card {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(244, 243, 236, 0.08);
+  border-radius: 12px;
+  padding: 18px;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.store-repo-blueprint-card:hover {
+  border-color: rgba(203, 255, 24, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.blueprint-card-badge {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--acid);
+  background: rgba(203, 255, 24, 0.1);
+  border: 1px solid rgba(203, 255, 24, 0.3);
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.blueprint-card-title {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--bone);
+  margin: 0 0 8px;
+}
+
+.blueprint-card-text {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--silver);
+  margin: 0 0 14px;
+  flex: 1;
+}
+
+.blueprint-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--silver);
+  border-top: 1px solid rgba(244, 243, 236, 0.06);
+  padding-top: 10px;
+}
+
+.blueprint-card-meta span {
+  background: rgba(244, 243, 236, 0.04);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   KEYBOARD SHORTCUTS FLOATING QUICK HUD PILL (Superhuman / Linear / Raycast)
+   ========================================================================== */
+.store-keyboard-hud {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 850;
+  pointer-events: auto;
+  animation: hudFadeIn 0.3s ease;
+}
+
+@keyframes hudFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.store-keyboard-hud__pill {
+  background: rgba(10, 14, 10, 0.88);
+  border: 1px solid rgba(203, 255, 24, 0.25);
+  border-radius: 999px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 16px rgba(203, 255, 24, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--silver);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.store-keyboard-hud__pill:hover {
+  border-color: var(--acid);
+  color: var(--bone);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8), 0 0 24px rgba(203, 255, 24, 0.16);
+}
+
+.store-keyboard-hud__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.store-keyboard-hud__item kbd {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--acid);
+  background: rgba(203, 255, 24, 0.12);
+  border: 1px solid rgba(203, 255, 24, 0.35);
+  padding: 1px 5px;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+
+.store-keyboard-hud__sep {
+  color: var(--ash);
+  opacity: 0.6;
+}
+
+@media (max-width: 900px) {
+  .store-keyboard-hud {
+    display: none;
   }
 }
 

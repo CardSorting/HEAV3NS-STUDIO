@@ -58,7 +58,7 @@ function WaveformScope({
   const pathData = `M ${points.join(' L ')}`;
 
   return (
-    <div className="soundchip-scope-wrap" style={{ height }} aria-hidden="true">
+    <div className="soundchip-scope-wrap" style={{ height }}>
       <svg className="soundchip-scope" viewBox={`0 0 ${width} ${height}`} style={{ width: '100%', height: '100%' }}>
         <defs>
           <linearGradient id="orbitScopeGradChip" x1="0%" y1="0%" x2="100%" y2="0%">

@@ -28,7 +28,7 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(playBtn).toContainText('TRANSMIT');
 
     // Zone 3: Inline Waveform Scope & Cockpit Trigger
-    await expect(dock.locator('.soundchip-scope')).toBeVisible();
+    await expect(dock.locator('.dock-inline-vis')).toBeVisible();
     const scopeBtn = dock.getByRole('button', { name: 'Toggle Scope Cockpit' });
     await expect(scopeBtn).toBeVisible();
 
@@ -104,9 +104,20 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     const ghLink = page.locator('a[href="https://github.com/CardSorting/HEAV3NS-CODE"]').first();
     await expect(ghLink).toBeVisible();
 
-    // Verify In-Hero Fast Terminal Installer Pill
+    // Verify In-Hero Fast Terminal Installer Pill & Multi-Protocol Tabs
     const terminalCmd = page.locator('.store-hero-terminal__cmd');
     await expect(terminalCmd).toContainText('curl -fsSL https://heav3ns.com/install.sh | bash');
+
+    // Switch to Homebrew Tab in Hero
+    const brewTab = page.locator('.store-hero-terminal__tab', { hasText: 'brew' });
+    await brewTab.click();
+    await expect(terminalCmd).toContainText('brew install cardsorting/tap/heav3ns-code');
+
+    // Switch to Git Clone via Keyboard '3'
+    await page.keyboard.press('3');
+    await expect(terminalCmd).toContainText(
+      'git clone https://github.com/CardSorting/HEAV3NS-CODE.git',
+    );
 
     // Verify Split Button Dropdown Toggle
     const dropdownToggle = page.locator('.store-split-btn-toggle');
@@ -116,13 +127,22 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(page.locator('.store-dropdown-menu')).toContainText('Standalone ZIP');
     await expect(page.locator('.store-dropdown-menu')).toContainText('GitHub Repository');
 
-    // Verify Sticky Sub-Nav
+    // Verify Sticky Sub-Nav with Open Source section
     const subnav = page.locator('.store-subnav');
     await expect(subnav).toBeVisible();
     await expect(subnav.locator('.store-subnav__pills')).toContainText('OVERVIEW');
     await expect(subnav.locator('.store-subnav__pills')).toContainText('INTERFACE');
     await expect(subnav.locator('.store-subnav__pills')).toContainText("WHAT'S NEW");
+    await expect(subnav.locator('.store-subnav__pills')).toContainText('OPEN SOURCE');
     await expect(subnav.locator('.store-subnav__gh-btn')).toBeVisible();
+
+    // Verify Dedicated Open-Source Architecture Hub section
+    const repoSection = page.locator('#repository');
+    await expect(repoSection).toBeVisible();
+    await expect(repoSection).toContainText('CardSorting');
+    await expect(repoSection).toContainText('HEAV3NS-CODE');
+    await expect(repoSection).toContainText('APACHE-2.0 LICENSE');
+    await expect(repoSection.locator('.store-repo-clone-cmd')).toBeVisible();
   });
 
   test('code App Store modal opens with keyboard shortcut and supports tab switching', async ({
@@ -583,7 +603,7 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     // Filter by 'amendment'
     await searchInput.fill('amendment');
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 4 OF 37 NODES',
+      'SHOWING 4 OF 38 NODES',
     );
 
     // Matching highlights should appear
@@ -595,21 +615,21 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(clearBtn).toBeVisible();
     await clearBtn.click();
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 37 OF 37 NODES',
+      'SHOWING 38 OF 38 NODES',
     );
 
     // Filter by category quick chip
     const softwareChip = footer.getByRole('button', { name: /SOFTWARE & SUBSTRATE/ });
     await softwareChip.click();
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 6 OF 37 NODES',
+      'SHOWING 7 OF 38 NODES',
     );
 
     // Reset to All Layers
     const allChip = footer.getByRole('button', { name: /ALL LAYERS/ });
     await allChip.click();
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 37 OF 37 NODES',
+      'SHOWING 38 OF 38 NODES',
     );
   });
 

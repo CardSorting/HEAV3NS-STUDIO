@@ -52,10 +52,10 @@ export function CodeInstallModal({
   }, []);
 
   useEffect(() => {
-    if (initialTab) {
+    if (isOpen && initialTab) {
       setActiveTab(initialTab);
     }
-  }, [initialTab, isOpen]);
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;

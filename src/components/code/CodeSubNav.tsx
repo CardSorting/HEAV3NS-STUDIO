@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
 
 interface NavSection {
@@ -17,6 +17,7 @@ const SECTIONS: NavSection[] = [
   { id: 'changelog', label: "WHAT'S NEW", badge: 'v0.1.0' },
   { id: 'specialists', label: 'SPECIALISTS' },
   { id: 'architecture', label: 'ARCHITECTURE' },
+  { id: 'repository', label: 'OPEN SOURCE', badge: 'GITHUB' },
   { id: 'specs', label: 'SPECS & PRIVACY' },
   { id: 'benchmarks', label: 'BENCHMARKS' },
   { id: 'flight-deck', label: 'FLIGHT DECK', badge: 'MANIFEST' },
@@ -47,6 +48,7 @@ export function CodeSubNav({
 }: CodeSubNavProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const pillsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -62,6 +64,15 @@ export function CodeSubNav({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Smoothly center the active pill in the horizontal track when scrolling or clicking
+  useEffect(() => {
+    if (!pillsRef.current) return;
+    const activeEl = pillsRef.current.querySelector<HTMLElement>('.store-subnav__pill.is-active');
+    if (activeEl) {
+      activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  }, [activeSection]);
 
   return (
     <nav
@@ -115,7 +126,7 @@ export function CodeSubNav({
         </div>
 
         {/* Segmented Anchor Links */}
-        <div className="store-subnav__pills" role="tablist">
+        <div className="store-subnav__pills" role="tablist" ref={pillsRef}>
           {SECTIONS.map((sec) => {
             const isActive = activeSection === sec.id;
             return (
