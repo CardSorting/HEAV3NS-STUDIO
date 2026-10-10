@@ -97,6 +97,9 @@ export default function AboutPage() {
           <Link href="/contact" className="masthead__nav-link" onClick={() => sound.playClick(1000, 0.02)}>
             CONTACT
           </Link>
+          <Link href="/directory" className="masthead__nav-link" onClick={() => sound.playClick(1000, 0.02)}>
+            DIRECTORY
+          </Link>
           <Link href="/" className="masthead__nav-link" onClick={() => sound.playClick(900, 0.02)}>
             ← THE WORLD
           </Link>

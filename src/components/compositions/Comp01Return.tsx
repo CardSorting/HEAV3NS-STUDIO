@@ -27,6 +27,18 @@ export function Comp01Return({ onProceed }: Comp01ReturnProps) {
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><path d="M14 4v20m-7-7 7 7 7-7" /></svg>
           </button>
           <Link className="home-broadcast-link" href="/broadcast">OPEN BROADCAST <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m3 13 10-10M3 3h10v10" /></svg></Link>
+          <a
+            className="home-broadcast-link"
+            href="#site-footer"
+            onClick={(e) => {
+              e.preventDefault();
+              sound.playClick(1100, 0.02);
+              document.getElementById('site-footer')?.scrollIntoView({ behavior: 'smooth' });
+              setTimeout(() => (document.querySelector('.site-footer__search-input') as HTMLInputElement)?.focus(), 450);
+            }}
+          >
+            DIRECTORY & SITEMAP <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 3v10M3 8l5 5 5-5" /></svg>
+          </a>
         </div>
       </div>
       <div className="home-return__next" aria-hidden="true"><span>THE WORLD IS EDITABLE</span><span>SCROLL TO BEGIN</span></div>

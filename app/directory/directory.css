@@ -1,0 +1,68 @@
+/* Directory & Sitemap surface styling */
+.heav3ns-directory-surface {
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--bone);
+  display: flex;
+  flex-direction: column;
+}
+
+.directory-hero {
+  padding: 140px 32px 48px;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.directory-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-bottom: 1px solid var(--line-subtle);
+  padding-bottom: 40px;
+}
+
+.directory-hero__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--acid);
+  text-transform: uppercase;
+}
+
+.directory-hero__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acid);
+}
+
+.directory-hero__title {
+  font-family: var(--display);
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--bone);
+  margin: 0;
+}
+
+.directory-hero__desc {
+  font-family: var(--sans);
+  font-size: clamp(14px, 1.4vw, 17px);
+  line-height: 1.6;
+  color: var(--silver);
+  max-width: 68ch;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .directory-hero {
+    padding: 110px 20px 32px;
+  }
+}

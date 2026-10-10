@@ -598,4 +598,38 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     const scrollY = await page.evaluate(() => window.scrollY);
     expect(scrollY).toBeLessThan(200);
   });
+
+  test('dedicated /directory and /sitemap routes load with hero and interactive directory immediately visible', async ({
+    page,
+  }) => {
+    // Test /directory
+    const res1 = await page.goto('/directory');
+    expect(res1?.status()).toBe(200);
+    await expect(page.locator('.directory-hero__title')).toContainText(
+      'HEAV3NS COMPLETE DIRECTORY & SITEMAP',
+    );
+    await expect(page.locator('#site-footer')).toBeVisible();
+
+    // Test /sitemap
+    const res2 = await page.goto('/sitemap');
+    expect(res2?.status()).toBe(200);
+    await expect(page.locator('.directory-hero__title')).toContainText(
+      'HEAV3NS COMPLETE DIRECTORY & SITEMAP',
+    );
+
+    // Test home masthead and chapter rail links
+    await page.goto('/');
+    const mastheadDirLink = page.locator('.masthead a[href="#site-footer"]');
+    await expect(mastheadDirLink).toBeVisible();
+
+    // Click masthead link to glide to footer
+    await mastheadDirLink.click();
+    await page.waitForFunction(() => window.scrollY > 2000);
+    const scrollY = await page.evaluate(() => window.scrollY);
+    expect(scrollY).toBeGreaterThan(2000);
+
+    // Now away from origin, rail is visible
+    const railDirBtn = page.locator('.scene-index button', { hasText: 'DIRECTORY' });
+    await expect(railDirBtn).toBeVisible();
+  });
 });

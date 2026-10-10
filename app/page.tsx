@@ -162,6 +162,19 @@ function HomeExperience() {
           >
             CONTACT
           </Link>
+          <a
+            href="#site-footer"
+            className="masthead__nav-link masthead__nav-link--accent"
+            onClick={(e) => {
+              e.preventDefault();
+              sound.playClick(1150, 0.02);
+              document.getElementById('site-footer')?.scrollIntoView({ behavior: 'smooth' });
+              const input = document.querySelector('.site-footer__search-input') as HTMLInputElement;
+              setTimeout(() => input?.focus(), 450);
+            }}
+          >
+            DIRECTORY ↓
+          </a>
         </nav>
         <div className="home-masthead__controls">
           <MotionControl />
@@ -190,13 +203,36 @@ function HomeExperience() {
             <b className="scene-index__label">{scene.shortLabel}</b>
           </button>
         ))}
+        <button
+          className="scene-index__item"
+          onClick={() => {
+            sound.playClick(1150, 0.02);
+            document.getElementById('site-footer')?.scrollIntoView({ behavior: 'smooth' });
+            const input = document.querySelector('.site-footer__search-input') as HTMLInputElement;
+            setTimeout(() => input?.focus(), 450);
+          }}
+          aria-label="Jump to complete site directory and sitemap"
+        >
+          <span className="scene-index__num">10</span>
+          <b className="scene-index__label">DIRECTORY</b>
+        </button>
       </nav>
 
       {/* A compact mobile chapter selector and desktop position readout. */}
       <div className="home-position">
         <span className="home-position__number" aria-hidden="true">{String(SCENES.findIndex(scene => scene.id === activeScene) + 1).padStart(2, '0')} / 09</span>
-        <select aria-label="Jump to a composition" value={activeScene} onChange={event => goTo(event.target.value as SceneId)}>
+        <select aria-label="Jump to a composition" value={activeScene} onChange={event => {
+          if (event.target.value === 'site-footer') {
+            sound.playClick(1150, 0.02);
+            document.getElementById('site-footer')?.scrollIntoView({ behavior: 'smooth' });
+            const input = document.querySelector('.site-footer__search-input') as HTMLInputElement;
+            setTimeout(() => input?.focus(), 450);
+          } else {
+            goTo(event.target.value as SceneId);
+          }
+        }}>
           {SCENES.map(scene => <option value={scene.id} key={scene.id}>{scene.label}</option>)}
+          <option value="site-footer">10 · Complete Site Directory & Sitemap</option>
         </select>
         <span className="home-position__signal" aria-hidden="true">{currentSceneMeta.signal}</span>
       </div>

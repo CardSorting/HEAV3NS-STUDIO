@@ -254,6 +254,16 @@ export default function ManifestoPage() {
             CHARTER →
           </Link>
           <Link
+            href="/directory"
+            className="masthead__nav-link"
+            onClick={() => {
+              sound.playClick(950, 0.02);
+              mandateAudio.pause(true);
+            }}
+          >
+            DIRECTORY →
+          </Link>
+          <Link
             href="/about"
             className="masthead__nav-link"
             onClick={() => {

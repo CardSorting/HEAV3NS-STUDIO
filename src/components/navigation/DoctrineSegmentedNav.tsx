@@ -75,6 +75,23 @@ export function DoctrineSegmentedNav({ activeDoc, className = '' }: DoctrineSegm
         <span className="tab-doc-title">CHARTER</span>
         <span className="tab-doc-count">POLICY</span>
       </Link>
+
+      <Link
+        href="/directory"
+        role="tab"
+        aria-selected={false}
+        className="doctrine-segmented-tab"
+        onClick={() => {
+          sound.playClick(1100, 0.02);
+          mandateAudio.pause(true);
+        }}
+        title="Site Directory: Complete 37-Node Layered Link Index & Sitemap"
+      >
+        <span className="tab-pill-dot" />
+        <span className="tab-doc-id">INDEX</span>
+        <span className="tab-doc-title">DIRECTORY</span>
+        <span className="tab-doc-count">37 NODES</span>
+      </Link>
     </nav>
   );
 }

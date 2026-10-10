@@ -94,6 +94,35 @@ export function Comp10Mandate({ gateState, onEnterThreshold }: Comp10MandateProp
           <span className="threshold-subtext">
             [CROSSING THE THRESHOLD // IMMERSION IN LIVING ARTIFACT]
           </span>
+          <div style={{ marginTop: '20px' }}>
+            <a
+              href="#site-footer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                font: '700 11px var(--mono)',
+                color: 'var(--acid)',
+                background: 'rgba(203, 255, 24, 0.08)',
+                border: '1px solid rgba(203, 255, 24, 0.4)',
+                padding: '10px 20px',
+                borderRadius: '2px',
+                textDecoration: 'none',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+              }}
+              onClick={(e) => {
+                e.preventDefault();
+                sound.playClick(1200, 0.02);
+                document.getElementById('site-footer')?.scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => (document.querySelector('.site-footer__search-input') as HTMLInputElement)?.focus(), 450);
+              }}
+            >
+              <span>EXPLORE COMPLETE 37-NODE DIRECTORY & SITEMAP</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
       </div>
 

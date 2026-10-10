@@ -231,6 +231,9 @@ export function CodeAppStore() {
           <Link href="/about" className="masthead__nav-link">
             <span className="home-origin-full">ORIGIN ∕∕ </span>UTAH
           </Link>
+          <Link href="/directory" className="masthead__nav-link">
+            DIRECTORY
+          </Link>
         </nav>
       </header>
 
