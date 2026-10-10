@@ -42,6 +42,13 @@ export default function SelfActivationPage() {
         </div>
 
         <nav className="masthead__actions" aria-label="HEAV3NS">
+          <Link
+            href="/majo"
+            className="masthead__nav-link masthead__nav-link--accent"
+            title="MAJO v2.0 Community Activationist & Synthetic Resident"
+          >
+            ✦ MAJO AI
+          </Link>
           <Link href="/manifesto" className="masthead__nav-link">MANIFESTO</Link>
           <Link href="/about" className="masthead__nav-link">ABOUT</Link>
           <Link href="/" className="masthead__nav-link">THE WORLD →</Link>

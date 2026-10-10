@@ -349,6 +349,14 @@ export function AmendmentsPageClient() {
         <div className="masthead__actions">
           <span className="masthead__reading-metric">{Math.round(scrollProgress)}% READ</span>
           <Link
+            href="/majo"
+            className="masthead__nav-link masthead__nav-link--accent"
+            onClick={() => sound.playClick(1200, 0.02)}
+            title="MAJO v2.0 AI-Powered Synthetic Resident & Chief Archivist"
+          >
+            ✦ MAJO AI
+          </Link>
+          <Link
             href="/manifesto"
             className="masthead__nav-link"
             onClick={() => sound.playClick(950, 0.02)}

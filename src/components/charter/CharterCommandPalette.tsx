@@ -9,7 +9,7 @@ import { sound } from '../../core/audio';
 
 export interface CommandPaletteAction {
   id: string;
-  category: 'Partnerships Policy' | 'Artist Policy' | 'Conduct & Venue' | 'Axioms & Quotes' | 'Quick Actions';
+  category: 'Partnerships Policy' | 'Artist Policy' | 'Conduct & Venue' | 'Axioms & Quotes' | 'Quick Actions' | 'AI Consultation';
   label: string;
   description: string;
   icon: string;
@@ -45,6 +45,60 @@ export function CharterCommandPalette({
 
   const commands: CommandPaletteAction[] = useMemo(() => {
     const list: CommandPaletteAction[] = [
+      // AI Consultation & Archivist
+      {
+        id: 'ai-launch',
+        category: 'AI Consultation',
+        label: 'Launch MAJO v2.0 AI Cockpit',
+        description: 'Autonomous synthetic resident & DevRel lead on Cloudflare Workers AI',
+        icon: '✦',
+        shortcut: '⌘J',
+        action: () => {
+          onClose();
+          sound.playClick(1200, 0.02);
+          window.location.href = '/majo';
+        },
+      },
+      {
+        id: 'ai-consult-article-7',
+        category: 'AI Consultation',
+        label: 'Ask MAJO: Explain Article VII (Sponsors & Independence)',
+        description: 'Deep-dive into sponsor boundaries and why funding confers zero curatorial authority',
+        icon: '✦',
+        shortcut: '⇧7',
+        action: () => {
+          onClose();
+          sound.playClick(1200, 0.02);
+          window.location.href = `/majo?q=${encodeURIComponent('Explain Charter Article VII on sponsor boundaries and institutional independence.')}`;
+        },
+      },
+      {
+        id: 'ai-consult-artists',
+        category: 'AI Consultation',
+        label: 'Ask MAJO: Explain Curatorial Sovereignty & Artist Rights',
+        description: 'Inquire about expression freedom and computational provenance protections',
+        icon: '✦',
+        shortcut: '⇧1',
+        action: () => {
+          onClose();
+          sound.playClick(1200, 0.02);
+          window.location.href = `/majo?q=${encodeURIComponent('Explain how HEAV3NS protects artist sovereignty and provenance under Charter Article I.')}`;
+        },
+      },
+      {
+        id: 'ai-consult-covenant',
+        category: 'AI Consultation',
+        label: 'Ask MAJO: Explain The Sovereign Covenant (Article X)',
+        description: 'Understand the non-negotiable founding covenant and conditions of participation',
+        icon: '✦',
+        shortcut: '⇧0',
+        action: () => {
+          onClose();
+          sound.playClick(1200, 0.02);
+          window.location.href = `/majo?q=${encodeURIComponent('Explain the non-negotiable founding conditions of the HEAV3NS Sovereign Covenant.')}`;
+        },
+      },
+
       // Quick Actions
       {
         id: 'action-all',

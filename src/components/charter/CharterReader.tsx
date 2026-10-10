@@ -3,6 +3,7 @@
 /** [LAYER: UI] CharterReader: Article renderer with permalinks, copy actions, citation triggers, and linear next/prev pagination */
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import type { CharterArticle } from '../../domain/charter';
 import { CHARTER_ARTICLES } from '../../domain/charter';
 import { MachineLabel } from '../primitives/MachineLabel';
@@ -141,6 +142,14 @@ export function CharterReader({
               </div>
 
               <div className="topline-actions">
+                <Link
+                  href={`/majo?q=${encodeURIComponent(`Explain Charter Article ${article.roman} (${article.title}) in the HEAV3NS Charter and how it governs participants.`)}`}
+                  className="article-action-btn article-action-btn--majo"
+                  title={`Ask MAJO AI to explain Article ${article.roman}`}
+                  onClick={() => sound.playClick(1200, 0.02)}
+                >
+                  <span>ASK MAJO ✦</span>
+                </Link>
                 <button
                   type="button"
                   className="article-action-btn"
@@ -238,6 +247,35 @@ export function CharterReader({
                 <p className="charter-article-closing-note">
                   {highlightMatch(article.closingNote)}
                 </p>
+              )}
+
+              {/* Contextual MAJO Deep-Link Prompt Callouts */}
+              {isPartnership && (
+                <div style={{ marginTop: '14px' }}>
+                  <Link
+                    href={`/majo?q=${encodeURIComponent('How does HEAV3NS ensure commercial independence from corporate sponsors under Charter Article VII?')}`}
+                    className="doctrine-majo-consult-pill"
+                    onClick={() => sound.playClick(1200, 0.02)}
+                  >
+                    <span className="pill-sigil">✦</span>
+                    <span>Consult MAJO: "How does HEAV3NS prevent sponsor interference in curation?"</span>
+                    <span className="pill-action">ASK MAJO →</span>
+                  </Link>
+                </div>
+              )}
+
+              {isArtistPolicy && (
+                <div style={{ marginTop: '14px' }}>
+                  <Link
+                    href={`/majo?q=${encodeURIComponent(`Explain artistic sovereignty and computational provenance under Charter Article ${article.roman}.`)}`}
+                    className="doctrine-majo-consult-pill"
+                    onClick={() => sound.playClick(1200, 0.02)}
+                  >
+                    <span className="pill-sigil">✦</span>
+                    <span>Consult MAJO: "Explain artistic sovereignty & computational provenance"</span>
+                    <span className="pill-action">ASK MAJO →</span>
+                  </Link>
+                </div>
               )}
             </div>
 

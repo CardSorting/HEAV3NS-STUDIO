@@ -83,6 +83,13 @@ export default function AboutPage() {
         </div>
 
         <div className="masthead__actions">
+          <Link
+            href="/majo"
+            className="masthead__nav-link masthead__nav-link--accent"
+            title="MAJO v2.0 AI-Powered Synthetic Resident & Chief Archivist"
+          >
+            ✦ MAJO AI
+          </Link>
           <Link href="/cinematics" className="masthead__nav-link">CINEMATICS</Link>
           <Link
             href="/manifesto"

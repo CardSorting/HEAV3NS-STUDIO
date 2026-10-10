@@ -234,6 +234,17 @@ export default function ManifestoPage() {
         <div className="masthead__actions">
           <span className="masthead__reading-metric">{Math.round(scrollProgress)}% READ</span>
           <Link
+            href="/majo"
+            className="masthead__nav-link masthead__nav-link--accent"
+            onClick={() => {
+              sound.playClick(1200, 0.02);
+              mandateAudio.pause(true);
+            }}
+            title="MAJO v2.0 AI-Powered Synthetic Resident & Chief Archivist"
+          >
+            ✦ MAJO AI
+          </Link>
+          <Link
             href="/amendments"
             className="masthead__nav-link"
             onClick={() => {

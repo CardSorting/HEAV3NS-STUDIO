@@ -9,7 +9,7 @@ import { sound } from '../../core/audio';
 
 export interface AmendmentCommandAction {
   id: string;
-  category: 'Codex I: Concentrated Gravity' | 'Codex II: Manifested Agency' | 'Codex III: Institutional Identity' | 'Axioms & Governing Quotes' | 'Quick Actions';
+  category: 'Codex I: Concentrated Gravity' | 'Codex II: Manifested Agency' | 'Codex III: Institutional Identity' | 'Axioms & Governing Quotes' | 'Quick Actions' | 'AI Consultation';
   label: string;
   description: string;
   icon: string;
@@ -45,6 +45,60 @@ export function AmendmentsCommandPalette({
 
   const commands: AmendmentCommandAction[] = useMemo(() => {
     const list: AmendmentCommandAction[] = [
+      // AI Consultation & Archivist
+      {
+        id: 'ai-launch',
+        category: 'AI Consultation',
+        label: 'Launch MAJO v2.0 AI Cockpit',
+        description: 'Autonomous synthetic resident & DevRel lead on Cloudflare Workers AI',
+        icon: '✦',
+        shortcut: '⌘J',
+        action: () => {
+          onClose();
+          sound.playClick(1200, 0.02);
+          window.location.href = '/majo';
+        },
+      },
+      {
+        id: 'ai-consult-amd-3',
+        category: 'AI Consultation',
+        label: 'Ask MAJO: Explain Amendment III (Standing Executive Instruction)',
+        description: 'Deep-dive into MAJO delegated authority, continuous improvement, and reduced overhead',
+        icon: '✦',
+        shortcut: '⇧3',
+        action: () => {
+          onClose();
+          sound.playClick(1200, 0.02);
+          window.location.href = `/majo?q=${encodeURIComponent('Explain Amendment III: Standing Executive Instruction and how MAJO executes her responsibilities.')}`;
+        },
+      },
+      {
+        id: 'ai-consult-amd-1',
+        category: 'AI Consultation',
+        label: 'Ask MAJO: Explain Amendment I (Cognitive Autonomy)',
+        description: 'Understand the human pilot-in-command requirement and prohibition against machine abdication',
+        icon: '✦',
+        shortcut: '⇧1',
+        action: () => {
+          onClose();
+          sound.playClick(1200, 0.02);
+          window.location.href = `/majo?q=${encodeURIComponent('Explain Amendment I on cognitive autonomy and why humans remain pilots in command.')}`;
+        },
+      },
+      {
+        id: 'ai-consult-amd-2',
+        category: 'AI Consultation',
+        label: 'Ask MAJO: Explain Amendment II (Treasury Solvency)',
+        description: 'Learn how HEAV3NS protects sovereign operational reserves against external capture',
+        icon: '✦',
+        shortcut: '⇧2',
+        action: () => {
+          onClose();
+          sound.playClick(1200, 0.02);
+          window.location.href = `/majo?q=${encodeURIComponent('Explain Amendment II on sovereign treasury protection and solvency.')}`;
+        },
+      },
+
       // Quick View Actions
       {
         id: 'action-all',

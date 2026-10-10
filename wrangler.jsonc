@@ -31,5 +31,9 @@
       "binding": "INSTALL_METRICS_KV",
       "id": "1fe1c379d253401a8e98cca53b2d2635"
     }
-  ]
+  ],
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  }
 }

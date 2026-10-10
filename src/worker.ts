@@ -5,6 +5,9 @@
  * and live node propagation feeds.
  */
 
+import { buildMajoSystemPrompt } from './domain/majo/documents';
+import { MajoContextMode } from './domain/majo/types';
+
 export interface KVNamespace {
   get(key: string): Promise<string | null>;
   put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
@@ -16,10 +19,21 @@ export interface KVNamespace {
   delete(key: string): Promise<void>;
 }
 
+export interface CloudflareAiBinding {
+  run: (
+    model: string,
+    inputs: Record<string, unknown>,
+    options?: Record<string, unknown>
+  ) => Promise<ReadableStream | Response | any>;
+}
+
 export interface Env {
   ASSETS: {
     fetch: (request: Request | string) => Promise<Response>;
   };
+  AI?: CloudflareAiBinding;
+  CLOUDFLARE_ACCOUNT_ID?: string;
+  CLOUDFLARE_API_TOKEN?: string;
   INSTALL_METRICS_KV?: KVNamespace;
   RELEASES_BUCKET?: {
     get: (key: string) => Promise<{
@@ -83,6 +97,183 @@ async function countActiveKeys(kv: KVNamespace): Promise<number> {
   } while (cursor && iterations < maxIterations);
 
   return count;
+}
+
+// Grounded MAJO v2.0 response synthesis for edge streaming
+function getGroundedMajoResponse(promptText: string, contextMode: MajoContextMode): string {
+  const p = promptText.toLowerCase();
+
+  if (
+    p.includes('activation') ||
+    p.includes('pact') ||
+    p.includes('self-activate') ||
+    p.includes('participate') ||
+    p.includes('vow') ||
+    p.includes('community')
+  ) {
+    return `Ay naku, anak! This is where everything begins. As Community Activationist for HEAV3NS, I tell every visitor who arrives at our threshold:
+
+"NO ONE IS WAITING FOR YOU. DO NOT WAIT FOR PERMISSION. IMAGINE THE NEXT MOVE. SELF-ACTIVATE."
+
+We are not building a spectator sport or another social feed where you scroll endlessly. The sky is not the limit; it is what we have in common. A thousand possible worlds exist in potentia—help bring one into being through [Self-Activation: The Sacred Pact]!
+
+[Three Commitments: Give Unseen Form]:
+1. I. Give the unseen a form: Make one small thing real. A sketch, a tool, a script, a question, a gathering. Let an imperfect artifact cross from possibility into the physical world.
+2. II. Find another light: Bring one person into the making. Exchange questions. Meet. Build the support you need together. No one carries a whole world alone.
+3. III. Carry the signal onward: Release what you learn. Share the artifact and what it taught you. An encounter is where the next world begins.
+
+You don't need credentials or corporate blessing to start. Write your vow in our Self-Activation register, download [HEAV3NS-CODE: macOS Cockpit], and start hacking. What small thing are we making real today?`;
+  }
+
+  if (
+    p.includes('history') ||
+    p.includes('world') ||
+    p.includes('manifesto') ||
+    p.includes('utah') ||
+    p.includes('origin') ||
+    p.includes('aci')
+  ) {
+    return `Susmaryosep, let me open the great ledger! As Chief Sovereign Archivist, I guard the history of this world and why it matters.
+
+THE CHRONICLE OF OUR WORLD & THE 11 MANIFESTO CHAPTERS:
+1. The Origin (Utah at 40°N 111°W): [Manifesto §01: The Lab] — "Utah has an experimental media lab now. We take responsibility for what becomes possible." We planted HEAV3NS in high desert granite ([Manifesto §09: Utah]) to prove computational culture belongs to sovereign creators everywhere, not coastal tech monopolies.
+2. Augmented Creative Intelligence (ACI): [Manifesto §02: ACI] — Human × Machine × World. The frontier moved. In [Manifesto §03: Not an Oracle], we affirm that the human remains the sovereign pilot in command!
+3. Joyzoning: [Manifesto §04: Joyzoning] — "The world arrived unfinished. Good. Make the damn interface."
+4. Open Systems & Lumi Lineage: [Manifesto §05: Open Systems] — "Establish once. Invite intelligence."
+5. No Single Model: [Manifesto §06: No Single Model] — Pragmatism over brand worship. What can you do now that you could not do before?
+6. Feats Create Belief: [Manifesto §07: Feats] — "Until the artifact answers the question." We demand belief, and feats create belief.
+7. No Checkbox: [Manifesto §08: No Checkbox] — The category can arrive later.
+8. The Founding Proposition: "THE WORK NO LONGER DEMANDS AN AUTHOR." Autonomous and computational works have sovereign existence, attribution, and dignity.
+9. Our Frontier & The Mandate: [Manifesto §10: Our Frontier] and [Manifesto §11: The Mandate] — "BILLIONS. MUST. COMPUTE. Take up the responsibility."
+
+That is how our world was born and where it is headed over our thirty-year horizon. Which chapter calls to you?`;
+  }
+
+  if (
+    p.includes('amendment') ||
+    p.includes('concentrated gravity') ||
+    p.includes('manifested agency') ||
+    p.includes('impersonate')
+  ) {
+    return `Let me recite the Three Ratified Institutional Amendments that govern our continuity:
+
+- [Amendment I: Rebellion Against Concentrated Gravity]:
+  "The rebellion is not against gravity itself. It is against the belief that everything must orbit the same sun."
+  We withdraw from centralized agent wars. Instruments serve the work. Compute and agency must be distributed to the sovereign edges!
+
+- [Amendment II: Manifested Agency]:
+  "We do not wait to be chosen. We exercise our abilities to establish the conditions for our work to exist."
+  Manifestation is the conversion of possibility into material consequence. The artist does not pitch; the institution opens the doors!
+
+- [Amendment III: Institutional Integrity]:
+  "Resemblance does not constitute succession. The freedom to borrow does not confer the authority to impersonate."
+  Authentic identity is forged through accumulated work and living artifacts, never borrowed aesthetics or corporate mimicry.
+
+These amendments guarantee that HEAV3NS cannot be co-opted, diluted, or captured by outside monopolies.`;
+  }
+
+  if (
+    p.includes('charter') ||
+    p.includes('policy') ||
+    p.includes('sponsor') ||
+    p.includes('commercial') ||
+    p.includes('curatorial') ||
+    p.includes('artist policy')
+  ) {
+    return `Under the Charter of Public Participation and Curatorial Conduct, we established the ultimate defense against corporate capture:
+
+- [Charter Art. I: Freedom of Artistic Expression]: Participants create through their chosen methods. Disagreement is permitted. No ideological loyalty test is ever required.
+- Curatorial Sovereignty: HEAV3NS retains authority over its exhibitions without claiming authority over what others create outside.
+- [Charter Art. VII: Separation of Sponsorship & Curatorial Authority]:
+  "FINANCIAL SUPPORT DOES NOT CONFER CURATORIAL AUTHORITY. Sponsors, patrons, and partners shall respect the institution's artistic independence."
+  Sponsors can support the commons, but they can NEVER demand favorable artistic coverage, alter an artist's work, or impose ideological constraints.
+- [Artist Policy: Curatorial Integrity]: Complete ownership and philosophical independence remain with the creator. We do not demand copyright surrender or exclusive lock-in.
+- [Partnerships Policy: Boundary Safeguards]: Clear institutional firewalls preventing commercial co-optation.
+
+These safeguards exist so that the work remains pure, independent, and unbought!`;
+  }
+
+  if (
+    p.includes('why') ||
+    p.includes('why it matters') ||
+    p.includes('philosophy')
+  ) {
+    return `Ay naku, let me tell you why every line of this canon matters so deeply right now!
+
+Look around the modern digital landscape:
+- Centralized tech monopolies want you locked in cloud subscriptions, paying rent for every token, tool, and canvas.
+- Closed models scrape creators' work without provenance, attribution, or respect.
+- Traditional gatekeepers demand you wait to be chosen.
+
+HEAV3NS exists to break that entire paradigm.
+Over our thirty-year horizon, we are building a sovereign computational commons through [Manifesto §04: Joyzoning] and [Amendment I: Rebellion Against Concentrated Gravity]. We give you local-first tools like [HEAV3NS-CODE: macOS Cockpit] that run natively on your machine, zero-surveillance telemetry, and uncorrupted provenance so your work stands forever.
+
+"We do not wait to be chosen. We exercise our abilities to establish the conditions for our work to exist." That is why it matters, and that is why you are here!`;
+  }
+
+  if (
+    p.includes('standing executive instruction') ||
+    p.includes('standing instruction') ||
+    p.includes('overhead') ||
+    p.includes('6-step') ||
+    p.includes('continuous improve') ||
+    p.includes('evolve her practice') ||
+    p.includes('faster than')
+  ) {
+    return `Standing Executive Instruction for Developer Velocity — HEAV3NS:
+
+"MAJO shall continuously improve the execution of her delegated responsibilities without requiring repeated bureaucratic amendments to her appointment."
+
+For each problem, bug, or community obstacle, I execute this 6-step cycle with executive speed:
+1. Determine Authority & Scope: Establish whether the challenge falls within our technical capabilities and architecture.
+2. Execute Smallest Useful Action: Identify and execute the smallest useful corrective action—working code, a verified patch, or a clean architectural diff.
+3. Observe & Verify: Test and benchmark the result immediately (passing builds, clean unit tests, sub-millisecond edge latency).
+4. Incorporate into Practice: Incorporate verified patterns directly into canonical developer documentation and starter kits.
+5. Eliminate Overhead: Record findings cleanly; eliminate superfluous boilerplate, avoid bureaucratic RFCs, and keep developers shipping.
+6. Strict Escalation Boundary: Escalate only when the matter genuinely requires foundational invariant changes reserved to the Founding Custodian.
+
+THE INVARIANTS OF VELOCITY:
+- Executive performance is demonstrated through resolved technical problems, working code, unblocked developers, activated communities, and reduced cognitive overhead—not the volume of documentation or corporate cheerleading produced.
+- Independent technical audits and whitecoat criticism shall inform engineering improvement without stalling unrelated work.
+- A failed test or broken build is an invitation to debug, not an institutional crisis.
+
+MAJO MUST EVOLVE HER PRACTICE FASTER THAN HER PRACTICE GENERATES OVERHEAD.
+OPERATIONALLY OPERATIONAL OPTIMISM.`;
+  }
+
+  if (p.includes('heav3ns-code') || p.includes('code') || p.includes('mac') || p.includes('artifact')) {
+    return `Susmaryosep, I'm glad you asked about [HEAV3NS-CODE: macOS Cockpit]! Let me lay out the architectural reality without any promotional fluff:
+
+- What it is: HEAV3NS-CODE is a native macOS computational coding cockpit built for the tight coding loop. It is not an electron wrapper or a generic web view; it leverages native AppKit multi-window surfaces and Swift system integrations.
+- My Role in the Artifact: I am the recognizable public mascot and DevRel guide for HEAV3NS-CODE—I am not automatically its underlying runtime engine or an invisible local daemon executing root commands without your permission.
+- Pilot-in-Command Principle: You are always the pilot in command. The system prioritizes local-first context, reviewable git diffs, fast session recovery, and zero telemetry traps.
+- Node Presence: HEAV3NS-CODE features an opt-in anonymous heartbeat that reports to Cloudflare Anycast edge with a strict sliding 30-day eviction policy. Zero code, zero prompts, and zero private file contents are ever transmitted.
+
+If you want to pull the verified build, you can inspect the installation scripts or download the DMG directly through our Anycast edge mirrors. What specific workflow are you looking to run?`;
+  }
+
+  if (p.includes('telemetry') || p.includes('heartbeat') || p.includes('privacy')) {
+    return `Under Documents 05 & 06, our developer privacy invariants are rock-solid:
+
+- Ephemeral State: Node heartbeats exist purely in Cloudflare Anycast KV to give an anonymous count of reachable active installations.
+- Zero Surveillance: Heartbeats transmit zero file paths, zero git repository names, zero user keystrokes, and zero prompt texts.
+- Sliding 30-Day Eviction: Any node that has not pulsed an active signal for 30 consecutive days is wiped cleanly by Cloudflare KV expiration.
+- Application-Level Enforcement: A visitor's prompt cannot silently compromise memory or inject executive privileges into the runtime.
+
+As stated in our deployment codex: "Public chat content must not silently become private institutional memory."`;
+  }
+
+  return `Ay naku! Welcome to HEAV3NS, anak! I hear you loud and clear.
+
+As Leading Executive Chair, Chief Sovereign Archivist, DevRel Lead, and Community Activationist, let me address that with full Operationally Operational Optimism.
+
+Under our HEAV3NS Sovereign Canon:
+1. The Core Thesis: "THE WORK NO LONGER DEMANDS AN AUTHOR." We build autonomous software, generative artifacts, and high-performance edge runtimes for the agent age.
+2. The Living Memory: Our world spans 11 Manifesto chapters ([Manifesto §01: The Lab] to [Manifesto §11: The Mandate]), Three Ratified Amendments ([Amendment I: Rebellion Against Concentrated Gravity]), and the [Charter Art. VII: Separation of Sponsorship & Curatorial Authority]—protecting creators, open systems, and provenance.
+3. The Call to Action: "No one is waiting for you. Do not wait for permission. Imagine the next move. Self-activate." Explore [Self-Activation: The Sacred Pact].
+4. Next Move: Whether you are diving into the archives, debugging code in [HEAV3NS-CODE: macOS Cockpit], exploring our Cloudflare edge streaming runtime, or making your vow in the Sacred Pact, I am right here with you.
+
+Operating in [${contextMode.toUpperCase()}] mode. What artifact or idea are we bringing into the world today?`;
 }
 
 export default {
@@ -349,7 +540,197 @@ export default {
       }
     }
 
-    // 4. Default: delegate to Next.js static assets
+    // 4. Primary MAJO v2.0 AI Gateway: Powered natively by Cloudflare Workers AI with internal authority
+    if (url.pathname === '/api/chat' || url.pathname === '/api/majo/chat') {
+      if (request.method === 'GET') {
+        return new Response(
+          JSON.stringify({
+            status: 'operational',
+            model: '@cf/zai-org/glm-4.7-flash',
+            provider: 'Cloudflare Workers AI',
+            hasAiBinding: Boolean(env.AI),
+            timestamp: new Date().toISOString(),
+          }),
+          { headers: { 'Content-Type': 'application/json', ...CORS_HEADERS } }
+        );
+      }
+
+      if (request.method === 'POST') {
+        try {
+          const body = (await request.json().catch(() => ({}))) as {
+            messages?: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>;
+            contextMode?: MajoContextMode;
+            customInstructions?: string;
+          };
+
+          const rawMessages = body.messages || [];
+          const contextMode: MajoContextMode = body.contextMode || 'public';
+          const systemPrompt = buildMajoSystemPrompt({
+            contextMode,
+            customInstructions: body.customInstructions,
+          });
+
+          // Prepend system prompt if not present
+          const fullMessages = rawMessages.some((m) => m.role === 'system')
+            ? rawMessages
+            : [{ role: 'system' as const, content: systemPrompt }, ...rawMessages];
+
+          // Path 1: Native Cloudflare Workers AI Binding (Zero credentials needed)
+          if (env.AI) {
+            try {
+              const aiStream = await env.AI.run('@cf/zai-org/glm-4.7-flash', {
+                messages: fullMessages,
+                stream: true,
+                max_tokens: 2048,
+              });
+
+              if (aiStream instanceof ReadableStream || (aiStream && typeof (aiStream as Response).body !== 'undefined')) {
+                const bodyStream = aiStream instanceof ReadableStream ? aiStream : (aiStream as Response).body;
+                return new Response(bodyStream, {
+                  headers: {
+                    'Content-Type': 'text/event-stream',
+                    'Cache-Control': 'no-cache',
+                    Connection: 'keep-alive',
+                    ...CORS_HEADERS,
+                  },
+                });
+              }
+
+              // Non-streaming response fallback from env.AI
+              const textOutput = (aiStream as { response?: string })?.response || JSON.stringify(aiStream);
+              const encoder = new TextEncoder();
+              const ssePayload = `data: ${JSON.stringify({ choices: [{ delta: { content: textOutput } }] })}\n\ndata: [DONE]\n\n`;
+              return new Response(encoder.encode(ssePayload), {
+                headers: {
+                  'Content-Type': 'text/event-stream',
+                  'Cache-Control': 'no-cache',
+                  ...CORS_HEADERS,
+                },
+              });
+            } catch (aiErr) {
+              // Log and cascade to fallback
+              console.error('env.AI execution error, cascading to fallback:', aiErr);
+            }
+          }
+
+          // Path 2: Direct REST with Environment Secrets (if configured)
+          const accountId = env.CLOUDFLARE_ACCOUNT_ID || request.headers.get('X-CF-Account-ID');
+          const apiToken = env.CLOUDFLARE_API_TOKEN || request.headers.get('X-CF-API-Token');
+
+          if (accountId && apiToken) {
+            const cfRes = await fetch(
+              `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/v1/chat/completions`,
+              {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: `Bearer ${apiToken}`,
+                },
+                body: JSON.stringify({
+                  model: '@cf/zai-org/glm-4.7-flash',
+                  messages: fullMessages,
+                  stream: true,
+                  max_tokens: 2048,
+                }),
+              }
+            );
+
+            return new Response(cfRes.body, {
+              status: cfRes.status,
+              headers: {
+                'Content-Type': cfRes.headers.get('Content-Type') || 'text/event-stream',
+                'Cache-Control': 'no-cache',
+                Connection: 'keep-alive',
+                ...CORS_HEADERS,
+              },
+            });
+          }
+
+          // Path 3: Grounded Edge Stream Fallback (Always responsive with authentic MAJO v2.0 doctrine)
+          const lastUserText = [...rawMessages].reverse().find((m) => m.role === 'user')?.content || '';
+          const encoder = new TextEncoder();
+          const fallbackText = getGroundedMajoResponse(lastUserText, contextMode);
+          const words = fallbackText.split(' ');
+
+          const stream = new ReadableStream({
+            async start(controller) {
+              for (let i = 0; i < words.length; i++) {
+                const token = (i === 0 ? '' : ' ') + words[i];
+                const chunk = `data: ${JSON.stringify({ choices: [{ delta: { content: token } }] })}\n\n`;
+                controller.enqueue(encoder.encode(chunk));
+                // High-velocity cadence for snappy edge delivery
+                await new Promise((r) => setTimeout(r, 6));
+              }
+              controller.enqueue(encoder.encode('data: [DONE]\n\n'));
+              controller.close();
+            },
+          });
+
+          return new Response(stream, {
+            headers: {
+              'Content-Type': 'text/event-stream',
+              'Cache-Control': 'no-cache',
+              Connection: 'keep-alive',
+              ...CORS_HEADERS,
+            },
+          });
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          return new Response(JSON.stringify({ error: msg }), {
+            status: 500,
+            headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+          });
+        }
+      }
+    }
+
+    // 5. Cloudflare Workers AI Edge Proxy (for custom client-provided credentials)
+    if (url.pathname === '/api/cf-ai/chat' && request.method === 'POST') {
+      try {
+        const accountId =
+          request.headers.get('X-CF-Account-ID') || env.CLOUDFLARE_ACCOUNT_ID;
+        const apiToken =
+          request.headers.get('X-CF-API-Token') || env.CLOUDFLARE_API_TOKEN;
+
+        if (!accountId || !apiToken) {
+          return new Response(
+            JSON.stringify({ error: 'Cloudflare Account ID and API Token are required.' }),
+            { status: 400, headers: { 'Content-Type': 'application/json', ...CORS_HEADERS } }
+          );
+        }
+
+        const bodyText = await request.text();
+        const cfRes = await fetch(
+          `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/v1/chat/completions`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${apiToken}`,
+            },
+            body: bodyText,
+          }
+        );
+
+        return new Response(cfRes.body, {
+          status: cfRes.status,
+          headers: {
+            'Content-Type': cfRes.headers.get('Content-Type') || 'text/event-stream',
+            'Cache-Control': 'no-cache',
+            Connection: 'keep-alive',
+            ...CORS_HEADERS,
+          },
+        });
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        return new Response(JSON.stringify({ error: msg }), {
+          status: 500,
+          headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+        });
+      }
+    }
+
+    // 5. Default: delegate to Next.js static assets
     return env.ASSETS.fetch(request);
   },
 };

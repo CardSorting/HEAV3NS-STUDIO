@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { sound } from '../../core/audio';
 import { mandateAudio } from '../../core/mandate-audio';
 
-export type DoctrineDocType = 'manifesto' | 'amendments' | 'charter' | 'partnerships' | 'artist-policy';
+export type DoctrineDocType = 'manifesto' | 'amendments' | 'charter' | 'partnerships' | 'artist-policy' | 'majo';
 
 interface DoctrineSegmentedNavProps {
   activeDoc: DoctrineDocType;
@@ -74,6 +74,24 @@ export function DoctrineSegmentedNav({ activeDoc, className = '' }: DoctrineSegm
         <span className="tab-doc-id">DOC-003</span>
         <span className="tab-doc-title">CHARTER</span>
         <span className="tab-doc-count">POLICY</span>
+      </Link>
+
+      <Link
+        href="/majo"
+        role="tab"
+        aria-selected={activeDoc === 'majo'}
+        className={`doctrine-segmented-tab ${activeDoc === 'majo' ? 'doctrine-segmented-tab--active' : ''}`}
+        style={{ color: 'var(--acid)' }}
+        onClick={() => {
+          sound.playClick(1200, 0.02);
+          mandateAudio.pause(true);
+        }}
+        title="MAJO v2.0: AI-Powered Synthetic Resident & Chief Archivist"
+      >
+        <span className="tab-pill-dot" style={{ background: 'var(--acid)', boxShadow: '0 0 6px var(--acid)' }} />
+        <span className="tab-doc-id">AGENT</span>
+        <span className="tab-doc-title">MAJO AI</span>
+        <span className="tab-doc-count">SYNTHETIC</span>
       </Link>
 
       <Link

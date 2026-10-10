@@ -225,6 +225,13 @@ export function CodeAppStore() {
         </div>
 
         <nav className="masthead__actions" aria-label="Main navigation">
+          <Link
+            href="/majo"
+            className="masthead__nav-link masthead__nav-link--accent"
+            title="MAJO v2.0 DevRel Lead & Synthetic Resident"
+          >
+            ✦ MAJO AI
+          </Link>
           <Link href="/cinematics" className="masthead__nav-link">CINEMATICS</Link>
           <Link href="/manifesto" className="masthead__nav-link">MANIFESTO</Link>
           <Link href="/self-activate" className="masthead__nav-link">SELF-ACTIVATE</Link>

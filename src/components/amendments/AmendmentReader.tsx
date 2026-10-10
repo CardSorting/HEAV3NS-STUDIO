@@ -194,6 +194,17 @@ export function AmendmentReader({
                   <span className="cite-icon">⚖</span>
                   <span className="cite-label">CITE</span>
                 </button>
+                {/* In-Context MAJO Consultation Action */}
+                <Link
+                  href={`/majo?q=${encodeURIComponent(`Explain Amendment ${amendment.number} Article ${art.roman} (${art.title}) in the HEAV3NS governing codex.`)}`}
+                  className="article-cite-btn article-action-chip--majo"
+                  onClick={() => sound.playClick(1200, 0.02)}
+                  title={`Ask MAJO AI about Article ${art.roman}`}
+                  style={{ textDecoration: 'none' }}
+                >
+                  <span className="cite-icon">✦</span>
+                  <span className="cite-label">ASK MAJO</span>
+                </Link>
               </div>
               {art.tag && <span className="article-block__tag">[{art.tag}]</span>}
             </div>
@@ -256,6 +267,17 @@ export function AmendmentReader({
           <span>{copyStatus ? '✓' : '⧉'}</span>
           <span>{copyStatus || `COPY ${amendment.shortTitle.toUpperCase()} TEXT`}</span>
         </button>
+
+        <Link
+          href={`/majo?q=${encodeURIComponent(`Explain ${amendment.title} (${amendment.shortTitle}) and why it was adopted into HEAV3NS doctrine.`)}`}
+          className="amendment-copy-btn article-action-chip--majo"
+          style={{ textDecoration: 'none' }}
+          onClick={() => sound.playClick(1200, 0.02)}
+          title={`Consult MAJO AI about ${amendment.shortTitle}`}
+        >
+          <span>✦</span>
+          <span>ASK MAJO ABOUT {amendment.shortTitle.toUpperCase()}</span>
+        </Link>
 
         {standalone ? (
           <Link

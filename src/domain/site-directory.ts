@@ -135,6 +135,15 @@ export const SITE_DIRECTORY: readonly DirectoryCategory[] = [
     subtitle: 'Developer Tools & Binaries',
     links: [
       {
+        id: 'app-majo',
+        title: 'MAJO v2.0 AI Cockpit',
+        href: '/majo',
+        desc: 'Autonomous synthetic resident & DevRel lead powered by GLM-4.7-Flash on Cloudflare Workers AI',
+        badge: 'GLM-4.7-Flash',
+        category: 'software',
+        keywords: ['majo', 'chat', 'chatbot', 'ai', 'devrel', 'executive', 'cloudflare', 'glm', 'resident', 'gpt'],
+      },
+      {
         id: 'app-code',
         title: 'HEAV3NS-CODE Studio',
         href: '/code',
