@@ -236,6 +236,18 @@ export function CodeCommandPalette({
         },
       },
       {
+        id: 'ext-github',
+        category: 'External',
+        label: 'Open GitHub Repository (CardSorting/HEAV3NS-CODE)',
+        description: 'Explore open-source source code, Apache 2.0 license & issues',
+        icon: '🐙',
+        shortcut: 'G',
+        action: () => {
+          onClose();
+          window.open('https://github.com/CardSorting/HEAV3NS-CODE', '_blank');
+        },
+      },
+      {
         id: 'ext-gumroad',
         category: 'External',
         label: 'Open Gumroad Storefront ($0+ PWYW)',

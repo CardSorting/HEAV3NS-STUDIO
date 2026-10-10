@@ -96,6 +96,14 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(page.locator('#app-title')).toContainText('HEAV3NS-CODE');
     await expect(page.locator('#get-app-button')).toBeVisible();
 
+    // Verify Sovereign App Icon
+    const appIcon = page.locator('.store-app-icon');
+    await expect(appIcon).toBeVisible();
+
+    // Verify GitHub Repository Link
+    const ghLink = page.locator('a[href="https://github.com/CardSorting/HEAV3NS-CODE"]').first();
+    await expect(ghLink).toBeVisible();
+
     // Verify In-Hero Fast Terminal Installer Pill
     const terminalCmd = page.locator('.store-hero-terminal__cmd');
     await expect(terminalCmd).toContainText('curl -fsSL https://heav3ns.com/install.sh | bash');
@@ -106,6 +114,7 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(page.locator('.store-dropdown-menu')).toBeVisible();
     await expect(page.locator('.store-dropdown-menu')).toContainText('Apple Silicon DMG');
     await expect(page.locator('.store-dropdown-menu')).toContainText('Standalone ZIP');
+    await expect(page.locator('.store-dropdown-menu')).toContainText('GitHub Repository');
 
     // Verify Sticky Sub-Nav
     const subnav = page.locator('.store-subnav');
@@ -113,6 +122,7 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(subnav.locator('.store-subnav__pills')).toContainText('OVERVIEW');
     await expect(subnav.locator('.store-subnav__pills')).toContainText('INTERFACE');
     await expect(subnav.locator('.store-subnav__pills')).toContainText("WHAT'S NEW");
+    await expect(subnav.locator('.store-subnav__gh-btn')).toBeVisible();
   });
 
   test('code App Store modal opens with keyboard shortcut and supports tab switching', async ({

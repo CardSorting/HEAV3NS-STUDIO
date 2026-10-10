@@ -1980,9 +1980,40 @@
   color: var(--acid);
 }
 
+.store-subnav__gh-btn {
+  background: rgba(244, 243, 236, 0.06);
+  border: 1px solid rgba(244, 243, 236, 0.15);
+  color: var(--bone);
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font: 700 9px var(--mono);
+  letter-spacing: 0.06em;
+  transition: all 0.15s ease;
+}
+
+.store-subnav__gh-btn:hover {
+  border-color: var(--acid);
+  color: var(--acid);
+  transform: translateY(-1px);
+}
+
 @media (max-width: 900px) {
   .store-subnav__pills {
     display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .store-subnav__gh-btn span {
+    display: none;
+  }
+  .store-subnav__gh-btn {
+    padding: 0 7px;
   }
 }
 

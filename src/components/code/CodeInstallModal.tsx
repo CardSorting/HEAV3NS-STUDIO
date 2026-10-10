@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { CodeChecksumVerifier } from './CodeChecksumVerifier';
 
-export type TabKey = 'direct' | 'terminal' | 'gatekeeper' | 'verify' | 'gumroad';
+export type TabKey = 'direct' | 'terminal' | 'gatekeeper' | 'verify' | 'gumroad' | 'github';
 
 interface TabDefinition {
   key: TabKey;
@@ -18,6 +18,7 @@ const TABS: TabDefinition[] = [
   { key: 'gatekeeper', label: 'Gatekeeper Setup', icon: '🛡️', shortcut: '3' },
   { key: 'verify', label: 'Verify Checksum', icon: '🔑', shortcut: '4' },
   { key: 'gumroad', label: 'Gumroad ($0+)', icon: '🛍️', shortcut: '5' },
+  { key: 'github', label: 'GitHub Source', icon: '🐙', shortcut: '6' },
 ];
 
 interface CodeInstallModalProps {
@@ -38,6 +39,7 @@ export function CodeInstallModal({
   const directDmgUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg';
   const directZipUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-v0.1.0-macOS-arm64.zip';
   const gumroadUrl = 'https://goldeneggie.gumroad.com/l/hkipiu';
+  const githubRepoUrl = 'https://github.com/CardSorting/HEAV3NS-CODE';
   const terminalCommand = 'curl -fsSL https://heav3ns.com/install.sh | bash';
   const dmgChecksum = '75eee63a9e309a5cb325a38c2c7bcdf21eb33ac3923751b2ab0db46a0650d7c7';
   const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
@@ -71,6 +73,8 @@ export function CodeInstallModal({
         setActiveTab('verify');
       } else if (e.key === '5') {
         setActiveTab('gumroad');
+      } else if (e.key === '6') {
+        setActiveTab('github');
       } else if (e.key === 'ArrowRight') {
         const currIdx = TABS.findIndex((t) => t.key === activeTab);
         const nextIdx = (currIdx + 1) % TABS.length;
@@ -413,6 +417,92 @@ export function CodeInstallModal({
                 <li>Get the download package on Gumroad and open <code>HEAV3NS-CODE-v0.1.0-macOS-arm64.dmg</code>.</li>
                 <li>Drag <strong>HEAV3NS-CODE.app</strong> into your <strong>/Applications</strong> folder.</li>
                 <li>Launch the app, configure your Claude DirectSDK or OpenAI key, and start flying.</li>
+              </ol>
+            </div>
+          )}
+
+          {/* 6. GitHub Repository */}
+          {activeTab === 'github' && (
+            <div className="store-install-method">
+              <p className="store-install-desc">
+                HEAV3NS-CODE is an open-source local-first AI coding cockpit licensed under Apache 2.0. Explore the codebase, review architectural decision records (ADRs), audit security benchmarks, or build the native AppKit application directly from source.
+              </p>
+              <div className="code-block-wrap" style={{ marginTop: '0.75rem' }}>
+                <pre><code>git clone {githubRepoUrl}.git</code></pre>
+                <button
+                  type="button"
+                  className="code-copy-btn"
+                  onClick={() => copyToClipboard(`git clone ${githubRepoUrl}.git`)}
+                >
+                  {copiedText === `git clone ${githubRepoUrl}.git` ? '✓ COPIED CLONE CMD' : 'COPY CLONE CMD'}
+                </button>
+              </div>
+              <div style={{ display: 'flex', gap: '0.75rem', margin: '1rem 0', flexWrap: 'wrap' }}>
+                <a
+                  href={githubRepoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="code-hero__action-primary"
+                  style={{
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.65rem 1.25rem',
+                    fontSize: '0.875rem',
+                    background: 'var(--acid)',
+                    color: '#050705',
+                    borderRadius: '6px',
+                    fontWeight: 700,
+                  }}
+                >
+                  <span>🐙</span> Open GitHub Repo →
+                </a>
+                <a
+                  href={`${githubRepoUrl}/releases`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="code-hero__action-secondary"
+                  style={{
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.65rem 1.1rem',
+                    fontSize: '0.825rem',
+                    background: 'rgba(244, 243, 236, 0.06)',
+                    border: '1px solid var(--line-mid)',
+                    color: 'var(--bone)',
+                    borderRadius: '6px',
+                  }}
+                >
+                  <span>📦</span> Releases & Changelog
+                </a>
+                <a
+                  href={`${githubRepoUrl}/issues`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="code-hero__action-secondary"
+                  style={{
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    padding: '0.65rem 1.1rem',
+                    fontSize: '0.825rem',
+                    background: 'rgba(244, 243, 236, 0.06)',
+                    border: '1px solid var(--line-mid)',
+                    color: 'var(--bone)',
+                    borderRadius: '6px',
+                  }}
+                >
+                  <span>💬</span> Issues & Feedback
+                </a>
+              </div>
+              <ol className="store-install-steps" style={{ marginTop: '0.75rem' }}>
+                <li>Clone the repo: <code>git clone {githubRepoUrl}.git</code></li>
+                <li>Install dependencies: <code>npm install</code></li>
+                <li>Build the native AppKit shell or run in dev mode: <code>npm run build</code> / <code>npm run dev</code></li>
               </ol>
             </div>
           )}

@@ -163,6 +163,9 @@ export function CodeAppStore() {
       } else if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
         setRoadmapModalOpen((prev) => !prev);
+      } else if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        window.open('https://github.com/CardSorting/HEAV3NS-CODE', '_blank');
       }
     };
 
@@ -306,6 +309,16 @@ export function CodeAppStore() {
                   <span>{stats.activeInstallations} ACTIVE NODES</span>
                   <span className="store-pill-arrow">›</span>
                 </button>
+                <a
+                  href="https://github.com/CardSorting/HEAV3NS-CODE"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="store-pill store-pill--interactive"
+                  title="CardSorting/HEAV3NS-CODE on GitHub (Apache 2.0)"
+                  style={{ textDecoration: 'none' }}
+                >
+                  🐙 OPEN SOURCE
+                </a>
                 <span className="store-pill">LOCAL-FIRST</span>
                 <span className="store-pill">NATIVE APPKIT</span>
                 <span className="store-pill">CLI COCKPIT</span>
@@ -317,7 +330,17 @@ export function CodeAppStore() {
                 Your cockpit for the tight coding loop. Local-first AI agent for macOS.
               </p>
               <div className="store-app-author">
-                <span>By</span> <strong>CardSorting / HEAV3NS Media Lab</strong> • <span>Direct Edge CDN & Gumroad</span>
+                <span>By</span> <strong>CardSorting / HEAV3NS Media Lab</strong> •{' '}
+                <a
+                  href="https://github.com/CardSorting/HEAV3NS-CODE"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="store-meta-link"
+                  style={{ color: 'var(--acid)', textDecoration: 'none' }}
+                >
+                  GitHub (CardSorting/HEAV3NS-CODE)
+                </a>{' '}
+                • <span>Direct Edge CDN & Gumroad</span>
               </div>
             </div>
           </div>
@@ -421,6 +444,21 @@ export function CodeAppStore() {
                     <span className="store-dropdown-item-meta">WEB</span>
                   </a>
 
+                  <a
+                    href="https://github.com/CardSorting/HEAV3NS-CODE"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="store-dropdown-item"
+                    role="menuitem"
+                    onClick={() => setDropdownOpen(false)}
+                  >
+                    <div>
+                      <strong>🐙 GitHub Repository</strong>
+                      <div className="store-dropdown-item-meta">Open-source code, Apache 2.0 & issues</div>
+                    </div>
+                    <span className="store-dropdown-item-meta">SRC ↗</span>
+                  </a>
+
                   <div className="store-dropdown-divider" />
 
                   <button
@@ -441,6 +479,18 @@ export function CodeAppStore() {
                 </div>
               )}
             </div>
+
+            <a
+              href="https://github.com/CardSorting/HEAV3NS-CODE"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="store-btn-secondary"
+              aria-label="View HEAV3NS-CODE open-source repository on GitHub"
+              title="Open GitHub repository (CardSorting/HEAV3NS-CODE) [Shortcut: G]"
+              style={{ textDecoration: 'none' }}
+            >
+              <code>🐙 GITHUB <span className="store-kbd">G</span></code>
+            </a>
 
             <button
               type="button"

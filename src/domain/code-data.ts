@@ -182,6 +182,7 @@ export const APP_SPECS = [
   { label: 'Compatibility', value: 'macOS 14.0 Sonoma or later (M1–M4 & Intel)' },
   { label: 'Languages', value: 'English (AppKit Swift GUI + TypeScript Worker)' },
   { label: 'License', value: 'Apache 2.0 Open Source' },
+  { label: 'Repository', value: 'github.com/CardSorting/HEAV3NS-CODE' },
   { label: 'Telemetry', value: '0 bytes • Absolute Local Privacy' },
   { label: 'Key Storage', value: 'Encrypted macOS Native Keychain' },
   { label: 'Model Support', value: 'Claude 3.5 / Opus, GPT-4o, Hermes, Ollama' },
@@ -218,7 +219,7 @@ export const VERSION_HISTORY: VersionHistoryItem[] = [
     tag: 'Latest Preview',
     headline: 'Sovereign of Heavens and Code native AppKit release',
     changes: [
-      'Introduced sovereign celestial icon with AppKit continuous corner radius.',
+      'Introduced sovereign MAJO app icon with AppKit continuous corner radius.',
       'Human–agent cockpit layout approved in Journey v3: central chat, left project explorer, right Inspect inspector.',
       'Integrated Spider Code Checks for fast AST syntax verification without heavy LSPs.',
       'DirectSDK provider support for personal Claude subscriptions without proxy friction.',
