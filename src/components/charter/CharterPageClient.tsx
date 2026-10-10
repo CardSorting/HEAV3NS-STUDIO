@@ -170,6 +170,9 @@ export function CharterPageClient({
       ) {
         if (e.key === 'Escape') {
           (e.target as HTMLElement).blur();
+          if (isPaletteOpen) {
+            setIsPaletteOpen(false);
+          }
         }
         return;
       }

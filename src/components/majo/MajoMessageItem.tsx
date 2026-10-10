@@ -78,7 +78,7 @@ export function MajoMessageItem({
           ) : (
             <div className="majo-assistant-avatar-frame">
               <Image
-                src="/images/majo-avatar.jpg"
+                src="/images/majo-avatar.png"
                 alt="MAJO"
                 width={38}
                 height={38}

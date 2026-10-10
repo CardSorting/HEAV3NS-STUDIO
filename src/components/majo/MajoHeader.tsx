@@ -8,6 +8,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { MajoContextMode } from '../../domain/majo/types';
 import { CLOUDFLARE_MODEL_INFO } from '../../core/ai/cloudflare';
 import { sound } from '../../core/audio';
@@ -64,8 +65,17 @@ export function MajoHeader({
         </Link>
         <span className="majo-header-divider">/</span>
 
-        <div className="majo-header-session-title">
-          {sessionTitle || 'MAJO v2.0 Consultation'}
+        <div className="majo-header-brand-badge">
+          <Image
+            src="/images/majo-avatar.png"
+            alt="MAJO"
+            width={22}
+            height={22}
+            className="majo-header-avatar-icon"
+          />
+          <div className="majo-header-session-title">
+            {sessionTitle || 'MAJO v2.0 Consultation'}
+          </div>
         </div>
       </div>
 

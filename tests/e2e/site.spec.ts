@@ -683,4 +683,37 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     const railDirBtn = page.locator('.scene-index button', { hasText: 'DIRECTORY' });
     await expect(railDirBtn).toBeVisible();
   });
+
+  test('MAJO AI cockpit renders with sovereign squircle avatar, starter pathways, and global HUD trigger', async ({
+    page,
+  }) => {
+    // Navigate to /majo
+    const res = await page.goto('/majo');
+    expect(res?.status()).toBe(200);
+
+    // Verify hero card identity and avatar
+    const heroCard = page.locator('.majo-hero-avatar-card');
+    await expect(heroCard).toBeVisible();
+    await expect(heroCard).toContainText('Tita María José de la Cruz');
+    await expect(heroCard).toContainText('SYNTHETIC RESIDENT');
+
+    // Verify avatar uses new majo-avatar.png
+    const avatarImg = page.locator('.majo-hero-avatar-img');
+    await expect(avatarImg).toBeVisible();
+    await expect(avatarImg).toHaveAttribute('src', /majo-avatar\.png/);
+
+    // Verify top header brand badge and avatar icon
+    const headerBadge = page.locator('.majo-header-brand-badge');
+    await expect(headerBadge).toBeVisible();
+    await expect(headerBadge.locator('.majo-header-avatar-icon')).toBeVisible();
+
+    // Verify global trigger HUD is mounted on home page
+    await page.goto('/');
+    const triggerPill = page.locator('.majo-global-trigger-pill');
+    await expect(triggerPill).toBeVisible();
+    await expect(triggerPill.locator('.pill-avatar-img')).toHaveAttribute(
+      'src',
+      /majo-avatar\.png/,
+    );
+  });
 });

@@ -356,6 +356,13 @@ export function CharterCommandPalette({
             placeholder="Search articles, partnerships policy, artist rights, axioms, or commands..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                onClose();
+              }
+            }}
           />
           <button
             type="button"

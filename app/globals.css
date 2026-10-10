@@ -9045,14 +9045,15 @@ body:has(.master-audio-dock:not(.master-audio-dock--minimized)) .home-position {
   position: relative;
   width: 26px;
   height: 26px;
-  border-radius: 50%;
+  border-radius: 7px;
   flex-shrink: 0;
 }
 
 .pill-avatar-img {
-  border-radius: 50%;
+  border-radius: 6px;
   object-fit: cover;
-  border: 1px solid rgba(203, 255, 24, 0.4);
+  border: 1px solid rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
   width: 26px;
   height: 26px;
   display: block;
@@ -9061,8 +9062,8 @@ body:has(.master-audio-dock:not(.master-audio-dock--minimized)) .home-position {
 .pill-pulse-ring {
   position: absolute;
   inset: -3px;
-  border-radius: 50%;
-  border: 1px solid var(--acid);
+  border-radius: 9px;
+  border: 1px solid rgba(255, 215, 0, 0.7);
   opacity: 0.6;
   animation: majoPillPulse 2.4s cubic-bezier(0.25, 1, 0.5, 1) infinite;
   pointer-events: none;
@@ -9159,12 +9160,16 @@ body:has(.master-audio-dock:not(.master-audio-dock--minimized)) .home-position {
   position: relative;
   width: 28px;
   height: 28px;
+  border-radius: 7px;
+  flex-shrink: 0;
 }
 
 .majo-popover-avatar-img {
-  border-radius: 50%;
+  border-radius: 7px;
   object-fit: cover;
-  border: 1px solid rgba(203, 255, 24, 0.4);
+  border: 1px solid rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+  display: block;
 }
 
 .majo-popover-status-pip {

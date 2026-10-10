@@ -264,7 +264,7 @@ export function MajoGlobalTrigger() {
             <div className="majo-popover-identity">
               <span className="majo-popover-avatar-wrap">
                 <Image
-                  src="/images/majo-avatar.jpg"
+                  src="/images/majo-avatar.png"
                   alt="MAJO Avatar"
                   width={28}
                   height={28}
@@ -346,7 +346,7 @@ export function MajoGlobalTrigger() {
         >
           <span className="pill-avatar-cluster">
             <Image
-              src="/images/majo-avatar.jpg"
+              src="/images/majo-avatar.png"
               alt="MAJO"
               width={26}
               height={26}

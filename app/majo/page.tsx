@@ -13,10 +13,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/majo-avatar.jpg',
+        url: '/images/majo-avatar.png',
         width: 1024,
         height: 1024,
-        alt: 'MAJO Portrait',
+        alt: 'Tita María José de la Cruz — HEAV3NS Chief Archivist & Executive Chair',
       },
     ],
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: 'MAJO — Synthetic Executive Chair & DevRel Cockpit | HEAV3NS',
     description:
       'AI-powered fictional synthetic resident of HEAV3NS and Leading Executive Chair. Powered by GLM-4.7-Flash on Cloudflare Workers AI.',
-    images: ['/images/majo-avatar.jpg'],
+    images: ['/images/majo-avatar.png'],
   },
 };
 

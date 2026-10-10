@@ -367,6 +367,13 @@ export function AmendmentsCommandPalette({
             placeholder="Search all 17 articles, governing axioms, citations, or jump to codex..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                onClose();
+              }
+            }}
           />
           <button
             type="button"

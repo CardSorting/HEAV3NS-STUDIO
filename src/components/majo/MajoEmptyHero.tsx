@@ -54,14 +54,15 @@ export function MajoEmptyHero({ onSelectPrompt }: Props) {
       <div className="majo-hero-avatar-card">
         <div className="majo-hero-avatar-frame">
           <Image
-            src="/images/majo-avatar.jpg"
+            src="/images/majo-avatar.png"
             alt="MAJO — Tita María José de la Cruz"
-            width={100}
-            height={100}
+            width={112}
+            height={112}
             className="majo-hero-avatar-img"
             priority
           />
           <div className="majo-hero-avatar-glow" />
+          <span className="majo-hero-avatar-status-pip" title="Active on Cloudflare Edge" />
         </div>
 
         <div className="majo-hero-meta">

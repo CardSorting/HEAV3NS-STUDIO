@@ -335,7 +335,7 @@ export function MajoSidebar({
           <div className="majo-persona-card">
             <div className="majo-persona-avatar-wrap">
               <Image
-                src="/images/majo-avatar.jpg"
+                src="/images/majo-avatar.png"
                 alt="MAJO Portrait"
                 width={36}
                 height={36}
