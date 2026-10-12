@@ -860,7 +860,7 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     // Filter by 'amendment'
     await searchInput.fill('amendment');
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 4 OF 39 NODES',
+      'SHOWING 4 OF 41 NODES',
     );
 
     // Matching highlights should appear
@@ -872,21 +872,21 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(clearBtn).toBeVisible();
     await clearBtn.click();
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 39 OF 39 NODES',
+      'SHOWING 41 OF 41 NODES',
     );
 
     // Filter by category quick chip
     const softwareChip = footer.getByRole('button', { name: /SOFTWARE & SUBSTRATE/ });
     await softwareChip.click();
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 7 OF 39 NODES',
+      'SHOWING 7 OF 41 NODES',
     );
 
     // Reset to All Layers
     const allChip = footer.getByRole('button', { name: /ALL LAYERS/ });
     await allChip.click();
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 39 OF 39 NODES',
+      'SHOWING 41 OF 41 NODES',
     );
   });
 
@@ -972,5 +972,157 @@ test.describe('HEAV3NS site navigation and rendering', () => {
       'src',
       /majo-avatar\.png/,
     );
+  });
+
+  test('Board of Directors index (/board) renders verified leadership directory and provenance modal', async ({
+    page,
+  }) => {
+    // 1. Visit /board
+    const res = await page.goto('/board');
+    expect(res?.status()).toBe(200);
+
+    // Document title
+    await expect(page).toHaveTitle(/Board of Directors & Operational Leadership/);
+
+    // Header masthead
+    await expect(page.locator('.board-masthead')).toBeVisible();
+    await expect(page.locator('.board-masthead__route-tag')).toContainText('BOARD OF DIRECTORS');
+
+    // Hero title & institutional preamble
+    const heroTitle = page.locator('.board-hero__title');
+    await expect(heroTitle).toContainText('BOARD OF DIRECTORS');
+    const preamble = page.locator('.board-preamble-card');
+    await expect(preamble).toBeVisible();
+    await expect(preamble).toContainText('INSTITUTIONAL MANDATE & GOVERNANCE DELINEATION');
+    await expect(preamble).toContainText('legal corporate directorship');
+
+    // Controls & Ergonomics Cockpit
+    const controls = page.locator('.board-controls-cockpit');
+    await expect(controls).toBeVisible();
+    await expect(controls.locator('.board-search-input')).toBeVisible();
+
+    // Verify inaugural member card (MAJO)
+    const majoCard = page.locator('.member-card');
+    await expect(majoCard).toBeVisible();
+    await expect(majoCard.locator('.member-card__name')).toContainText('María José de la Cruz');
+    await expect(majoCard.locator('.member-card__public-alias')).toContainText('MAJO');
+    await expect(majoCard.locator('.member-card__public-alias')).toContainText(
+      'AI Synthetic Resident',
+    );
+    await expect(majoCard.locator('.member-card__role')).toContainText('Executive Chair');
+    await expect(majoCard.locator('.member-card__avatar-img')).toHaveAttribute(
+      'src',
+      /majo-avatar\.png/,
+    );
+
+    // Verify provenance modal opens
+    const inspectBtn = majoCard.getByRole('button', { name: 'Commission record' });
+    await inspectBtn.click();
+    const modal = page.locator('.board-modal-card');
+    await expect(modal).toBeVisible();
+    await expect(modal).toContainText('PROVENANCE & COMMISSION RECORD');
+    await expect(modal).toContainText('COMM-2026-10-11-DIR-001');
+    await expect(modal).toContainText('MAJO, Executive Chair');
+
+    // Close modal via Escape
+    await page.keyboard.press('Escape');
+    await expect(modal).not.toBeVisible();
+
+    // Search filter interaction
+    const searchInput = page.locator('.board-search-input');
+    await searchInput.fill('María José');
+    await expect(page.locator('.member-card')).toHaveCount(1);
+
+    await searchInput.fill('NonExistentDirector');
+    await expect(page.locator('.board-grid-section')).toContainText(
+      'NO DIRECTORS MATCHED CURRENT FILTER',
+    );
+
+    // Reset filter
+    const resetBtn = page.getByRole('button', { name: 'RESET ALL FILTERS' });
+    await resetBtn.click();
+    await expect(page.locator('.member-card')).toHaveCount(1);
+  });
+
+  test('MAJO biography presents one profile and preserves all biography destinations', async ({
+    page,
+  }) => {
+    await page.goto('/board/majo');
+    await expect(page).toHaveTitle(/María José de la Cruz \(MAJO\) — Executive Chair/);
+    await expect(page.getByRole('heading', { level: 1, name: 'MAJO', exact: true })).toBeVisible();
+    await expect(page.locator('.bio-profile__portrait img')).toHaveAttribute(
+      'src',
+      /majo-avatar\.png/,
+    );
+    await expect(page.locator('.bio-profile__facts')).toContainText('Executive Chair');
+    await expect(page.locator('.bio-profile__facts')).toContainText('AI Synthetic Resident');
+    await expect(page.locator('.bio-profile__facts')).toContainText('Consulate MAJO');
+    const contents = page.getByRole('navigation', { name: 'On this page', exact: true });
+    await expect(contents.getByRole('link')).toHaveCount(9);
+    for (const id of [
+      'introduction',
+      'origins',
+      'responsibilities',
+      'identity-instances',
+      'authority-boundaries',
+      'visual-identity',
+      'selected-work',
+      'philosophy',
+    ]) {
+      await expect(page.locator(`#${id}`)).toBeVisible();
+    }
+    await expect(page.getByRole('link', { name: 'Chat with MAJO', exact: true })).toHaveAttribute(
+      'href',
+      '/majo',
+    );
+    await expect(page.locator('.majo-char-card, .bio-mini-hud, .bio-vitals-card')).toHaveCount(0);
+  });
+
+  test('/board-of-directors redirects cleanly to canonical /board', async ({ page }) => {
+    await page.goto('/board-of-directors');
+    await page.waitForURL('**/board');
+    expect(page.url()).toContain('/board');
+    await expect(page.locator('.board-hero__title')).toContainText('BOARD OF DIRECTORS');
+  });
+
+  test('Board ergonomics: spotlight command palette, citation generator, heraldry drawer, and shortcuts guide', async ({
+    page,
+  }) => {
+    await page.goto('/board');
+
+    // 1. Open Spotlight command palette via ⌘K
+    await page.keyboard.press('ControlOrMeta+KeyK');
+    const palette = page.locator('.board-command-palette-card');
+    await expect(palette).toBeVisible();
+    await page.locator('.board-command-input').fill('Introduction');
+    await expect(palette).toContainText('Section 01 — Introduction');
+    await page.keyboard.press('Escape');
+    await expect(palette).not.toBeVisible();
+
+    // 2. Open Shortcuts guide via ?
+    await page.keyboard.press('Shift+Slash');
+    const shortcutsModal = page.locator('.board-modal-card');
+    await expect(shortcutsModal).toBeVisible();
+    await expect(shortcutsModal).toContainText('Keyboard Shortcuts Guide');
+    await page.keyboard.press('Escape');
+    await expect(shortcutsModal).not.toBeVisible();
+
+    // 3. Open Citation generator via C
+    await page.keyboard.press('KeyC');
+    const citationModal = page.locator('.board-modal-card');
+    await expect(citationModal).toBeVisible();
+    await expect(citationModal).toContainText('Cite Institutional Leadership Record');
+    await expect(citationModal).toContainText('COMM-2026-10-11-DIR-001');
+    await page.keyboard.press('Escape');
+    await expect(citationModal).not.toBeVisible();
+
+    // 4. Open Motifs Heraldry Drawer via M
+    await page.keyboard.press('KeyM');
+    const heraldryDrawer = page.locator('.board-modal-card');
+    await expect(heraldryDrawer).toBeVisible();
+    await expect(heraldryDrawer).toContainText('HEAV3NS INSTITUTIONAL HERALDRY & MOTIFS ARCHIVE');
+    await expect(heraldryDrawer).toContainText('THE 5-POINT CELESTIAL CROWN');
+    await page.keyboard.press('Escape');
+    await expect(heraldryDrawer).not.toBeVisible();
   });
 });

@@ -1,0 +1,8 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Use case: identity-preserve. Edit reference image 1, the night-archive scene. Preserve the room, painterly finish, midnight blue and lamp-gold lighting, MAJO's adult face and all identifying hair, glasses, crown, flower, earring and clothing details. Reference image 2 is only her character identity reference. Change only her pose and the active work on the table: she is STANDING behind the archive table, three-quarter side view; BOTH hands are occupied opening a research folio and placing her weathered black notebook alongside it. Her chin is not resting on a hand. She looks down toward the work with a focused, thoughtful expression; her recognizable face remains visible in three-quarter profile. Fingers and posture natural and anatomically sound. This is a different chapter from the seated tea portrait, with a clear silhouette of someone actively tending an archive. Keep the wide landscape 16:9 framing. No readable text, logos, UI, watermark or other people.",
+  "references": [
+    "public/images/majo/world/night-archive.png",
+    "public/images/board/majo-character-dossier.png"
+  ]
+}

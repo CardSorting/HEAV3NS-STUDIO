@@ -332,7 +332,13 @@ export function MajoSidebar({
           </div>
 
           {/* Persona Card */}
-          <div className="majo-persona-card">
+          <Link
+            href="/board/majo"
+            className="majo-persona-card"
+            style={{ textDecoration: 'none', cursor: 'pointer' }}
+            title="Inspect Official Board of Directors Biography & Dossier"
+            onClick={() => sound.playClick(1050, 0.02)}
+          >
             <div className="majo-persona-avatar-wrap">
               <Image
                 src="/images/majo-avatar.png"
@@ -344,10 +350,12 @@ export function MajoSidebar({
               <span className="majo-status-pip" />
             </div>
             <div className="majo-persona-meta">
-              <div className="majo-persona-name">Tita María José</div>
-              <div className="majo-persona-role">Leading Executive Chair</div>
+              <div className="majo-persona-name">
+                Tita María José <span style={{ color: '#d4af37', fontSize: '10px' }}>↗</span>
+              </div>
+              <div className="majo-persona-role">Leading Executive Chair • Board</div>
             </div>
-          </div>
+          </Link>
         </div>
       </aside>
     </>

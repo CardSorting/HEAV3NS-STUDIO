@@ -98,8 +98,8 @@ export function MajoGlobalTrigger() {
     }
   }, [isOpen]);
 
-  // Do not render floating trigger on the chat routes
-  if (pathname === '/majo' || pathname === '/chat') {
+  // Chat and biography surfaces already provide a direct MAJO entry point
+  if (pathname === '/majo' || pathname === '/chat' || pathname?.startsWith('/board/majo')) {
     return null;
   }
 

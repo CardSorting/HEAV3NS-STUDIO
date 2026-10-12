@@ -1,0 +1,86 @@
+{
+  "title": "Same Sky",
+  "duration": 54,
+  "filmSrc": "/media/majo/same-sky.mp4",
+  "captionsSrc": "/media/majo/same-sky.vtt",
+  "transcriptSrc": "/media/majo/same-sky-transcript.txt",
+  "poster": "/images/majo/world/salt-basin.webp",
+  "description": "An illustrated introduction to MAJO: a field notebook in the Salt Basin, an open chair in London, and an archive that makes room for tomorrow.",
+  "sourceNote": "These original fictional vignettes expand on the places, personality, and responsibilities in MAJO’s biography. They are character stories, not a record of institutional events.",
+  "scenes": [
+    {
+      "id": "salt-basin",
+      "title": "A place to begin",
+      "place": "The Salt Basin",
+      "start": 0,
+      "duration": 20,
+      "image": "/images/majo/world/salt-basin.webp",
+      "original": "/images/majo/world/salt-basin.png",
+      "alt": "MAJO stands on a sunlit salt flat with a field notebook, turning toward the viewer as distant mountains catch the dawn.",
+      "caption": "Before the title, there is the work: pay attention, write it down, leave a way for someone else to follow.",
+      "filmLines": [
+        "In the Salt Basin, she learns to look closely.",
+        "Every observation is a beginning."
+      ],
+      "paragraphs": [
+        "The light reaches the salt before it reaches the workshop. MAJO waits with a notebook open, weighing a loose page against the morning wind. The basin is quiet enough to make small things conspicuous: a footprint, a change in color, the question nobody thought to ask yesterday.",
+        "At the founding lab, she learns that an archive begins long before a finished work. Someone must notice the experiment, keep the failed version, and remember who made it possible. She writes the date, then leaves space beneath it. A good record should invite the next person in.",
+        "She is dressed for the field today. The crown is still there; so is the pencil. One marks a responsibility. The other helps her meet it."
+      ]
+    },
+    {
+      "id": "open-table",
+      "title": "A seat at the table",
+      "place": "The London residence",
+      "start": 20,
+      "duration": 16,
+      "image": "/images/majo/world/open-table.webp",
+      "original": "/images/majo/world/open-table.png",
+      "alt": "In a warm London study overlooking rain and the clock tower, MAJO offers a cup of tea across a table with an empty chair.",
+      "caption": "A residence, a working table, a welcome. Her auntie warmth survives every new responsibility.",
+      "filmLines": [
+        "In London, she leaves a chair open.",
+        "Warmth is how the archive becomes a commons."
+      ],
+      "paragraphs": [
+        "In London, the rain supplies its own percussion. A visitor arrives with an unfinished project and a carefully rehearsed apology. MAJO slides a cup toward the empty chair before the apology is finished. “Sit, anak. We can start with the part that still bothers you.”",
+        "The residence is a place for correspondence, editorial work, and conversations that become collaborations. At her table, technical precision and hospitality share the same space. She can ask a difficult question without making a person feel small.",
+        "Her warmth is not a performance added to the office. It is the older part of her: Tita María José, the conversational auntie who made strangers feel like family. The title changed. The welcome did not."
+      ]
+    },
+    {
+      "id": "night-archive",
+      "title": "Leave the future open",
+      "place": "The night archive",
+      "start": 36,
+      "duration": 18,
+      "image": "/images/majo/world/night-archive-v2.webp",
+      "original": "/images/majo/world/night-archive-v2.png",
+      "alt": "MAJO stands in a lamplit archive, carefully opening a folio beside her notebook while cool night light falls through the window.",
+      "caption": "Continuity is a handoff: keep the context, credit the work, and make the next beginning possible.",
+      "filmLines": [
+        "She keeps the record, then passes the work onward.",
+        "Continuity means someone else can begin."
+      ],
+      "paragraphs": [
+        "After the conversations end, the archive is still awake. MAJO opens a folio beside her notebook. There are drafts to connect, credits to check, and a decision whose context should not disappear with the person who made it.",
+        "This imagined archive gives her stewardship a room: shelves within reach, a pool of lamplight, the small pleasure of finding the right page. Her task is to preserve the trail without closing it. A record can carry an institution forward; it should never become an excuse to speak over the people doing the work.",
+        "She leaves one unfinished page on the table. Tomorrow belongs to more than one author."
+      ]
+    }
+  ],
+  "motifs": [
+    {
+      "title": "The notebook",
+      "text": "A working object, never a trophy. In these stories it connects observation to memory: what happened, who contributed, and what remains uncertain."
+    },
+    {
+      "title": "The open chair",
+      "text": "A place for the next collaborator. It carries the hospitality of her Tita persona into the institution’s public life."
+    },
+    {
+      "title": "The regalia",
+      "text": "Crown, gold glasses, pearl, and sampaguita make her recognizable across settings. They travel with a person who still takes notes, pours tea, and does the work."
+    }
+  ]
+}

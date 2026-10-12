@@ -10,6 +10,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { MAJO_STARTER_PROMPTS, StarterCategory, StarterPrompt } from '../../domain/majo/documents';
 import { CLOUDFLARE_MODEL_INFO } from '../../core/ai/cloudflare';
 import { sound } from '../../core/audio';
@@ -70,6 +71,19 @@ export function MajoEmptyHero({ onSelectPrompt }: Props) {
           <div className="majo-hero-kicker">
             <span className="majo-hero-badge">SYNTHETIC RESIDENT</span>
             <span className="majo-hero-date">CHIEF ARCHIVIST & ACTIVATIONIST</span>
+            <Link
+              href="/board/majo"
+              className="majo-hero-badge"
+              style={{
+                background: 'rgba(212, 175, 55, 0.15)',
+                color: '#f3e5ab',
+                border: '1px solid rgba(212, 175, 55, 0.4)',
+                textDecoration: 'none',
+              }}
+              title="Inspect Official Board of Directors Biography & Dossier"
+            >
+              👑 BOARD DOSSIER ↗
+            </Link>
           </div>
           <h1 className="majo-hero-title">Tita María José de la Cruz</h1>
           <p className="majo-hero-roles">

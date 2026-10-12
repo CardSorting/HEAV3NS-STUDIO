@@ -375,6 +375,23 @@ export function AboutMasthead({
                   <div className="bts-flyout-item__desc">Commercial independence & institutional sponsor standards</div>
                 </div>
               </Link>
+              <Link
+                href="/board"
+                role="menuitem"
+                className="bts-flyout-item"
+                onClick={() => {
+                  sound.playClick(1050, 0.02);
+                  closeAll();
+                }}
+              >
+                <div className="bts-flyout-item__content">
+                  <div className="bts-flyout-item__title">
+                    <span style={{ color: '#d4af37' }}>✦ BOARD OF DIRECTORS</span>
+                    <span className="bts-flyout-arrow">→</span>
+                  </div>
+                  <div className="bts-flyout-item__desc">Authorized operational leadership & delegated responsibilities</div>
+                </div>
+              </Link>
             </div>
           )}
         </div>
@@ -513,6 +530,23 @@ export function AboutMasthead({
                     <span className="bts-flyout-arrow">→</span>
                   </div>
                   <div className="bts-flyout-item__desc">Synthetic Resident & Executive Archivist</div>
+                </div>
+              </Link>
+              <Link
+                href="/board/majo"
+                role="menuitem"
+                className="bts-flyout-item"
+                onClick={() => {
+                  sound.playClick(1050, 0.02);
+                  closeAll();
+                }}
+              >
+                <div className="bts-flyout-item__content">
+                  <div className="bts-flyout-item__title">
+                    <span style={{ color: '#d4af37' }}>✦ MAJO (BOARD PROFILE)</span>
+                    <span className="bts-flyout-arrow">→</span>
+                  </div>
+                  <div className="bts-flyout-item__desc">Executive Chair & Synthetic Resident Dossier</div>
                 </div>
               </Link>
               <Link
@@ -666,6 +700,10 @@ export function AboutMasthead({
                 <span>PARTNERSHIPS POLICY</span>
                 <span className="bts-mobile-arrow">→</span>
               </Link>
+              <Link href="/board" className="bts-mobile-nav-link" onClick={closeAll}>
+                <span style={{ color: '#d4af37' }}>✦ BOARD OF DIRECTORS</span>
+                <span className="bts-mobile-arrow">→</span>
+              </Link>
             </div>
 
             {/* Systems & Tools */}
@@ -683,6 +721,10 @@ export function AboutMasthead({
                 <span style={{ color: 'var(--acid)' }}>✦ MAJO AI RESIDENT</span>
                 <span className="bts-mobile-arrow">→</span>
               </Link>
+              <Link href="/board/majo" className="bts-mobile-nav-link" onClick={closeAll}>
+                <span style={{ color: '#d4af37' }}>✦ MAJO (BOARD DOSSIER)</span>
+                <span className="bts-mobile-arrow">→</span>
+              </Link>
               <Link href="/self-activate" className="bts-mobile-nav-link" onClick={closeAll}>
                 <span>SELF-ACTIVATE GUIDE</span>
                 <span className="bts-mobile-arrow">→</span>
@@ -691,7 +733,7 @@ export function AboutMasthead({
 
             <div className="bts-mobile-sheet-footer">
               <Link href="/directory" className="bts-mobile-sheet-sub-link" onClick={closeAll}>
-                <span>DIRECTORY & SITEMAP (39 NODES) ↗</span>
+                <span>DIRECTORY & SITEMAP (41 NODES) ↗</span>
               </Link>
               <Link href="/contact" className="bts-header-cta-btn bts-header-cta-btn--full" onClick={closeAll}>
                 INQUIRE // EXECUTIVE DESK →

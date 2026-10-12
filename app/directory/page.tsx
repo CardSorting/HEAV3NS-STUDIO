@@ -39,6 +39,9 @@ export default function DirectoryPage() {
           <Link href="/code" className="masthead__nav-link">
             CODE
           </Link>
+          <Link href="/board" className="masthead__nav-link">
+            BOARD
+          </Link>
           <Link href="/manifesto" className="masthead__nav-link">
             MANIFESTO
           </Link>
