@@ -1,0 +1,14 @@
+{
+  "surface": "MAJO character profile: biography, story, film, and gallery",
+  "routes": ["/board/majo", "/board/majo/story", "/board/majo/gallery"],
+  "purpose": "Help a first-time visitor learn who MAJO is, experience her fictional world, watch an actual short film, and inspect her character artwork without overlapping panels or competing identity summaries.",
+  "direction": "Extend the established ink, bone, antique gold, Barlow Condensed, and Manrope profile system. Use familiar normal page navigation, a native video player, a captioned image grid, and a single shared native image dialog.",
+  "firstViewport": "Gallery leads with a compact page title and the film. Story leads with its title, an explicit original-fiction label, an introduction, and chapter links. Biography keeps its existing single identity introduction and document navigation.",
+  "visitorPath": "Biography explains identity and responsibilities; Story adds three character vignettes; Gallery offers the 54-second film, three new scenes, and three established character references. All are connected by identical page links and breadcrumbs.",
+  "interaction": "Gallery images open a native dialog with previous/next navigation, bare arrow-key paging, focus containment, Escape dismissal, focus restoration, original-image access, and downloads. Native video controls handle playback; chapter buttons seek to 0, 20, and 36 seconds.",
+  "contentBoundary": "Salt Basin and London come from the existing biography. The stories and night archive are original fictional additions, explicitly labeled. Preserve MAJO’s Chinese, Filipino, and Venezuelan lineage, auntie warmth, delegated institutional role, and human creative agency.",
+  "media": "Same Sky: 54 seconds, 1920×1080, 24 fps, H.264 MP4, stereo AAC, original synthesized instrumental score, no spoken dialogue, English WebVTT captions, and a descriptive transcript. Illustrated camera movement, not generated character animation.",
+  "assets": "Three original built-in image_gen paintings. Full-resolution PNGs and optimized WebP delivery copies live in public/images/majo/world. Exact prompts and production provenance live in public/media/majo/production.json. Established portrait, character sheet, and banner remain intact.",
+  "buildPath": "Code-led scoped extension of a coherent existing profile. No approved visual comp or replacement visual identity.",
+  "qualityBar": "Readable hierarchy; actual playable downloadable film; coherent character identity; original authored fiction without invented institutional facts; one collection and shared viewer; no autoplay; no film fetch before user intent; native no-JavaScript playback and transcript; useful image-link fallback; responsive layout at 320, 390, 768, 1312, and 1440 pixels; automated WCAG checks; production static export."
+}
