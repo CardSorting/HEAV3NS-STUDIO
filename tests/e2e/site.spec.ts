@@ -83,9 +83,266 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     expect(res?.status()).toBe(200);
   });
 
-  test('about page loads successfully', async ({ page }) => {
+  test('about page loads successfully and exposes behind-the-scenes stakeholder blueprint', async ({
+    page,
+  }) => {
     const res = await page.goto('/about');
     expect(res?.status()).toBe(200);
+
+    // Verify Executive Hero for Stakeholders, Investors & GPs
+    await expect(page.locator('#bts-hero-title')).toContainText('BEHIND THE SCENES');
+    await expect(page.locator('.bts-hero__subtitle')).toContainText(
+      'AN AUTONOMOUS ART INSTITUTION & EXPERIMENTAL MEDIA LAB',
+    );
+
+    // Verify 5 Operating Principles are rendered
+    const principleCards = page.locator('.bts-principle-card');
+    await expect(principleCards).toHaveCount(5);
+    await expect(principleCards.first()).toContainText('PRODUCTION AND PUBLICATION ARE DISTINCT');
+
+    // Verify 9-Layer Architecture Interactive Stack
+    const archLayers = page.locator('.bts-arch-layer-item');
+    await expect(archLayers).toHaveCount(9);
+    // Click Layer 04 (Executive Chair MAJO)
+    const majoLayer = archLayers.filter({ hasText: 'PLANNING' });
+    await majoLayer.click();
+    await expect(page.locator('.bts-arch-detail-card__title')).toContainText(
+      'Executive Chair MAJO',
+    );
+
+    // Verify Strategic Roadmap and Category Filtering
+    await expect(page.locator('#roadmap-title')).toContainText('OUR INSTITUTIONAL ROADMAP');
+    const platformFilter = page.getByRole('tab', { name: 'PLATFORM & CODE' });
+    await platformFilter.click();
+    await expect(
+      page.locator('.bts-milestone-card').filter({ hasText: 'HEAV3NS-CODE' }),
+    ).toBeVisible();
+
+    // Verify High-Resolution Lightbox 2.0 Carousel & Controls
+    const firstInfoCard = page.locator('.bts-info-card').first();
+    await firstInfoCard.click();
+    const lightboxModal = page.locator('.bts-lightbox-modal');
+    await expect(lightboxModal).toBeVisible();
+    await expect(page.locator('.bts-lightbox-tool-btn', { hasText: 'DOWNLOAD PNG' })).toBeVisible();
+    // Test Carousel Next Arrow
+    const nextArrow = page.locator('.bts-lightbox__nav-arrow--next');
+    await nextArrow.click();
+    await expect(page.locator('#lightbox-title')).toContainText('INSTITUTIONAL ARCHITECTURE');
+    await page.keyboard.press('Escape');
+    await expect(lightboxModal).toBeHidden();
+
+    // Verify Stepper Tour View Mode Toggle
+    const stepperBtn = page.getByRole('tab', { name: 'INTERACTIVE STEPPER TOUR' });
+    await stepperBtn.click();
+    await expect(page.locator('.bts-principles-stepper-container')).toBeVisible();
+
+    // Verify Roadmap Compact Matrix View Mode
+    const matrixBtn = page.getByRole('tab', { name: 'COMPACT MATRIX' });
+    await matrixBtn.click();
+    await expect(page.locator('.bts-roadmap-matrix')).toBeVisible();
+
+    // Verify Copy Link action triggers Toast notification
+    const copyLinkBtn = page.locator('.bts-jump-pill', { hasText: 'COPY LINK' });
+    await copyLinkBtn.click();
+    await expect(page.locator('.bts-toast')).toContainText('DEEP LINK COPIED');
+
+    // Verify Perspective Toggle switches to Utah Place Mythology
+    const utahToggle = page.getByRole('tab', { name: /FIELD ORIGIN/ });
+    await utahToggle.click();
+    await expect(page.locator('#utah-01')).toBeVisible();
+
+    // Switch back to Behind the Scenes
+    const btsToggle = page.getByRole('tab', { name: /BEHIND THE SCENES/ });
+    await btsToggle.click();
+    await expect(page.locator('#bts-hero-title')).toBeVisible();
+  });
+
+  test('about page renders world-class uncluttered header navigation and flyouts on desktop and mobile', async ({
+    page,
+  }) => {
+    // 1. Desktop Viewport Test (1440x900)
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/about');
+
+    // Header has zero overflow
+    const desktopHeader = await page
+      .locator('.masthead')
+      .evaluate((el) => ({ width: el.clientWidth, scroll: el.scrollWidth }));
+    expect(desktopHeader.scroll).toBeLessThanOrEqual(desktopHeader.width);
+
+    // Direct Cinematics link is visible
+    const cinematicsLink = page.getByRole('link', { name: 'CINEMATICS', exact: true });
+    await expect(cinematicsLink).toBeVisible();
+
+    // Research flyout dropdown
+    const researchBtn = page
+      .locator('.bts-masthead-master')
+      .getByRole('button', { name: /RESEARCH/ });
+    await researchBtn.click();
+    const researchFlyout = page.locator('.bts-nav-flyout-menu--research');
+    await expect(researchFlyout).toBeVisible();
+    await expect(
+      researchFlyout.getByRole('menuitem', { name: /INTENT-DRIVEN DEVELOPMENT/ }),
+    ).toBeVisible();
+    await expect(
+      researchFlyout.getByRole('menuitem', { name: /WORKING PAPERS CATALOG/ }),
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(researchFlyout).toBeHidden();
+
+    // Direct 1-Click Papers link in header right
+    const papersDirectLink = page.locator('.bts-header-nav-item--papers-direct');
+    await expect(papersDirectLink).toBeVisible();
+
+    // Doctrine flyout dropdown
+    const doctrineBtn = page
+      .locator('.bts-masthead-master')
+      .getByRole('button', { name: 'DOCTRINE', exact: true });
+    await doctrineBtn.click();
+    const flyout = page.locator('.bts-nav-flyout-menu');
+    await expect(flyout).toBeVisible();
+    await expect(flyout.getByRole('menuitem', { name: /MANIFESTO/ })).toBeVisible();
+    await expect(flyout.getByRole('menuitem', { name: /AMENDMENTS/ })).toBeVisible();
+    await expect(flyout.getByRole('menuitem', { name: /CHARTER/ })).toBeVisible();
+
+    // Escape closes flyout
+    await page.keyboard.press('Escape');
+    await expect(flyout).toBeHidden();
+
+    // Systems flyout dropdown
+    const systemsBtn = page
+      .locator('.bts-masthead-master')
+      .getByRole('button', { name: 'SYSTEMS', exact: true });
+    await systemsBtn.click();
+    await expect(page.locator('.bts-nav-flyout-menu')).toBeVisible();
+    await expect(
+      page.locator('.bts-nav-flyout-menu').getByRole('menuitem', { name: /HEAV3NS-CODE/ }),
+    ).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.bts-nav-flyout-menu')).toBeHidden();
+
+    // Keyboard navigation shortcuts (Key 3 for Principles)
+    await page.keyboard.press('3');
+    await expect(page.locator('.bts-toast')).toContainText('NAVIGATING // PRINCIPLES');
+
+    // 2. Mobile Viewport Test (390x844)
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/about');
+
+    // Mobile header must have ZERO horizontal overflow
+    const mobileHeader = await page
+      .locator('.masthead')
+      .evaluate((el) => ({ width: el.clientWidth, scroll: el.scrollWidth }));
+    expect(mobileHeader.scroll).toBeLessThanOrEqual(mobileHeader.width);
+
+    // Cinematics link remains directly clickable on mobile
+    const mobileCinematics = page.getByRole('link', { name: 'CINEMATICS', exact: true });
+    await expect(mobileCinematics).toBeVisible();
+
+    // Mobile Hamburger drawer toggle
+    const hamburgerBtn = page.locator('.bts-mobile-menu-toggle');
+    await expect(hamburgerBtn).toBeVisible();
+    await hamburgerBtn.click();
+
+    // Mobile drawer sheet opens
+    const mobileSheet = page.locator('.bts-mobile-nav-sheet');
+    await expect(mobileSheet).toBeVisible();
+    await expect(
+      mobileSheet.getByRole('link', { name: /INTENT-DRIVEN DEVELOPMENT/ }),
+    ).toBeVisible();
+    await expect(mobileSheet.getByRole('link', { name: /MANIFESTO/ })).toBeVisible();
+    await expect(mobileSheet.getByRole('link', { name: /HEAV3NS-CODE/ })).toBeVisible();
+
+    // Close mobile sheet
+    const closeBtn = page.locator('.bts-mobile-sheet-close');
+    await closeBtn.click();
+    await expect(mobileSheet).toBeHidden();
+
+    // Compact section dropdown in cockpit
+    const sectionDropdownBtn = page.locator('.bts-cockpit-dropdown-btn');
+    await expect(sectionDropdownBtn).toBeVisible();
+    await sectionDropdownBtn.click();
+    const sectionMenu = page.locator('.bts-cockpit-dropdown-menu');
+    await expect(sectionMenu).toBeVisible();
+    // Select Section 04 ARCHITECTURE
+    await sectionMenu.getByRole('menuitem', { name: /ARCHITECTURE/ }).click();
+    await expect(sectionMenu).toBeHidden();
+  });
+  test('research page and papers alias load successfully and display working paper 1.0', async ({
+    page,
+  }) => {
+    // 1. Visit /research
+    const res = await page.goto('/research');
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('h1')).toContainText('Intent-Driven Development');
+    await expect(page.locator('.research-abstract-card')).toBeVisible();
+
+    // Verify Papers alias (/papers)
+    const papersRes = await page.goto('/papers');
+    expect(papersRes?.status()).toBe(200);
+    await expect(page.locator('h1')).toContainText('Intent-Driven Development');
+
+    // Return to /research
+    await page.goto('/research');
+
+    // Verify Research Cockpit Bar & Segmented Mode Switcher
+    await expect(page.locator('.research-cockpit-bar')).toBeVisible();
+
+    // 2. Test Mode Switcher: Switch to Fabrication Lab
+    const labTab = page.getByRole('tab', { name: /Fabrication Lab/i });
+    await labTab.click();
+    await expect(page.locator('.fabrication-simulator-surface')).toBeVisible();
+    await expect(page.locator('.simulator-title')).toContainText('Fabrication Cycle Simulator');
+
+    // 3. Test Mode Switcher: Switch to Working Papers Archive
+    const libraryTab = page.getByRole('tab', { name: /Working Papers Archive/i });
+    await libraryTab.click();
+    await expect(page.locator('.research-library-surface')).toBeVisible();
+    await expect(page.locator('.library-search-input')).toBeVisible();
+
+    // 4. Return to Monograph Reader
+    const readerTab = page.getByRole('tab', { name: /Monograph Reader/i });
+    await readerTab.click();
+    await expect(page.locator('.research-abstract-card')).toBeVisible();
+
+    // 5. Verify Embedded Fabrication Stepper in Section 2
+    await expect(page.locator('.embedded-fabrication-figure')).toBeVisible();
+    await expect(page.locator('.fabrication-stepper')).toBeVisible();
+
+    // 5b. Test Mode Switcher: Switch back to Research Editorial Homepage
+    const editorialTab = page.getByRole('tab', { name: /Research Editorial/i });
+    await editorialTab.click();
+    await expect(page.locator('.research-editorial-home')).toBeVisible();
+    await expect(page.locator('.editorial-masthead-hero')).toBeVisible();
+    await expect(page.locator('.editorial-pillars-grid')).toBeVisible();
+
+    // Test transition from editorial "Read Monograph" CTA back to reader
+    await page.locator('#read-lead-monograph-btn').click();
+    await expect(page.locator('.monograph-deep-reader')).toBeVisible();
+
+    // 6. Test Typography Popover
+    const typoBtn = page.locator('.cockpit-action-btn', { hasText: 'Aa' });
+    await typoBtn.click();
+    await expect(page.locator('.reader-settings-popover')).toBeVisible();
+    // Close it
+    await page.locator('.reader-settings-close-btn').click();
+    await expect(page.locator('.reader-settings-popover')).toBeHidden();
+
+    // 7. Test Citation Modal
+    const citeBtn = page.locator('.cockpit-action-btn', { hasText: 'Cite' });
+    await citeBtn.click();
+    await expect(page.locator('.research-modal')).toBeVisible();
+    await page.locator('.research-modal-close-btn').click();
+    await expect(page.locator('.research-modal')).toBeHidden();
+
+    // 8. Mobile Viewport Zero-Overflow Audit
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/research');
+    await expect(page.locator('h1')).toContainText('Intent-Driven Development');
+    const isOverflowing = await page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    expect(isOverflowing).toBe(false);
   });
 
   test('code App Store page loads and displays hero card with split download and terminal pill', async ({
@@ -603,7 +860,7 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     // Filter by 'amendment'
     await searchInput.fill('amendment');
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 4 OF 38 NODES',
+      'SHOWING 4 OF 39 NODES',
     );
 
     // Matching highlights should appear
@@ -615,21 +872,21 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(clearBtn).toBeVisible();
     await clearBtn.click();
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 38 OF 38 NODES',
+      'SHOWING 39 OF 39 NODES',
     );
 
     // Filter by category quick chip
     const softwareChip = footer.getByRole('button', { name: /SOFTWARE & SUBSTRATE/ });
     await softwareChip.click();
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 7 OF 38 NODES',
+      'SHOWING 7 OF 39 NODES',
     );
 
     // Reset to All Layers
     const allChip = footer.getByRole('button', { name: /ALL LAYERS/ });
     await allChip.click();
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 38 OF 38 NODES',
+      'SHOWING 39 OF 39 NODES',
     );
   });
 
