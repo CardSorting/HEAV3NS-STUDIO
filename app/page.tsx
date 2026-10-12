@@ -130,6 +130,14 @@ function HomeExperience() {
           <Link href="/code" className="masthead__nav-link">CODE</Link>
           <Link href="/cinematics" className="masthead__nav-link">CINEMATICS</Link>
           <Link
+            href="/research"
+            className="masthead__nav-link masthead__nav-link--accent"
+            onClick={() => sound.playClick(1050, 0.02)}
+            title="HEAV3NS Working Papers: Intent-Driven Development (WP-001)"
+          >
+            RESEARCH
+          </Link>
+          <Link
             href="/manifesto"
             className="masthead__nav-link"
             onClick={() => sound.playClick(1050, 0.02)}

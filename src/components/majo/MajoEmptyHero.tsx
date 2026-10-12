@@ -25,6 +25,7 @@ const CATEGORIES: { id: StarterCategory; label: string; icon: string }[] = [
   { id: 'devrel', label: 'HEAV3NS-CODE', icon: '💻' },
   { id: 'charters', label: 'Charters & Governance', icon: '🛡️' },
   { id: 'velocity', label: 'Executive Velocity', icon: '🚀' },
+  { id: 'research', label: 'Research & Papers', icon: '🔬' },
 ];
 
 export function MajoEmptyHero({ onSelectPrompt }: Props) {

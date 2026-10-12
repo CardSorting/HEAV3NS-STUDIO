@@ -12,7 +12,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { MajoContextMode, MajoModularDocument } from '../../domain/majo/types';
-import { MAJO_MODULAR_DOCUMENTS, buildMajoSystemPrompt } from '../../domain/majo/documents';
+import { MAJO_MODULAR_DOCUMENTS, getAllModularDocuments, buildMajoSystemPrompt } from '../../domain/majo/documents';
 import { sound } from '../../core/audio';
 
 interface Props {
@@ -22,14 +22,15 @@ interface Props {
   onContextModeChange: (mode: MajoContextMode) => void;
 }
 
-type ModuleFilterCategory = 'all' | 'canon' | 'devrel' | 'community' | 'operations';
+type ModuleFilterCategory = 'all' | 'canon' | 'devrel' | 'community' | 'operations' | 'research';
 
 const MODULE_CATEGORIES: { id: ModuleFilterCategory; label: string; icon: string }[] = [
-  { id: 'all', label: 'All Modules (8)', icon: '✦' },
+  { id: 'all', label: 'All Modules (9)', icon: '✦' },
   { id: 'canon', label: 'Constitutional Canon', icon: '📜' },
   { id: 'devrel', label: 'Developer Ecosystem', icon: '💻' },
   { id: 'community', label: 'Community & Activation', icon: '⚡' },
   { id: 'operations', label: 'Operating Protocols', icon: '⚖️' },
+  { id: 'research', label: 'Research & Working Papers', icon: '🔬' },
 ];
 
 export function MajoDocumentInspectorModal({
@@ -47,7 +48,8 @@ export function MajoDocumentInspectorModal({
 
   // Filter modules by category and query
   const filteredDocs = useMemo(() => {
-    return MAJO_MODULAR_DOCUMENTS.filter((doc) => {
+    const allDocs = getAllModularDocuments();
+    return allDocs.filter((doc) => {
       // Category filter
       let matchesCat = true;
       if (categoryFilter === 'canon') {
@@ -58,6 +60,8 @@ export function MajoDocumentInspectorModal({
         matchesCat = ['doc_01_core', 'doc_03_operations'].includes(doc.id);
       } else if (categoryFilter === 'operations') {
         matchesCat = ['doc_02_executive', 'doc_04_whitecoat', 'doc_07_standing_instruction'].includes(doc.id);
+      } else if (categoryFilter === 'research') {
+        matchesCat = doc.id === 'doc_08_research_papers';
       }
 
       if (!matchesCat) return false;
@@ -80,7 +84,7 @@ export function MajoDocumentInspectorModal({
   const currentDoc =
     filteredDocs.find((d) => d.id === activeTab) ||
     filteredDocs[0] ||
-    MAJO_MODULAR_DOCUMENTS[1];
+    getAllModularDocuments()[1];
 
   // Assembled prompt
   const assembledPrompt = useMemo(

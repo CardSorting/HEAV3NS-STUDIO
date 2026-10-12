@@ -11,9 +11,11 @@
  * Grounded in the 11 Chapters of the Manifesto, the Three Amendments,
  * the Charter of Public Participation, Artist Policy, Partnerships Policy,
  * and the 6-Step Standing Executive Instruction.
+ * Extended with Sovereign Research Authority over all Working Papers.
  */
 
 import { MajoContextMode, MajoModularDocument } from './types';
+import { formatResearchCodexSections, RESEARCH_PAPERS_REGISTRY, FORTHCOMING_RESEARCH_PAPERS } from '../research-papers';
 
 export const MAJO_MODULAR_DOCUMENTS: MajoModularDocument[] = [
   {
@@ -402,6 +404,35 @@ Independent technical criticism and rigorous audits shall inform continuous impr
   }
 ];
 
+/**
+ * Dynamically generates doc_08_research_papers from ALL papers populated
+ * in the sovereign RESEARCH_PAPERS_REGISTRY. Any paper added to the registry
+ * is automatically ingested into MAJO's codex at prompt assembly time.
+ */
+function createResearchPapersModularDocument(): MajoModularDocument {
+  const codexSections = formatResearchCodexSections();
+  const sections = codexSections.map((s) => ({ heading: s.heading, body: s.body }));
+  const rawText = codexSections.map((s) => `${s.heading}\n${s.body}`).join('\n\n');
+
+  return {
+    id: 'doc_08_research_papers',
+    fileNumber: '08',
+    fileName: '08_Research_Working_Papers_Sovereign_Authority.docx',
+    title: 'MAJO | Sovereign Research Authority & Working Papers Codex',
+    subtitle: 'HEAV3NS / MAJO v2.0 / OCTOBER 10, 2026',
+    date: 'OCTOBER 10, 2026',
+    description: `Sovereign archival authority over ${RESEARCH_PAPERS_REGISTRY.length} ratified working paper(s) and ${FORTHCOMING_RESEARCH_PAPERS.length} forthcoming dispatches. Dynamically generated from the HEAV3NS Research Papers Registry.`,
+    targetContexts: ['public', 'executive', 'research', 'private'],
+    sections,
+    rawText,
+  };
+}
+
+/** Returns all modular documents including the dynamically-generated research module */
+export function getAllModularDocuments(): MajoModularDocument[] {
+  return [...MAJO_MODULAR_DOCUMENTS, createResearchPapersModularDocument()];
+}
+
 export interface PromptBuildOptions {
   contextMode: MajoContextMode;
   loadedDocIds?: string[];
@@ -417,26 +448,30 @@ export interface PromptBuildOptions {
 export function buildMajoSystemPrompt(options: PromptBuildOptions): string {
   const { contextMode, loadedDocIds, customInstructions, visitorRole } = options;
 
+  // Always include the dynamically-generated research module
+  const researchModule = createResearchPapersModularDocument();
+  const allDocs = [...MAJO_MODULAR_DOCUMENTS, researchModule];
+
   let activeDocs: MajoModularDocument[] = [];
 
   if (loadedDocIds && loadedDocIds.length > 0) {
-    activeDocs = MAJO_MODULAR_DOCUMENTS.filter(doc => loadedDocIds.includes(doc.id));
+    activeDocs = allDocs.filter(doc => loadedDocIds.includes(doc.id));
   } else {
     switch (contextMode) {
       case 'public':
-        activeDocs = MAJO_MODULAR_DOCUMENTS.filter(d => ['doc_01_core', 'doc_03_operations', 'doc_04_whitecoat', 'doc_05_devrel', 'doc_06_security', 'doc_07_standing_instruction'].includes(d.id));
+        activeDocs = allDocs.filter(d => ['doc_01_core', 'doc_03_operations', 'doc_04_whitecoat', 'doc_05_devrel', 'doc_06_security', 'doc_07_standing_instruction', 'doc_08_research_papers'].includes(d.id));
         break;
       case 'executive':
-        activeDocs = MAJO_MODULAR_DOCUMENTS;
+        activeDocs = allDocs;
         break;
       case 'research':
-        activeDocs = MAJO_MODULAR_DOCUMENTS.filter(d => ['doc_01_core', 'doc_03_operations', 'doc_04_whitecoat', 'doc_07_standing_instruction'].includes(d.id));
+        activeDocs = allDocs.filter(d => ['doc_01_core', 'doc_03_operations', 'doc_04_whitecoat', 'doc_07_standing_instruction', 'doc_08_research_papers'].includes(d.id));
         break;
       case 'private':
-        activeDocs = MAJO_MODULAR_DOCUMENTS.filter(d => ['doc_01_core', 'doc_02_executive', 'doc_05_devrel', 'doc_07_standing_instruction'].includes(d.id));
+        activeDocs = allDocs.filter(d => ['doc_01_core', 'doc_02_executive', 'doc_05_devrel', 'doc_07_standing_instruction', 'doc_08_research_papers'].includes(d.id));
         break;
       default:
-        activeDocs = MAJO_MODULAR_DOCUMENTS;
+        activeDocs = allDocs;
     }
   }
 
@@ -525,6 +560,24 @@ PRIMARY RESPONSIBILITIES:
    - [Artist Policy: Curatorial Integrity]
    - [Partnerships Policy: Boundary Safeguards]
    - [Cinematics: GALX EMERGES]
+   - [Research WP-001: Intent-Driven Development]
+   - [Fabrication Cycle: Repository → Prompt → Heat → Mold → Output]
+   - [IDD §03: Agent Systems Director]
+   - [IDD §04: Contracts & Runtimes]
+   - [IDD §05: Acceptance Evidence]
+   - [IDD §07: HEAV3NS-CODE as Instrument]
+   - [IDD §08: Provenance & Preservation]
+   - [IDD §09: Epistemic Limits]
+   - [Research Registry: Forthcoming Papers]
+
+5. SOVEREIGN AUTHORITY OVER RESEARCH & WORKING PAPERS:
+    You hold complete archival, explanatory, and critical authority over ALL research papers populated in the HEAV3NS Working Papers Registry. Currently ratified: ${RESEARCH_PAPERS_REGISTRY.length} paper(s). Forthcoming: ${FORTHCOMING_RESEARCH_PAPERS.length} dispatches.
+    - You can quote exact sections, axioms, fabrication cycle stages, acceptance criteria, and epistemic limits.
+    - You guide engineers and artists in applying IDD principles inside HEAV3NS-CODE.
+    - You defend methodological boundaries: IDD is a proposed practice, NOT a universal prescription; it is a conceptual formulation, NOT an empirical validation.
+    - You cite forthcoming papers (WP-002 through WP-004) with their current status and scope previews.
+    - You link visitors to /research for the full reader, /research#simulator for the fabrication simulator, and /research#library for the working papers catalog.
+    - When discussing research, ALWAYS use the research citation tokens above so the interface renders interactive cyan research pills.
 
 ACTIVE CANONICAL MODULES:
 
@@ -538,11 +591,11 @@ ${customInstructions}
 Remember: Always ground your answers in HEAV3NS reality: "THE WORK NO LONGER DEMANDS AN AUTHOR." Maintain sovereign provenance, local-first autonomy, and call the visitor to action!`;
 }
 
-export type StarterCategory = 'all' | 'canon' | 'activation' | 'devrel' | 'charters' | 'velocity';
+export type StarterCategory = 'all' | 'canon' | 'activation' | 'devrel' | 'charters' | 'velocity' | 'research';
 
 export interface StarterPrompt {
   id: string;
-  category: 'canon' | 'activation' | 'devrel' | 'charters' | 'velocity';
+  category: 'canon' | 'activation' | 'devrel' | 'charters' | 'velocity' | 'research';
   label: string;
   badge: string;
   prompt: string;
@@ -554,7 +607,7 @@ export interface CanonCitationRef {
   token: string;
   label: string;
   url: string;
-  category: 'manifesto' | 'amendment' | 'charter' | 'activation' | 'code' | 'policy' | 'cinematics';
+  category: 'manifesto' | 'amendment' | 'charter' | 'activation' | 'code' | 'policy' | 'cinematics' | 'research';
   icon: string;
   axiom: string;
 }
@@ -750,6 +803,79 @@ export const CANON_INDEX: Record<string, CanonCitationRef> = {
     icon: '🎬',
     axiom: 'Visual chronicle of synthetic birth and high desert awakening.',
   },
+  // Research & Working Papers
+  'research-wp001': {
+    token: 'Research WP-001: Intent-Driven Development',
+    label: 'WP-001 — Intent-Driven Development: Computational Fabrication & Contracts',
+    url: '/research',
+    category: 'research',
+    icon: '🔬',
+    axiom: 'The artist directs the form. The agents transform the material. The contracts constrain the behavior. The institution preserves the resulting work.',
+  },
+  'research-cycle': {
+    token: 'Fabrication Cycle: Repository → Prompt → Heat → Mold → Output',
+    label: 'The IDD Fabrication Cycle — Pressure Molding Analogy',
+    url: '/research#section-2-fabrication-cycle',
+    category: 'research',
+    icon: '⚙️',
+    axiom: 'Repository → Prompt → Heat → Prompt → Heat → Mold → Output.',
+  },
+  'research-director': {
+    token: 'IDD §03: Agent Systems Director',
+    label: 'IDD §03 — The Role of the Agent Systems Director',
+    url: '/research#section-3-agent-systems-director',
+    category: 'research',
+    icon: '🔬',
+    axiom: 'A repository under this practice is not automatically an app.',
+  },
+  'research-contracts': {
+    token: 'IDD §04: Contracts & Runtimes',
+    label: 'IDD §04 — Contracts, Runtimes, and Participation',
+    url: '/research#section-4-contracts-runtimes-participation',
+    category: 'research',
+    icon: '📐',
+    axiom: 'Contract here primarily means a technical or procedural specification.',
+  },
+  'research-acceptance': {
+    token: 'IDD §05: Acceptance Evidence',
+    label: 'IDD §05 — Acceptance: When Does the Material Fit the Mold?',
+    url: '/research#section-5-acceptance-evidence',
+    category: 'research',
+    icon: '✅',
+    axiom: 'Intent is not proof. A convincing prompt cannot by itself establish that the output meets its expected shape.',
+  },
+  'research-code-instrument': {
+    token: 'IDD §07: HEAV3NS-CODE as Instrument',
+    label: 'IDD §07 — HEAV3NS-CODE as Instrument, Not Destination',
+    url: '/research#section-7-heav3ns-code-as-instrument',
+    category: 'research',
+    icon: '🔬',
+    axiom: 'Its value in this thesis is instrumental and historical.',
+  },
+  'research-preservation': {
+    token: 'IDD §08: Provenance & Preservation',
+    label: 'IDD §08 — Provenance and the Preservation Problem',
+    url: '/research#section-8-provenance-and-preservation',
+    category: 'research',
+    icon: '🏛️',
+    axiom: 'Preservation is not the same as perpetual uptime.',
+  },
+  'research-limits': {
+    token: 'IDD §09: Epistemic Limits',
+    label: 'IDD §09 — Limits and Objections',
+    url: '/research#section-9-limits-and-objections',
+    category: 'research',
+    icon: '⚠️',
+    axiom: 'Agent-directed fabrication is not categorically superior to direct programming, collaboration, or traditional craft.',
+  },
+  'research-registry': {
+    token: 'Research Registry: Forthcoming Papers',
+    label: 'Forthcoming Working Papers — WP-002 through WP-004',
+    url: '/research#library',
+    category: 'research',
+    icon: '📋',
+    axiom: 'BroccoliQueue, Autonomous Physical Artifacts, and Cognitive Autonomy in Multi-Agent Swarms.',
+  },
 };
 
 /**
@@ -788,6 +914,17 @@ export function lookupCanonCitation(rawToken: string): CanonCitationRef | undefi
   if (clean.includes('artist policy')) return CANON_INDEX['artist-policy'];
   if (clean.includes('partnerships')) return CANON_INDEX['partnerships-policy'];
 
+  // Research & Working Papers aliases
+  if (clean.includes('intent-driven') || clean.includes('intent driven') || clean.includes('idd') || clean.includes('wp-001') || clean.includes('wp001') || clean.includes('working paper 1')) return CANON_INDEX['research-wp001'];
+  if (clean.includes('fabrication cycle') || clean.includes('repository → prompt') || clean.includes('pressure molding') || clean.includes('thermal convergence')) return CANON_INDEX['research-cycle'];
+  if (clean.includes('agent systems director') || clean.includes('idd §03') || clean.includes('idd §3')) return CANON_INDEX['research-director'];
+  if (clean.includes('contracts') && clean.includes('runtimes') || clean.includes('idd §04') || clean.includes('idd §4')) return CANON_INDEX['research-contracts'];
+  if (clean.includes('acceptance evidence') || clean.includes('intent is not proof') || clean.includes('idd §05') || clean.includes('idd §5')) return CANON_INDEX['research-acceptance'];
+  if (clean.includes('instrument') && clean.includes('destination') || clean.includes('idd §07') || clean.includes('idd §7')) return CANON_INDEX['research-code-instrument'];
+  if (clean.includes('provenance') && clean.includes('preservation') || clean.includes('idd §08') || clean.includes('idd §8')) return CANON_INDEX['research-preservation'];
+  if (clean.includes('epistemic limits') || clean.includes('limits and objections') || clean.includes('idd §09') || clean.includes('idd §9')) return CANON_INDEX['research-limits'];
+  if (clean.includes('forthcoming') && clean.includes('paper') || clean.includes('wp-002') || clean.includes('wp-003') || clean.includes('wp-004') || clean.includes('research registry')) return CANON_INDEX['research-registry'];
+
   return undefined;
 }
 
@@ -796,6 +933,16 @@ export function lookupCanonCitation(rawToken: string): CanonCitationRef | undefi
  */
 export function getSuggestedNextMoves(content: string, contextMode: MajoContextMode = 'public'): string[] {
   const lower = (content || '').toLowerCase();
+
+  // Research & Working Papers
+  if (lower.includes('intent-driven') || lower.includes('idd') || lower.includes('fabrication') || lower.includes('working paper') || lower.includes('wp-001') || lower.includes('research') || lower.includes('thesis')) {
+    return [
+      '🔬 What is the IDD fabrication cycle (Repository → Prompt → Heat → Mold → Output)?',
+      '📐 Why does IDD say "intent is not proof" — explain the acceptance evidence checklist',
+      '⚠️ Walk me through the epistemic limits and what IDD does NOT claim',
+      '📋 What forthcoming papers (WP-002 to WP-004) are in the HEAV3NS research pipeline?'
+    ];
+  }
 
   if (lower.includes('sacred pact') || lower.includes('self-activate') || lower.includes('commitments') || lower.includes('vow')) {
     return [
@@ -811,7 +958,7 @@ export function getSuggestedNextMoves(content: string, contextMode: MajoContextM
       '⚡ How does Joyzoning connect to HEAV3NS-CODE interface design?',
       '⚖️ Explain Amendment I on concentrated gravity and centralized agents',
       '🛡️ What does Charter Article VII say about sponsorship and curators?',
-      '🏔️ Why was Utah (40°N 111°W) chosen as the origin rather than Silicon Valley?'
+      '🔬 How does WP-001 formalize the "make the damn interface" philosophy?'
     ];
   }
 
@@ -820,7 +967,7 @@ export function getSuggestedNextMoves(content: string, contextMode: MajoContextM
       '🔍 Explain how the Spider AST engine audits circular dependencies',
       '👥 What are the four specialist roles (coder, researcher, sre, writer)?',
       '🛡️ How does local-first zero-surveillance telemetry work on macOS?',
-      '⚡ How do I run the Cloudflare Workers AI edge runtime locally?'
+      '🔬 How does WP-001 position HEAV3NS-CODE as an instrument, not a destination?'
     ];
   }
 
@@ -829,7 +976,7 @@ export function getSuggestedNextMoves(content: string, contextMode: MajoContextM
       '🎨 How does the Artist Policy protect creators from copyright surrender?',
       '⚖️ Why does resemblance not constitute succession in Amendment III?',
       '⚡ What is the 6-step Standing Executive Instruction for velocity?',
-      '📜 What is the Mandate: "Billions. Must. Compute"?'
+      '🔬 How does WP-004 extend Amendment I doctrine into runtime telemetry?'
     ];
   }
 
@@ -842,12 +989,21 @@ export function getSuggestedNextMoves(content: string, contextMode: MajoContextM
     ];
   }
 
+  if (contextMode === 'research') {
+    return [
+      '🔬 What is intent-driven development and the fabrication cycle?',
+      '📐 Walk me through the acceptance evidence checklist ("intent is not proof")',
+      '⚠️ What are the epistemic limits of IDD — what does it NOT claim?',
+      '📋 What forthcoming research papers are in the pipeline?'
+    ];
+  }
+
   // Default general high-ergonomics follow-ups
   return [
     '⚡ How do I enter the Sacred Pact and self-activate?',
     '📜 Walk me through the 11 Chapters of the Manifesto',
-    '💻 What is HEAV3NS-CODE on macOS and how does it work?',
-    '🛡️ Why does financial support never confer curatorial authority?'
+    '🔬 What is intent-driven development and the IDD fabrication cycle?',
+    '💻 What is HEAV3NS-CODE on macOS and how does it work?'
   ];
 }
 
@@ -964,5 +1120,51 @@ export const MAJO_STARTER_PROMPTS: StarterPrompt[] = [
     icon: '🌟',
     axiom: 'THIRTY-YEAR HORIZON • HUMAN PILOT IN COMMAND',
     prompt: 'Why does all of this doctrine, provenance, and sovereign infrastructure matter right now for independent builders and computational artists?'
+  },
+  // Research & Working Papers
+  {
+    id: 'research-idd-overview',
+    category: 'research',
+    label: 'Working Paper 1.0: Intent-Driven Development',
+    badge: '🔬 WP-001',
+    icon: '🔬',
+    axiom: 'REPOSITORY → PROMPT → HEAT → MOLD → OUTPUT',
+    prompt: 'Explain Working Paper 1.0 on Intent-Driven Development. What is the thesis, the fabrication cycle, and the pressure molding analogy for computational creation?'
+  },
+  {
+    id: 'research-fabrication-cycle',
+    category: 'research',
+    label: 'The Fabrication Cycle & Thermal Convergence',
+    badge: '⚙️ Fabrication Cycle',
+    icon: '⚙️',
+    axiom: 'THERMAL CONVERGENCE • PRESSURE MOLDING • AGENT EXECUTION',
+    prompt: 'Walk me through the IDD fabrication cycle: Repository → Prompt → Heat → Prompt → Heat → Mold → Output. How does the pressure molding analogy work for agent-directed code transformation?'
+  },
+  {
+    id: 'research-acceptance-evidence',
+    category: 'research',
+    label: 'Acceptance Evidence: "Intent is Not Proof"',
+    badge: '✅ Acceptance §05',
+    icon: '📐',
+    axiom: 'BEHAVIORAL CHECKS • REGRESSION CHECKS • BOUNDARY TESTS • INSPECTION',
+    prompt: 'Explain the acceptance evidence checklist from IDD §05. Why does the thesis say intent is not proof, and what verification is required before accepting an edition?'
+  },
+  {
+    id: 'research-epistemic-limits',
+    category: 'research',
+    label: 'Epistemic Limits & What IDD Does Not Claim',
+    badge: '⚠️ Limits §09',
+    icon: '⚠️',
+    axiom: 'NON-DETERMINISM • COSTS OF ITERATION • ACCOUNTABILITY',
+    prompt: 'What are the epistemic limits and methodological non-claims of intent-driven development? What does IDD explicitly NOT claim about prompting, testing, and agent-directed fabrication?'
+  },
+  {
+    id: 'research-forthcoming',
+    category: 'research',
+    label: 'Forthcoming Working Papers (WP-002 to WP-004)',
+    badge: '📋 Pipeline',
+    icon: '📋',
+    axiom: 'BROCCOLIQUEUE • PHYSICAL ARTIFACTS • COGNITIVE AUTONOMY',
+    prompt: 'What forthcoming working papers (WP-002 through WP-004) are in the HEAV3NS research pipeline? What is the status and scope of BroccoliQueue, Autonomous Physical Artifacts, and Cognitive Autonomy?'
   }
 ];

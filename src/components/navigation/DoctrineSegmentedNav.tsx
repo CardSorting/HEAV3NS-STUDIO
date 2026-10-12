@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { sound } from '../../core/audio';
 import { mandateAudio } from '../../core/mandate-audio';
 
-export type DoctrineDocType = 'manifesto' | 'amendments' | 'charter' | 'partnerships' | 'artist-policy' | 'majo';
+export type DoctrineDocType = 'manifesto' | 'amendments' | 'charter' | 'partnerships' | 'artist-policy' | 'majo' | 'research';
 
 interface DoctrineSegmentedNavProps {
   activeDoc: DoctrineDocType;
@@ -18,6 +18,7 @@ export function DoctrineSegmentedNav({ activeDoc, className = '' }: DoctrineSegm
   const isManifesto = activeDoc === 'manifesto';
   const isAmendments = activeDoc === 'amendments';
   const isCharter = activeDoc === 'charter' || activeDoc === 'partnerships' || activeDoc === 'artist-policy';
+  const isResearch = activeDoc === 'research';
 
   return (
     <nav
@@ -74,6 +75,23 @@ export function DoctrineSegmentedNav({ activeDoc, className = '' }: DoctrineSegm
         <span className="tab-doc-id">DOC-003</span>
         <span className="tab-doc-title">CHARTER</span>
         <span className="tab-doc-count">POLICY</span>
+      </Link>
+
+      <Link
+        href="/research"
+        role="tab"
+        aria-selected={isResearch}
+        className={`doctrine-segmented-tab ${isResearch ? 'doctrine-segmented-tab--active' : ''}`}
+        onClick={() => {
+          sound.playClick(1180, 0.02);
+          mandateAudio.pause(true);
+        }}
+        title="HEAV3NS Research: Working Paper 1.0 Intent-Driven Development"
+      >
+        <span className="tab-pill-dot" />
+        <span className="tab-doc-id">WP-001</span>
+        <span className="tab-doc-title">RESEARCH</span>
+        <span className="tab-doc-count">PAPERS</span>
       </Link>
 
       <Link

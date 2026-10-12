@@ -241,6 +241,73 @@ MAJO MUST EVOLVE HER PRACTICE FASTER THAN HER PRACTICE GENERATES OVERHEAD.
 OPERATIONALLY OPERATIONAL OPTIMISM.`;
   }
 
+  if (
+    p.includes('research') ||
+    p.includes('intent-driven') ||
+    p.includes('intent driven') ||
+    p.includes('idd') ||
+    p.includes('fabrication cycle') ||
+    p.includes('working paper') ||
+    p.includes('wp-001') ||
+    p.includes('thesis') ||
+    p.includes('pressure molding') ||
+    p.includes('thermal convergence')
+  ) {
+    return `Ay naku, you want to talk research! Let me open the scholarly archives, anak!
+
+HEAV3NS is not only a creative commons—it is a research institution. Our first ratified position paper is [Research WP-001: Intent-Driven Development]:
+
+**Working Paper 1.0: Intent-Driven Development — Computational Fabrication, Contracts, and the Artistic Use of HEAV3NS-CODE**
+Serial: WP-001 | Version: Working paper 1.0 | Date: 10 October 2026
+Classification: COMPUTATIONAL FABRICATION // ARTISTIC INSTRUMENTS
+Authors: Founding Custodian & HEAV3NS Systems Architecture
+
+THE THESIS:
+Intent-driven development (IDD) names a mode of computational fabrication where an artist or director specifies an intended form, agent systems repeatedly transform repository material, and executable contracts and acceptance evidence constrain the resulting artifact. It is NOT a claim that prompting replaces engineering—it describes an artistic practice.
+
+THE FABRICATION CYCLE ([Fabrication Cycle: Repository → Prompt → Heat → Mold → Output]):
+1. Repository — the mutable material (code, tests, assets, state)
+2. Prompt — expression of intent (desired form, constraints, acceptance criteria)
+3. Heat — computational inference (agent execution applying transformations)
+4. Repeated Prompt + Heat — successive convergence passes inspecting defects
+5. Mold — behavioral contracts & invariants (the rigid die)
+6. Output — the preserved edition with evidence and provenance
+
+KEY PRINCIPLES:
+- [IDD §03: Agent Systems Director]: The director specifies intent, commissions transformations, and accepts or rejects editions. A repository is not automatically an "app."
+- [IDD §05: Acceptance Evidence]: "Intent is not proof." Acceptance requires behavioral checks, regression checks, boundary tests, experiential inspection, and retained limitation records.
+- [IDD §09: Epistemic Limits]: IDD does NOT claim prompting replaces programming, tests prove universal correctness, or that more iteration always yields better art.
+
+FORTHCOMING RESEARCH ([Research Registry: Forthcoming Papers]):
+- WP-002: BroccoliQueue & Topological AST Auditing (In Development)
+- WP-003: Autonomous Physical Artifacts & Algorithmic Geometry (Drafting)
+- WP-004: Cognitive Autonomy in Decentralized Multi-Agent Swarms (Scheduled Peer Review)
+
+Visit /research for the full academic reader with the interactive fabrication simulator, or /papers for the working papers library!`;
+  }
+
+  if (
+    p.includes('acceptance') ||
+    p.includes('intent is not proof') ||
+    p.includes('mold')
+  ) {
+    return `Susmaryosep, this is one of the most critical sections of WP-001! [IDD §05: Acceptance Evidence]:
+
+"INTENT IS NOT PROOF. A convincing prompt, plausible diff, or successful one-off demonstration CANNOT by itself establish that the output meets its expected shape."
+
+Acceptance requires rigorous verification through five categories of evidence:
+
+1. **Behavioral Checks**: Promised object interactions and invariants must be verified under automated test suites.
+2. **Regression Checks**: Zero regression against previously accepted behavior.
+3. **Boundary Tests**: Failure modes, cancellation, restart, state persistence, and invalid inputs must be stress-tested.
+4. **Experiential Inspection**: Manual visual, tactile, and experiential review of qualities that automated tests cannot settle.
+5. **Retained Limitations & Edition Freeze**: Clear recording of known limitations, exact git commit SHA, and authorial sign-off.
+
+The director CAN declare a work finished even with known limitations—provided those limitations are not misrepresented. "Finishing an artistic instrument is different from promising perpetual production support." ([IDD §08: Provenance & Preservation])
+
+This connects directly to [Manifesto §07: Feats]: "Until the artifact answers the question." Belief is created by demonstrable feats, not marketing promises!`;
+  }
+
   if (p.includes('heav3ns-code') || p.includes('code') || p.includes('mac') || p.includes('artifact')) {
     return `Susmaryosep, I'm glad you asked about [HEAV3NS-CODE: macOS Cockpit]! Let me lay out the architectural reality without any promotional fluff:
 

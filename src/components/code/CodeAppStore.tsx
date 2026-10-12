@@ -329,6 +329,13 @@ export function CodeAppStore() {
             ✦ MAJO AI
           </Link>
           <Link href="/cinematics" className="masthead__nav-link">CINEMATICS</Link>
+          <Link
+            href="/research"
+            className="masthead__nav-link masthead__nav-link--accent"
+            title="HEAV3NS Working Papers: Intent-Driven Development"
+          >
+            RESEARCH
+          </Link>
           <Link href="/manifesto" className="masthead__nav-link">MANIFESTO</Link>
           <Link href="/self-activate" className="masthead__nav-link">SELF-ACTIVATE</Link>
           <Link href="/about" className="masthead__nav-link">
