@@ -71,7 +71,7 @@ export function Comp02Joyzoning() {
 
       {/* Narrative header */}
       <div className="joyzoning__header">
-        <MachineLabel accent prefix="02/10">
+        <MachineLabel accent prefix="03/10">
           JOYZONING // THE WORLD IS EDITABLE
         </MachineLabel>
         <h2 className="joyzoning__manifesto">

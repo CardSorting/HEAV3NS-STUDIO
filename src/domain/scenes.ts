@@ -2,6 +2,7 @@
 
 export type SceneId =
   | 'return'
+  | 'purpose'
   | 'joyzoning'
   | 'aci'
   | 'control'
@@ -34,8 +35,18 @@ export const SCENES: readonly Scene[] = [
     frequency: '432.00 MHz',
   },
   {
-    id: 'joyzoning',
+    id: 'purpose',
     index: '02',
+    label: 'Lab Purpose',
+    shortLabel: 'Purpose',
+    subtitle: 'WHAT SURVIVES CONTACT WITH THE WORLD',
+    signal: 'PURPOSE // THESIS',
+    coordinates: '40°45\'00"N 111°53\'00"W',
+    frequency: '720.00 MHz',
+  },
+  {
+    id: 'joyzoning',
+    index: '03',
     label: 'Joyzoning',
     shortLabel: 'Joyzoning',
     subtitle: 'THE WORLD IS EDITABLE',

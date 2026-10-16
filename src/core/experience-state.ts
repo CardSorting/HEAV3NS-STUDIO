@@ -51,6 +51,7 @@ export const sceneFromHash = (hash: string): SceneId | null => {
   const value = hash.replace('#', '') as SceneId;
   const valid: SceneId[] = [
     'return',
+    'purpose',
     'joyzoning',
     'aci',
     'control',

@@ -8,6 +8,94 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(page.locator('.home-masthead__identity')).toContainText('EXPERIMENTAL MEDIA LAB');
   });
 
+  test('home page renders mom.agency inspired lab purpose elements, capability keys, and collective roster', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    // 1. Hero headline with highlighted disciplines and capability keys
+    const headline = page.locator('.home-return__headline');
+    await expect(headline).toContainText('Frontier experimental media lab for');
+    await expect(page.locator('.hero-hl--cyan')).toContainText('Autonomous Systems');
+    await expect(page.locator('.hero-hl--acid')).toContainText('Coupled Intelligence (ACI)');
+    await expect(page.locator('.hero-hl--foil')).toContainText('Physical Hard Tech');
+
+    // 4 interactive capability keys
+    const capabilityKeys = page.locator('.hero-key-btn');
+    await expect(capabilityKeys).toHaveCount(4);
+    await expect(capabilityKeys.nth(0)).toContainText('Autonomous Systems');
+    await expect(capabilityKeys.nth(1)).toContainText('Coupled Intelligence (ACI)');
+    await expect(capabilityKeys.nth(2)).toContainText('Physical Hard Tech (TCG)');
+    await expect(capabilityKeys.nth(3)).toContainText('Speculative Media');
+
+    // Direct Purpose CTA button
+    const purposeCta = page.locator('.home-purpose-cta');
+    await expect(purposeCta).toContainText('LAB PURPOSE & THESIS ↓');
+
+    // 2. Lab Purpose Composition (#purpose)
+    const purposeSection = page.locator('#purpose');
+    await expect(purposeSection).toBeVisible();
+    await expect(purposeSection.locator('.purpose__monument-title')).toContainText(
+      'WHAT IS HEAV3NS',
+    );
+    await expect(purposeSection.locator('.purpose__manifesto-lead')).toContainText(
+      'HEAV3NS is an experimental media lab founded in Utah’s high desert basin',
+    );
+
+    // 3. Substrate Marquee Band
+    const marquee = page.locator('.purpose__marquee-band');
+    await expect(marquee).toBeVisible();
+    await expect(marquee).toContainText('UTAH HIGH DESERT');
+    await expect(marquee).toContainText('MAJO v2.0 RESIDENCY');
+
+    // 4. Verified Field Dispatches & Quotes
+    const quotesNav = page.locator('.quotes-nav-tab');
+    await expect(quotesNav).toHaveCount(4);
+    await expect(page.locator('.quotes-text')).toBeVisible();
+
+    // Switch quote tab
+    await quotesNav.nth(1).click();
+    await expect(page.locator('.quotes-location')).toContainText('Working Paper WP-001');
+
+    // 5. Four Operating Disciplines (Bento Grid)
+    const disciplineCards = page.locator('.discipline-card');
+    await expect(disciplineCards).toHaveCount(4);
+    await expect(disciplineCards.nth(0)).toContainText('Augmented Creative Intelligence');
+    await expect(disciplineCards.nth(1)).toContainText('Open Systems & Autonomous Code');
+    await expect(disciplineCards.nth(2)).toContainText('Hard Tech & Physical Artifacts');
+    await expect(disciplineCards.nth(3)).toContainText('Speculative Media & Cinematics');
+
+    // 6. The Laboratory Collective
+    const residentCards = purposeSection.locator('.resident-card');
+    await expect(residentCards).toHaveCount(5);
+    await expect(purposeSection.locator('.resident-card--synthetic').first()).toContainText(
+      'MAJO v2.0',
+    );
+    await expect(purposeSection.locator('.resident-card--human').first()).toContainText(
+      'OPERATOR 01',
+    );
+
+    // Test Collective Filter Tabs scoped to purpose section
+    const filterBtns = purposeSection.locator('.filter-btn');
+    await expect(filterBtns).toHaveCount(4);
+    await purposeSection.getByRole('button', { name: 'SYNTHETIC', exact: true }).click();
+    await expect(purposeSection.locator('.resident-card')).toHaveCount(2); // MAJO v2.0 and Cognitive Agent Swarms
+    await purposeSection.getByRole('button', { name: 'ALL RESIDENTS' }).click();
+    await expect(purposeSection.locator('.resident-card')).toHaveCount(5);
+
+    // 7. Proof & Survival Matrix
+    const matrixStats = page.locator('.matrix-stat-card');
+    await expect(matrixStats).toHaveCount(5);
+    await expect(matrixStats.nth(0)).toContainText('OPEN WORKING PAPERS');
+    await expect(matrixStats.nth(1)).toContainText('PHYSICAL RELIC BATCHES');
+
+    // 8. Self-Activation Encounter Stage
+    const encounterBox = page.locator('.encounter-box');
+    await expect(encounterBox).toBeVisible();
+    await expect(encounterBox).toContainText('DO NOT WAIT FOR PERMISSION');
+    await expect(page.getByRole('link', { name: 'SELF-ACTIVATION FIELD GUIDE →' })).toBeVisible();
+  });
+
   test('home page renders permanent sticky Sound Chip audio dock with 3 zones on desktop', async ({
     page,
   }) => {
@@ -860,7 +948,7 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     // Filter by 'amendment'
     await searchInput.fill('amendment');
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 4 OF 41 NODES',
+      'SHOWING 4 OF 42 NODES',
     );
 
     // Matching highlights should appear
@@ -872,21 +960,21 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await expect(clearBtn).toBeVisible();
     await clearBtn.click();
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 41 OF 41 NODES',
+      'SHOWING 42 OF 42 NODES',
     );
 
     // Filter by category quick chip
     const softwareChip = footer.getByRole('button', { name: /SOFTWARE & SUBSTRATE/ });
     await softwareChip.click();
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 7 OF 41 NODES',
+      'SHOWING 7 OF 42 NODES',
     );
 
     // Reset to All Layers
     const allChip = footer.getByRole('button', { name: /ALL LAYERS/ });
     await allChip.click();
     await expect(footer.locator('.site-footer__match-count')).toContainText(
-      'SHOWING 41 OF 41 NODES',
+      'SHOWING 42 OF 42 NODES',
     );
   });
 

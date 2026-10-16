@@ -6,12 +6,14 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import './chiptune.css';
 import './home.css';
+import './purpose.css';
 import { nextGateState, sceneFromHash, type GateState } from '../src/core/experience-state';
 import { SCENES, getScene, type SceneId } from '../src/domain/scenes';
 import { sound } from '../src/core/audio';
 import { MotionControl, MotionSystem, useMotionSystem } from '../src/components/motion/MotionSystem';
 
 import { Comp01Return } from '../src/components/compositions/Comp01Return';
+import { CompLabPurpose } from '../src/components/compositions/CompLabPurpose';
 import { Comp02Joyzoning } from '../src/components/compositions/Comp02Joyzoning';
 import { Comp04ACI } from '../src/components/compositions/Comp04ACI';
 import { Comp05Control } from '../src/components/compositions/Comp05Control';
@@ -230,14 +232,14 @@ function HomeExperience() {
           }}
           aria-label="Jump to complete site directory and sitemap"
         >
-          <span className="scene-index__num">10</span>
+          <span className="scene-index__num">11</span>
           <b className="scene-index__label">DIRECTORY</b>
         </button>
       </nav>
 
       {/* A compact mobile chapter selector and desktop position readout. */}
       <div className="home-position">
-        <span className="home-position__number" aria-hidden="true">{String(SCENES.findIndex(scene => scene.id === activeScene) + 1).padStart(2, '0')} / 09</span>
+        <span className="home-position__number" aria-hidden="true">{String(SCENES.findIndex(scene => scene.id === activeScene) + 1).padStart(2, '0')} / {String(SCENES.length).padStart(2, '0')}</span>
         <select aria-label="Jump to a composition" value={activeScene} onChange={event => {
           if (event.target.value === 'site-footer') {
             sound.playClick(1150, 0.02);
@@ -249,13 +251,14 @@ function HomeExperience() {
           }
         }}>
           {SCENES.map(scene => <option value={scene.id} key={scene.id}>{scene.label}</option>)}
-          <option value="site-footer">10 · Complete Site Directory & Sitemap</option>
+          <option value="site-footer">11 · Complete Site Directory & Sitemap</option>
         </select>
         <span className="home-position__signal" aria-hidden="true">{currentSceneMeta.signal}</span>
       </div>
  
       {/* CONTINUOUS COMPOSITION SURFACE */}
-      <Comp01Return onProceed={() => goTo('joyzoning')} />
+      <Comp01Return onProceed={() => goTo('joyzoning')} onExplorePurpose={() => goTo('purpose')} />
+      <CompLabPurpose />
       <Comp02Joyzoning />
       <Comp04ACI />
       <Comp05Control />
