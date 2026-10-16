@@ -1,14 +1,21 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import { useLatestRelease } from './useLatestRelease';
 
 interface CodeChecksumVerifierProps {
   expectedChecksum?: string;
+  expectedZipChecksum?: string;
 }
 
 export function CodeChecksumVerifier({
-  expectedChecksum = '75eee63a9e309a5cb325a38c2c7bcdf21eb33ac3923751b2ab0db46a0650d7c7',
+  expectedChecksum,
+  expectedZipChecksum,
 }: CodeChecksumVerifierProps) {
+  const release = useLatestRelease();
+  const targetDmgChecksum = expectedChecksum || release.dmg.sha256;
+  const targetZipChecksum = expectedZipChecksum || release.zip.sha256;
+
   const [manualInput, setManualInput] = useState('');
   const [computing, setComputing] = useState(false);
   const [computedHash, setComputedHash] = useState<string | null>(null);
@@ -62,8 +69,16 @@ export function CodeChecksumVerifier({
 
   // Check manual input comparison
   const trimmedInput = manualInput.trim().toLowerCase();
-  const manualMatches = trimmedInput ? trimmedInput === expectedChecksum.toLowerCase() : null;
-  const fileMatches = computedHash ? computedHash.toLowerCase() === expectedChecksum.toLowerCase() : null;
+  const isZip = fileName ? fileName.endsWith('.zip') : false;
+  const activeExpected = isZip ? targetZipChecksum : targetDmgChecksum;
+  const manualMatches = trimmedInput
+    ? trimmedInput === targetDmgChecksum.toLowerCase() || trimmedInput === targetZipChecksum.toLowerCase()
+    : null;
+  const fileMatches = computedHash
+    ? computedHash.toLowerCase() === activeExpected.toLowerCase() ||
+      computedHash.toLowerCase() === targetDmgChecksum.toLowerCase() ||
+      computedHash.toLowerCase() === targetZipChecksum.toLowerCase()
+    : null;
 
   return (
     <div className="checksum-verifier">

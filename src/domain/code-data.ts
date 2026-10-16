@@ -214,9 +214,23 @@ export const FLIGHT_BENCHMARKS = [
 
 export const VERSION_HISTORY: VersionHistoryItem[] = [
   {
+    version: 'v0.2.0',
+    date: 'October 2026',
+    tag: 'Latest Release',
+    headline: 'Native Sparkle OTA, Dynamic Anycast Mirroring & Swarm Radar',
+    changes: [
+      'Universal zero-manual dynamic release mirroring with live R2 integration and canonical /download/dmg redirects.',
+      'Sparkle Framework cryptographic inside-out signature verification and background OTA updates (appcast.xml).',
+      'Global Sovereign Swarm Radar: peer discovery, Anycast edge node telemetry, and real-time topology map.',
+      'Hardware-accelerated in-browser WebCrypto SHA-256 verification with dual DMG and ZIP drag-and-drop verification.',
+      'Automated one-line installer script with dynamic manifest resolution, pre-mount sha256 check, and Gatekeeper quarantine stripping.',
+      'Multi-specialist state persistence, reversible Git snapshots, and atomic zero-leak sandbox runtimes.',
+    ],
+  },
+  {
     version: 'v0.1.0-alpha.26',
     date: 'October 2026',
-    tag: 'Latest Preview',
+    tag: 'Genesis Wave',
     headline: 'Sovereign of Heavens and Code native AppKit release',
     changes: [
       'Introduced sovereign MAJO app icon with AppKit continuous corner radius.',

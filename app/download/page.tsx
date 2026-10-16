@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { usePlatformDetection } from '../../src/components/code/usePlatformDetection';
+import { useLatestRelease } from '../../src/components/code/useLatestRelease';
 import { CodeToast, type ToastMessage } from '../../src/components/code/CodeToast';
 import { CodeChecksumVerifier } from '../../src/components/code/CodeChecksumVerifier';
 import { CodeTelemetryModal } from '../../src/components/code/CodeTelemetryModal';
@@ -14,13 +15,14 @@ import { CodeSwarmRadar } from '../../src/components/code/CodeSwarmRadar';
 type DownloadTab = 'direct' | 'terminal' | 'gatekeeper' | 'verify' | 'swarm';
 
 export default function DownloadPage() {
-  const directDmgUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg';
-  const directZipUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-v0.1.0-macOS-arm64.zip';
+  const release = useLatestRelease();
+  const directDmgUrl = release.dmg.url;
+  const directZipUrl = release.zip.url;
   const gumroadUrl = 'https://goldeneggie.gumroad.com/l/hkipiu';
-  const terminalCommand = 'curl -fsSL https://heav3ns.com/install.sh | bash';
-  const dmgChecksum = '75eee63a9e309a5cb325a38c2c7bcdf21eb33ac3923751b2ab0db46a0650d7c7';
+  const terminalCommand = release.oneLineCommand;
+  const dmgChecksum = release.dmg.sha256;
   const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
-  const verifyCommand = `echo "${dmgChecksum}  $HOME/Downloads/HEAV3NS-CODE-latest.dmg" | shasum -a 256 --check`;
+  const verifyCommand = release.verifyCommand;
 
   const platform = usePlatformDetection();
   const [activeTab, setActiveTab] = useState<DownloadTab>('direct');
@@ -364,7 +366,7 @@ export default function DownloadPage() {
                     <span>Download Apple Silicon DMG</span>
                   </div>
                   <small style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', opacity: 0.9, fontWeight: 500 }}>
-                    HEAV3NS-CODE-latest.dmg • ~73 MB
+                    {release.dmg.filename} • ~{release.dmg.sizeFormatted}B
                   </small>
                 </a>
 
@@ -389,7 +391,7 @@ export default function DownloadPage() {
                     <span>Download Standalone ZIP</span>
                   </div>
                   <small style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', color: 'var(--silver, #bbb)', fontWeight: 500 }}>
-                    HEAV3NS-CODE-v0.1.0-macOS-arm64.zip • ~53 MB
+                    {release.zip.filename} • ~{release.zip.sizeFormatted}B
                   </small>
                 </a>
               </div>
@@ -560,7 +562,10 @@ export default function DownloadPage() {
                 Verify the cryptographic authenticity of your downloaded file locally in your browser using the WebCrypto API. Zero bytes are uploaded to any server.
               </p>
 
-              <CodeChecksumVerifier expectedChecksum={dmgChecksum} />
+              <CodeChecksumVerifier
+                expectedChecksum={dmgChecksum}
+                expectedZipChecksum={release.zip.sha256}
+              />
 
               <div style={{ marginTop: '1rem', background: 'rgba(0, 0, 0, 0.4)', borderRadius: '8px', padding: '1rem', border: '1px solid rgba(244, 243, 236, 0.08)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>

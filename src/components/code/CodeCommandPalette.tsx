@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useMemo } from 'react';
+import { useLatestRelease } from './useLatestRelease';
 
 export interface CommandItem {
   id: string;
@@ -33,6 +34,7 @@ export function CodeCommandPalette({
   onCopyTerminal,
   onDownloadDmg,
 }: CodeCommandPaletteProps) {
+  const release = useLatestRelease();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -42,8 +44,8 @@ export function CodeCommandPalette({
       {
         id: 'download-dmg',
         category: 'Actions',
-        label: 'Download Apple Silicon DMG',
-        description: 'Universal M1–M4 precompiled release package (~73 MB)',
+        label: `Download Apple Silicon DMG (${release.versionTag})`,
+        description: `Universal M1–M4 precompiled release package (~${release.dmg.sizeFormatted}B)`,
         icon: '💿',
         shortcut: 'D',
         action: () => {
@@ -183,7 +185,7 @@ export function CodeCommandPalette({
       {
         id: 'nav-changelog',
         category: 'Navigation',
-        label: "Jump to What's New in v0.1.0",
+        label: `Jump to What's New in ${release.versionTag}`,
         description: 'Release history, inside-out signing, and dyld hardening',
         icon: '📜',
         action: () => {

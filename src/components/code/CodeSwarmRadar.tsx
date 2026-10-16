@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import type { ActivityEvent } from './CodeActivityTicker';
+import { useLatestRelease } from './useLatestRelease';
 
 export interface EdgeCluster {
   id: string;
@@ -136,6 +137,7 @@ export function CodeSwarmRadar({
   isCinematic = true,
   onSelectEvent,
 }: CodeSwarmRadarProps) {
+  const release = useLatestRelease();
   const [viewMode, setViewMode] = useState<'topology' | 'adoption'>('topology');
   const [activeFilter, setActiveFilter] = useState<'all' | 'installs' | 'verifications' | 'heartbeats'>('all');
   const [selectedCluster, setSelectedCluster] = useState<EdgeCluster | null>(EDGE_CLUSTERS[0]);
@@ -186,7 +188,7 @@ export function CodeSwarmRadar({
         body: JSON.stringify({
           source: 'browser_radar',
           arch: 'web',
-          version: '0.1.0',
+          version: release.version,
         }),
       });
 

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useLatestRelease } from './useLatestRelease';
 
 interface CodeGenesisPassProps {
   totalInstalls: number;
@@ -19,6 +20,7 @@ export function CodeGenesisPass({
   onOpenTelemetry,
   onOpenRoadmap,
 }: CodeGenesisPassProps) {
+  const release = useLatestRelease();
   const [copiedShare, setCopiedShare] = useState(false);
   const seatNumber = (totalInstalls || 1420) + 1;
   const targetTotal = 2500;
@@ -159,7 +161,7 @@ export function CodeGenesisPass({
         <div className="genesis-pass-barcode-strip">
           <span className="barcode-bars">||| | |||| | ||| || ||||| ||| | || |||| ||| | |||| |||</span>
           <span className="barcode-hash">
-            NODE-SIG: 75eee63a9e309a5cb325a38c2c7bcdf21eb33ac3923751b2ab0db46a0650d7c7
+            NODE-SIG: {release.dmg.sha256}
           </span>
           <span className="barcode-badge">ANYCAST VERIFIED</span>
         </div>

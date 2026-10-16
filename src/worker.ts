@@ -39,6 +39,7 @@ export interface Env {
     get: (key: string) => Promise<{
       body: ReadableStream;
       size: number;
+      text?: () => Promise<string>;
       httpMetadata?: { contentType?: string };
     } | null>;
   };
@@ -343,6 +344,74 @@ Under our HEAV3NS Sovereign Canon:
 Operating in [${contextMode.toUpperCase()}] mode. What artifact or idea are we bringing into the world today?`;
 }
 
+async function getLatestReleaseManifest(env: Env): Promise<Record<string, unknown>> {
+  // 1. Try reading directly from Cloudflare R2 bucket binding
+  if (env.RELEASES_BUCKET) {
+    try {
+      const obj = await env.RELEASES_BUCKET.get('latest.json');
+      if (obj) {
+        let text = '';
+        if (typeof obj.text === 'function') {
+          text = await obj.text();
+        } else if (obj.body) {
+          text = await new Response(obj.body).text();
+        }
+        if (text) {
+          const parsed = JSON.parse(text);
+          if (parsed && typeof parsed === 'object') {
+            return parsed;
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('R2 read failed, falling back to CDN mirror:', err);
+    }
+  }
+
+  // 2. Redundant fallback to public releases CDN
+  try {
+    const cdnRes = await fetch('https://releases.heav3ns.com/latest.json', {
+      headers: { Accept: 'application/json' },
+    });
+    if (cdnRes.ok) {
+      const data = await cdnRes.json();
+      if (data && typeof data === 'object') {
+        return data as Record<string, unknown>;
+      }
+    }
+  } catch (cdnErr) {
+    console.warn('Public CDN fetch failed, falling back to baseline:', cdnErr);
+  }
+
+  // 3. Deterministic baseline fallback
+  return {
+    version: '0.2.0',
+    buildNumber: 2,
+    releasedAt: '2026-10-16T18:35:47Z',
+    architecture: 'Apple Silicon (arm64)',
+    minSystemVersion: '14.0',
+    dmg: {
+      filename: 'HEAV3NS-CODE-v0.2.0-macOS-arm64.dmg',
+      url: 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg',
+      versionedUrl: 'https://releases.heav3ns.com/HEAV3NS-CODE-v0.2.0-macOS-arm64.dmg',
+      sha256: 'ce8f6523249aa1b253281b3d351f2aebee4af63c7c25d4be65871d122808cde1',
+      sizeBytes: 76381227,
+      sizeFormatted: '73M',
+    },
+    zip: {
+      filename: 'HEAV3NS-CODE-v0.2.0-macOS-arm64.zip',
+      url: 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.zip',
+      versionedUrl: 'https://releases.heav3ns.com/HEAV3NS-CODE-v0.2.0-macOS-arm64.zip',
+      sha256: '09e2ba4bf401d2766aa49a1737a5eeaa2c45f0fae3d141de7e6d716418d89bba',
+      sizeBytes: 55748636,
+      sizeFormatted: '54M',
+    },
+    oneLineCommand: 'curl -fsSL https://heav3ns.com/install.sh | bash',
+    verifyCommand:
+      'echo "ce8f6523249aa1b253281b3d351f2aebee4af63c7c25d4be65871d122808cde1  $HOME/Downloads/HEAV3NS-CODE-latest.dmg" | shasum -a 256 --check',
+  };
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -350,6 +419,55 @@ export default {
     // Handle CORS preflight
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: CORS_HEADERS });
+    }
+
+    // 0a. Dynamic Release Manifest Endpoint: Returns live version, hashes, & URLs directly from R2
+    if (url.pathname === '/api/releases/latest' || url.pathname === '/releases/latest.json') {
+      const manifest = await getLatestReleaseManifest(env);
+      return new Response(JSON.stringify(manifest), {
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
+          ...CORS_HEADERS,
+        },
+      });
+    }
+
+    // 0b. Canonical DMG Direct Download Mirror: Always points to latest macOS DMG
+    if (
+      url.pathname === '/download/dmg' ||
+      url.pathname === '/download/latest' ||
+      url.pathname === '/download/mac-arm64' ||
+      url.pathname === '/releases/latest.dmg' ||
+      (url.pathname === '/download' &&
+        (url.searchParams.get('direct') === '1' || url.searchParams.get('format') === 'dmg'))
+    ) {
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg',
+          'Content-Disposition': 'attachment; filename="HEAV3NS-CODE-latest.dmg"',
+          'Cache-Control': 'public, max-age=60, s-maxage=300',
+          ...CORS_HEADERS,
+        },
+      });
+    }
+
+    // 0c. Canonical ZIP Direct Download Mirror: Always points to latest macOS standalone ZIP
+    if (
+      url.pathname === '/download/zip' ||
+      url.pathname === '/releases/latest.zip' ||
+      (url.pathname === '/download' && url.searchParams.get('format') === 'zip')
+    ) {
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.zip',
+          'Content-Disposition': 'attachment; filename="HEAV3NS-CODE-latest.zip"',
+          'Cache-Control': 'public, max-age=60, s-maxage=300',
+          ...CORS_HEADERS,
+        },
+      });
     }
 
     // Fast lightweight edge ping for latency radar
@@ -417,7 +535,9 @@ export default {
           }
         }
 
-        // Milestone Computations
+        // Milestone Computations & Dynamic Release Metadata
+        const manifest = await getLatestReleaseManifest(env);
+        const latestVersion = (manifest.version as string) || '0.2.0';
         const waveProgress = Math.min(100, Math.round(((totalInstalls - 1000) / (TARGET_MILESTONE_TOTAL - 1000)) * 100));
         const overallProgress = Math.min(100, Math.round((totalInstalls / TARGET_MILESTONE_TOTAL) * 100));
         const genesisRemaining = Math.max(0, TARGET_MILESTONE_TOTAL - totalInstalls);
@@ -429,7 +549,8 @@ export default {
             totalInstalls,
             installerRuns: scriptRuns,
             platform: 'macOS (arm64 & x86_64)',
-            latestVersion: '0.1.0',
+            latestVersion,
+            latestRelease: manifest,
             windowDays: 30,
             genesisRemaining,
             activeCountries: 42,
@@ -439,7 +560,7 @@ export default {
               targetTotal: TARGET_MILESTONE_TOTAL,
               progressPercent: overallProgress,
               waveProgressPercent: waveProgress,
-              nextUnlock: 'v0.2.0 Multi-Pod Fleet Sync & Homebrew Tap Formula',
+              nextUnlock: latestVersion === '0.2.0' ? 'v0.3.0 Multi-Pod Fleet Sync & Homebrew Tap' : 'v0.2.0 Multi-Pod Fleet Sync & Homebrew Tap',
               previousUnlock: 'Genesis Flight Runtime & Hardened Gatekeeper Clearance',
               tiers: [
                 { tier: 1, name: 'Genesis Wave', target: 1000, status: 'unlocked', date: '2026-09-18' },
@@ -471,7 +592,7 @@ export default {
     if (url.pathname === '/api/heartbeat' || url.pathname === '/api/telemetry/heartbeat') {
       try {
         let clientId = url.searchParams.get('id') || request.headers.get('X-Client-ID');
-        let version = url.searchParams.get('v') || request.headers.get('X-App-Version') || '0.1.0';
+        let version = url.searchParams.get('v') || request.headers.get('X-App-Version') || '0.2.0';
         let arch = url.searchParams.get('arch') || 'arm64';
         let source = url.searchParams.get('source') || request.headers.get('X-Source') || 'app';
         let action = url.searchParams.get('action') || request.headers.get('X-Action') || '';

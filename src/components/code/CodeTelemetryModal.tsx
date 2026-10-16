@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { useLatestRelease } from './useLatestRelease';
 
 interface TelemetryStats {
   activeInstallations: number;
@@ -27,12 +28,13 @@ export function CodeTelemetryModal({
   onClose,
   initialStats,
 }: CodeTelemetryModalProps) {
+  const release = useLatestRelease();
   const [stats, setStats] = useState<TelemetryStats>({
     activeInstallations: initialStats?.activeInstallations ?? 89,
     totalInstalls: initialStats?.totalInstalls ?? 1420,
     installerRuns: initialStats?.installerRuns ?? 341,
     platform: 'macOS (arm64 & x86_64)',
-    latestVersion: '0.1.0',
+    latestVersion: release.version,
     windowDays: 30,
     updatedAt: new Date().toISOString(),
   });

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { CodeChecksumVerifier } from './CodeChecksumVerifier';
+import { useLatestRelease } from './useLatestRelease';
 
 export type TabKey = 'direct' | 'terminal' | 'gatekeeper' | 'verify' | 'gumroad' | 'github';
 
@@ -32,18 +33,19 @@ export function CodeInstallModal({
   onClose,
   initialTab = 'direct',
 }: CodeInstallModalProps) {
+  const release = useLatestRelease();
   const [activeTab, setActiveTab] = useState<TabKey>(initialTab);
   const [gatekeeperStrategy, setGatekeeperStrategy] = useState<'terminal' | 'finder' | 'settings'>('terminal');
   const [copiedText, setCopiedText] = useState<string | null>(null);
 
-  const directDmgUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg';
-  const directZipUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-v0.1.0-macOS-arm64.zip';
+  const directDmgUrl = release.dmg.url;
+  const directZipUrl = release.zip.url;
   const gumroadUrl = 'https://goldeneggie.gumroad.com/l/hkipiu';
   const githubRepoUrl = 'https://github.com/CardSorting/HEAV3NS-CODE';
-  const terminalCommand = 'curl -fsSL https://heav3ns.com/install.sh | bash';
-  const dmgChecksum = '75eee63a9e309a5cb325a38c2c7bcdf21eb33ac3923751b2ab0db46a0650d7c7';
+  const terminalCommand = release.oneLineCommand;
+  const dmgChecksum = release.dmg.sha256;
   const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
-  const oneLineVerifyCommand = `echo "${dmgChecksum}  $HOME/Downloads/HEAV3NS-CODE-latest.dmg" | shasum -a 256 --check`;
+  const oneLineVerifyCommand = release.verifyCommand;
 
   const copyToClipboard = useCallback((text: string) => {
     navigator.clipboard.writeText(text);
@@ -173,7 +175,7 @@ export function CodeInstallModal({
                     <span>Download Apple Silicon DMG</span>
                   </div>
                   <small style={{ fontSize: '0.75rem', opacity: 0.85, fontWeight: 500, fontFamily: 'var(--mono)' }}>
-                    HEAV3NS-CODE-latest.dmg • ~73 MB
+                    {release.dmg.filename} • ~{release.dmg.sizeFormatted}B
                   </small>
                 </a>
 
@@ -199,7 +201,7 @@ export function CodeInstallModal({
                     <span>Download Standalone ZIP</span>
                   </div>
                   <small style={{ fontSize: '0.75rem', color: 'var(--silver)', fontWeight: 500, fontFamily: 'var(--mono)' }}>
-                    HEAV3NS-CODE-v0.1.0-macOS-arm64.zip • ~53 MB
+                    {release.zip.filename} • ~{release.zip.sizeFormatted}B
                   </small>
                 </a>
               </div>
@@ -414,7 +416,7 @@ export function CodeInstallModal({
                 </button>
               </div>
               <ol className="store-install-steps" style={{ marginTop: '0.75rem' }}>
-                <li>Get the download package on Gumroad and open <code>HEAV3NS-CODE-v0.1.0-macOS-arm64.dmg</code>.</li>
+                <li>Get the download package on Gumroad and open <code>{release.dmg.filename}</code>.</li>
                 <li>Drag <strong>HEAV3NS-CODE.app</strong> into your <strong>/Applications</strong> folder.</li>
                 <li>Launch the app, configure your Claude DirectSDK or OpenAI key, and start flying.</li>
               </ol>

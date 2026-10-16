@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useLatestRelease } from './useLatestRelease';
 
 interface CodeMilestoneModalProps {
   isOpen: boolean;
@@ -15,6 +16,7 @@ export function CodeMilestoneModal({
   totalInstalls,
   genesisRemaining,
 }: CodeMilestoneModalProps) {
+  const release = useLatestRelease();
   const [copiedInvite, setCopiedInvite] = useState(false);
 
   useEffect(() => {
@@ -180,7 +182,7 @@ export function CodeMilestoneModal({
         <div className="store-modal-footer">
           <div className="store-modal-reqs">
             <span className="req-item"><strong>Distribution:</strong> Cloudflare Edge Anycast</span>
-            <span className="req-item"><strong>Release:</strong> v0.1.0 Sovereign Preview</span>
+            <span className="req-item"><strong>Release:</strong> {release.versionTag} Sovereign Release</span>
           </div>
           <button type="button" className="store-modal-done-btn" onClick={onClose}>
             Done [Esc]

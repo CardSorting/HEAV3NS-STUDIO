@@ -1,27 +1,14 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useMemo } from 'react';
 import Image from 'next/image';
+import { useLatestRelease } from './useLatestRelease';
 
 interface NavSection {
   id: string;
   label: string;
   badge?: string;
 }
-
-const SECTIONS: NavSection[] = [
-  { id: 'overview', label: 'OVERVIEW' },
-  { id: 'milestones', label: 'MILESTONES', badge: '57%' },
-  { id: 'swarm-radar', label: 'SWARM RADAR', badge: 'LIVE' },
-  { id: 'showcase', label: 'INTERFACE' },
-  { id: 'changelog', label: "WHAT'S NEW", badge: 'v0.1.0' },
-  { id: 'specialists', label: 'SPECIALISTS' },
-  { id: 'architecture', label: 'ARCHITECTURE' },
-  { id: 'repository', label: 'OPEN SOURCE', badge: 'GITHUB' },
-  { id: 'specs', label: 'SPECS & PRIVACY' },
-  { id: 'benchmarks', label: 'BENCHMARKS' },
-  { id: 'flight-deck', label: 'FLIGHT DECK', badge: 'MANIFEST' },
-];
 
 interface CodeSubNavProps {
   activeSection: string;
@@ -46,9 +33,27 @@ export function CodeSubNav({
   progressPercent = 57,
   platformLabel = 'Apple Silicon',
 }: CodeSubNavProps) {
+  const release = useLatestRelease();
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const pillsRef = useRef<HTMLDivElement>(null);
+
+  const sections: NavSection[] = useMemo(
+    () => [
+      { id: 'overview', label: 'OVERVIEW' },
+      { id: 'milestones', label: 'MILESTONES', badge: `${progressPercent}%` },
+      { id: 'swarm-radar', label: 'SWARM RADAR', badge: 'LIVE' },
+      { id: 'showcase', label: 'INTERFACE' },
+      { id: 'changelog', label: "WHAT'S NEW", badge: release.versionTag },
+      { id: 'specialists', label: 'SPECIALISTS' },
+      { id: 'architecture', label: 'ARCHITECTURE' },
+      { id: 'repository', label: 'OPEN SOURCE', badge: 'GITHUB' },
+      { id: 'specs', label: 'SPECS & PRIVACY' },
+      { id: 'benchmarks', label: 'BENCHMARKS' },
+      { id: 'flight-deck', label: 'FLIGHT DECK', badge: 'MANIFEST' },
+    ],
+    [release.versionTag, progressPercent]
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -98,7 +103,7 @@ export function CodeSubNav({
             />
             <span className="store-subnav__brand-title">HEAV3NS-CODE</span>
           </button>
-          <span className="store-subnav__version-tag">v0.1.0</span>
+          <span className="store-subnav__version-tag">{release.versionTag}</span>
 
           {onOpenTelemetry && (
             <button
@@ -127,7 +132,7 @@ export function CodeSubNav({
 
         {/* Segmented Anchor Links */}
         <div className="store-subnav__pills" role="tablist" ref={pillsRef}>
-          {SECTIONS.map((sec) => {
+          {sections.map((sec) => {
             const isActive = activeSection === sec.id;
             return (
               <button
@@ -174,7 +179,7 @@ export function CodeSubNav({
           </a>
 
           <a
-            href="https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg"
+            href={release.dmg.url}
             className="store-subnav__download-btn"
             aria-label={`Download HEAV3NS-CODE DMG for ${platformLabel}`}
           >

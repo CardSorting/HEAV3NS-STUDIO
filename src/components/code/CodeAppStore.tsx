@@ -18,6 +18,7 @@ import { CodeSubNav } from './CodeSubNav';
 import { CodeFlightManifest } from './CodeFlightManifest';
 import { CodeToast, type ToastMessage } from './CodeToast';
 import { usePlatformDetection } from './usePlatformDetection';
+import { useLatestRelease } from './useLatestRelease';
 import {
   APP_SPECS,
   FLIGHT_BENCHMARKS,
@@ -25,6 +26,7 @@ import {
 } from '../../domain/code-data';
 
 export function CodeAppStore() {
+  const release = useLatestRelease();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalInitialTab, setModalInitialTab] = useState<TabKey>('direct');
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
@@ -128,8 +130,8 @@ export function CodeAppStore() {
     cli: 'gh repo clone CardSorting/HEAV3NS-CODE',
   };
 
-  const directDmgUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg';
-  const directZipUrl = 'https://releases.heav3ns.com/HEAV3NS-CODE-v0.1.0-macOS-arm64.zip';
+  const directDmgUrl = release.dmg.url;
+  const directZipUrl = release.zip.url;
   const gumroadUrl = 'https://goldeneggie.gumroad.com/l/hkipiu';
   const terminalCommand = PROTOCOL_CONFIG[terminalProtocol].command;
   const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
@@ -163,7 +165,7 @@ export function CodeAppStore() {
     setToast({
       id: Date.now().toString(),
       icon: '⬇️',
-      message: `Initiating download: HEAV3NS-CODE-latest.dmg (${platform.architectureTag})`,
+      message: `Initiating download: ${release.dmg.filename} (${platform.architectureTag})`,
     });
     window.location.href = directDmgUrl;
   };
@@ -317,7 +319,7 @@ export function CodeAppStore() {
 
         <div className="masthead__status">
           <span className="status-dot status-dot--acid" />
-          <span className="status-label">MAC APP STORE NATIVE PREVIEW // v0.1.0</span>
+          <span className="status-label">MAC APP STORE NATIVE PREVIEW // {release.versionTag}</span>
         </div>
 
         <nav className="masthead__actions" aria-label="Main navigation">
@@ -488,7 +490,7 @@ export function CodeAppStore() {
                       <strong>🍏 Apple Silicon DMG</strong>
                       <div className="store-dropdown-item-meta">M1 / M2 / M3 / M4 • Recommended</div>
                     </div>
-                    <span className="store-dropdown-item-meta">~73 MB</span>
+                    <span className="store-dropdown-item-meta">~{release.dmg.sizeFormatted}B</span>
                   </a>
 
                   <a
@@ -500,7 +502,7 @@ export function CodeAppStore() {
                       setToast({
                         id: Date.now().toString(),
                         icon: '📦',
-                        message: 'Downloading standalone ZIP: HEAV3NS-CODE-v0.1.0-macOS-arm64.zip',
+                        message: `Downloading standalone ZIP: ${release.zip.filename}`,
                       });
                     }}
                   >
@@ -508,7 +510,7 @@ export function CodeAppStore() {
                       <strong>📦 Standalone ZIP</strong>
                       <div className="store-dropdown-item-meta">Direct extraction • Zero mount</div>
                     </div>
-                    <span className="store-dropdown-item-meta">~53 MB</span>
+                    <span className="store-dropdown-item-meta">~{release.zip.sizeFormatted}B</span>
                   </a>
 
                   <div className="store-dropdown-divider" />
