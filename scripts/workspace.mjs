@@ -26,7 +26,34 @@ if (command === 'doctor') {
   console.log(
     `Build cache: ${(await exists('.next')) ? 'present' : 'not built'}\nCommands: npm run check | npm run build | npm run test:e2e`,
   );
-  console.log('clean removes only .next and TypeScript cache; artifacts and source are preserved.');
+  console.log(
+    'clean-dev removes .next and TypeScript cache while preserving static exports; clean also removes out/.',
+  );
+} else if (command === 'clean-dev') {
+  if (await exists('.next/dev/lock')) {
+    try {
+      const lockData = JSON.parse(await readFile('.next/dev/lock', 'utf8'));
+      if (lockData?.pid) {
+        process.kill(lockData.pid, 0);
+        throw new Error(
+          `A Next dev server is actively running (PID ${lockData.pid}). Stop it before cleaning.`,
+        );
+      }
+    } catch (e) {
+      if (e.code !== 'ESRCH') throw e;
+    }
+  }
+  for (const name of ['.next', 'tsconfig.tsbuildinfo']) {
+    const target = path.join(root, name);
+    if (!(await exists(target))) continue;
+    if ((await lstat(target)).isSymbolicLink())
+      throw new Error(`Refusing to follow a cache symlink: ${name}`);
+    if (process.argv.includes('--dry-run')) console.log(`Would remove ${name}`);
+    else {
+      await rm(target, { recursive: true, force: true });
+      console.log(`Removed generated dev cache ${name}`);
+    }
+  }
 } else if (command === 'clean') {
   if (await exists('.next/dev/lock')) {
     try {
@@ -52,4 +79,4 @@ if (command === 'doctor') {
       console.log(`Removed generated cache ${name}`);
     }
   }
-} else throw new Error('Use doctor or clean [--dry-run].');
+} else throw new Error('Use doctor, clean-dev [--dry-run], or clean [--dry-run].');

@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "dev:clean": "node scripts/workspace.mjs clean && next dev --webpack",
+    "dev": "next dev --turbopack",
+    "dev:clean": "node scripts/workspace.mjs clean-dev && next dev --turbopack",
     "clean:ports": "node scripts/clear-ports.mjs 3000 3001 3002",
     "build": "next build --webpack",
     "start": "next start",

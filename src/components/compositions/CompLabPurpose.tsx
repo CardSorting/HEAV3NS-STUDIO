@@ -22,6 +22,7 @@ import { ArchivalBadge } from '../primitives/ArchivalBadge';
 import { Reticle } from '../primitives/Reticle';
 import { Sigil } from '../primitives/Sigil';
 import { sound } from '../../core/audio';
+import { LabNewsResearch } from './LabNewsResearch';
 
 // Verified Field Dispatches from observers, research fellows, and partner nodes
 interface FieldQuote {
@@ -207,6 +208,8 @@ export function CompLabPurpose() {
           </p>
         </div>
       </div>
+
+      <LabNewsResearch />
 
       {/* 2. Active Substrates & Network Nodes Marquee (inspired by MOM partner band) */}
       <div className="purpose__marquee-band" aria-label="Active substrates and ecosystem nodes">
