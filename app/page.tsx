@@ -121,6 +121,7 @@ function HomeExperience() {
         </div>
 
         <nav className="masthead__actions" aria-label="Main navigation">
+          <Link href="/code" className="masthead__nav-link" aria-label="HEAV3NS-CODE Studio">CODE STUDIO</Link>
           <Link
             href="/majo"
             className="masthead__nav-link masthead__nav-link--accent"
@@ -129,8 +130,6 @@ function HomeExperience() {
           >
             ✦ MAJO AI
           </Link>
-          <Link href="/code" className="masthead__nav-link">CODE</Link>
-          <Link href="/cinematics" className="masthead__nav-link">CINEMATICS</Link>
           <Link
             href="/research"
             className="masthead__nav-link masthead__nav-link--accent"
@@ -139,61 +138,43 @@ function HomeExperience() {
           >
             RESEARCH
           </Link>
-          <Link
-            href="/manifesto"
-            className="masthead__nav-link"
-            onClick={() => sound.playClick(1050, 0.02)}
-          >
-            MANIFESTO
-          </Link>
-          <Link
-            href="/amendments"
-            className="masthead__nav-link"
-            onClick={() => sound.playClick(1060, 0.02)}
-          >
-            AMENDMENTS
-          </Link>
-          <Link
-            href="/charter"
-            className="masthead__nav-link"
-            onClick={() => sound.playClick(1070, 0.02)}
-          >
-            CHARTER
-          </Link>
-          <Link
-            href="/self-activate"
-            className="masthead__nav-link masthead__nav-link--accent"
-            onClick={() => sound.playClick(1120, 0.02)}
-          >
-            SELF-ACTIVATE
-          </Link>
-          <Link
-            href="/about"
-            className="masthead__nav-link"
-            onClick={() => sound.playClick(1000, 0.02)}
-          >
-            <span className="home-origin-full">ORIGIN ∕∕ </span>UTAH
-          </Link>
-          <Link
-            href="/contact"
-            className="masthead__nav-link"
-            onClick={() => sound.playClick(1080, 0.02)}
-          >
-            CONTACT
-          </Link>
-          <a
-            href="#site-footer"
-            className="masthead__nav-link masthead__nav-link--accent"
-            onClick={(e) => {
-              e.preventDefault();
-              sound.playClick(1150, 0.02);
-              document.getElementById('site-footer')?.scrollIntoView({ behavior: 'smooth' });
-              const input = document.querySelector('.site-footer__search-input') as HTMLInputElement;
-              setTimeout(() => input?.focus(), 450);
+          <details
+            className="home-nav-more"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                event.currentTarget.open = false;
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector('summary')?.focus();
+              }
             }}
           >
-            DIRECTORY ↓
-          </a>
+            <summary className="masthead__nav-link" aria-label="More destinations">MORE <span aria-hidden="true">⌄</span></summary>
+            <nav className="home-nav-more__menu" aria-label="More destinations">
+              <Link href="/cinematics">CINEMATICS</Link>
+              <Link href="/manifesto" onClick={() => sound.playClick(1050, 0.02)}>MANIFESTO</Link>
+              <Link href="/amendments" onClick={() => sound.playClick(1060, 0.02)}>AMENDMENTS</Link>
+              <Link href="/charter" onClick={() => sound.playClick(1070, 0.02)}>CHARTER</Link>
+              <Link href="/self-activate" onClick={() => sound.playClick(1120, 0.02)}>SELF-ACTIVATE</Link>
+              <Link href="/about" onClick={() => sound.playClick(1000, 0.02)}>ORIGIN ∕∕ UTAH</Link>
+              <Link href="/contact" onClick={() => sound.playClick(1080, 0.02)}>CONTACT</Link>
+              <a
+                href="#site-footer"
+                onClick={(event) => {
+                  event.preventDefault();
+                  sound.playClick(1150, 0.02);
+                  document.getElementById('site-footer')?.scrollIntoView({ behavior: 'smooth' });
+                  const input = document.querySelector('.site-footer__search-input') as HTMLInputElement;
+                  setTimeout(() => input?.focus(), 450);
+                }}
+              >
+                DIRECTORY & SITEMAP ↓
+              </a>
+            </nav>
+          </details>
         </nav>
         <div className="home-masthead__controls">
           <MotionControl />

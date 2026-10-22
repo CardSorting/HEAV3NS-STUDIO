@@ -93,7 +93,7 @@ export function CodeMilestoneBanner({
         <div className="milestone-progress-bar" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
           <div
             className="milestone-progress-fill"
-            style={{ width: `${percent}%` }}
+            style={{ transform: `scaleX(${percent / 100})` }}
           />
           <div
             className="milestone-progress-pin"

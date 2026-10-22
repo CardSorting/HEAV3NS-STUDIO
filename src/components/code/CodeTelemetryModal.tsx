@@ -43,6 +43,12 @@ export function CodeTelemetryModal({
   const [copiedOptOut, setCopiedOptOut] = useState(false);
 
   const fetchLiveStats = useCallback(async (forceReconcile = false) => {
+    // The live metrics endpoint is provided by the Cloudflare Worker, not `next dev`.
+    if (process.env.NODE_ENV === 'development') {
+      setLatencyMs(null);
+      return;
+    }
+
     setIsRefreshing(true);
     const start = performance.now();
     try {

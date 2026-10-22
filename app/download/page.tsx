@@ -48,6 +48,9 @@ export default function DownloadPage() {
   });
 
   useEffect(() => {
+    // Live metrics come from the Cloudflare Worker, which is not part of `next dev`.
+    if (process.env.NODE_ENV === 'development') return;
+
     fetch('/api/stats')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -92,11 +95,6 @@ export default function DownloadPage() {
   }, [directDmgUrl]);
 
   useEffect(() => {
-    // Automatically trigger the direct DMG download after slight mount pause
-    const timer = setTimeout(() => {
-      triggerDownload();
-    }, 450);
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
 
@@ -126,18 +124,12 @@ export default function DownloadPage() {
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      clearTimeout(timer);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [terminalCommand, copyToClipboard, triggerDownload]);
 
   return (
     <div className="heav3ns-experience" style={{ minHeight: '100vh', background: 'var(--ink, #050705)', color: 'var(--bone, #f4f3ec)' }}>
-      {/* Fallback meta refresh for non-JS clients */}
-      <noscript>
-        <meta httpEquiv="refresh" content={`0; url=${directDmgUrl}`} />
-      </noscript>
-
       {/* Global Masthead */}
       <header className="masthead" role="banner" style={{ borderBottom: '1px solid var(--line-subtle, rgba(244, 243, 236, 0.08))', padding: '1.25rem 2rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -169,7 +161,7 @@ export default function DownloadPage() {
               }}
             />
             <span style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', letterSpacing: '0.1em', color: 'var(--acid, #cbff18)', fontWeight: 600 }}>
-              {downloadStarted ? 'DOWNLOAD INITIATED (CLOUDFLARE EDGE)' : 'PREPARING DIRECT DOWNLOAD...'}
+              {downloadStarted ? 'DOWNLOAD INITIATED (CLOUDFLARE EDGE)' : 'DOWNLOAD READY · CHOOSE AN INSTALL PATH'}
             </span>
           </div>
 

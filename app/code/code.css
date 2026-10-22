@@ -1200,51 +1200,106 @@
 
 /* Footer CTA */
 .store-footer-cta {
-  text-align: center;
-  padding: 64px 24px;
-  background: radial-gradient(circle at 50% 0%, rgba(203, 255, 24, 0.08) 0%, transparent 70%);
-  border-top: 1px solid var(--line-subtle);
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
+  gap: 28px 48px;
+  width: 100%;
+  min-height: 340px;
+  margin-top: 32px;
+  padding: clamp(32px, 5vw, 64px);
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid rgba(203, 255, 24, 0.25);
+  border-radius: 28px;
+  background: #10130f;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
 }
 
-.store-footer-cta__icon {
-  font-size: 36px;
+.store-footer-cta__art,
+.store-footer-cta::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.store-footer-cta__art {
+  inset: 0 0 0 20%;
+  opacity: 0.42;
+}
+
+.store-footer-cta__image {
+  object-fit: cover;
+  object-position: center 42%;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 100%);
+}
+
+.store-footer-cta::after {
+  content: '';
+  z-index: 0;
+  background: linear-gradient(90deg, #10130f 0%, rgba(16, 19, 15, 0.94) 34%, rgba(16, 19, 15, 0.62) 100%),
+    radial-gradient(ellipse at 78% 50%, rgba(203, 255, 24, 0.14), transparent 55%);
+}
+
+.store-footer-cta__content,
+.store-footer-cta__actions,
+.store-footer-cta__note {
+  position: relative;
+  z-index: 1;
+}
+
+.store-footer-cta__content {
+  max-width: 720px;
+}
+
+.store-footer-cta__eyebrow {
+  margin: 0 0 14px;
+  color: var(--acid);
+  font: 700 11px/1.4 var(--mono);
+  letter-spacing: 0.16em;
+}
+
+.store-footer-cta__note {
+  grid-column: 1 / -1;
+  margin: -8px 0 0;
+  color: var(--silver);
+  font: 11px/1.5 var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.store-footer-cta__note span {
+  padding: 0 6px;
   color: var(--acid);
 }
 
 .store-footer-cta__title {
   font-family: var(--display);
-  font-size: 40px;
+  font-size: clamp(34px, 4.2vw, 58px);
   font-weight: 800;
   margin: 0;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  max-width: 12ch;
 }
 
 .store-footer-cta__sub {
   font-size: 16px;
   color: var(--silver);
-  max-width: 540px;
-  margin: 0;
+  max-width: 52ch;
+  margin: 16px 0 0;
+  line-height: 1.6;
 }
 
 .store-footer-cta__actions {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 8px;
-}
-
-.store-mandate-quote {
-  font-family: var(--display);
-  font-size: 14px;
-  letter-spacing: 0.16em;
-  color: var(--ash);
-  margin-top: 24px;
-  text-transform: uppercase;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: min(100%, 310px);
 }
 
 /* Modal Overlay & Card */
@@ -1551,6 +1606,28 @@
   .store-btn-primary--lg, .store-btn-ghost {
     width: 100%;
     justify-content: center;
+  }
+  .store-footer-cta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    min-height: 0;
+    padding: 28px 22px;
+    border-radius: 22px;
+  }
+  .store-footer-cta__art {
+    inset: 0;
+    opacity: 0.3;
+  }
+  .store-footer-cta::after {
+    background: linear-gradient(90deg, rgba(16, 19, 15, 0.88), rgba(16, 19, 15, 0.66)),
+      linear-gradient(0deg, #10130f 0%, transparent 75%);
+  }
+  .store-footer-cta__title {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+  .store-footer-cta__note {
+    grid-column: auto;
+    margin: -8px 0 0;
   }
   .store-modal-reqs {
     display: none;
@@ -1890,6 +1967,7 @@
 }
 
 .store-subnav__pill {
+  text-decoration: none;
   background: transparent;
   border: none;
   color: var(--silver);
@@ -1917,6 +1995,16 @@
   color: var(--ink);
   font-weight: 700;
   box-shadow: 0 0 12px rgba(203, 255, 24, 0.4);
+}
+
+.store-subnav__pill:focus-visible,
+.store-subnav__brand-btn:focus-visible,
+.store-subnav__actions a:focus-visible,
+.store-subnav__actions button:focus-visible,
+.store-footer-cta a:focus-visible,
+.store-footer-cta button:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 3px;
 }
 
 .store-subnav__pill-badge {
@@ -2320,6 +2408,20 @@
   scroll-margin-top: 60px;
 }
 
+.code-appstore #overview,
+.code-appstore #milestones,
+.code-appstore #swarm-radar,
+.code-appstore #showcase,
+.code-appstore #changelog,
+.code-appstore #specialists,
+.code-appstore #architecture,
+.code-appstore #repository,
+.code-appstore #specs,
+.code-appstore #benchmarks,
+.code-appstore #flight-deck {
+  scroll-margin-top: 88px;
+}
+
 /* ==========================================================================
    GATEKEEPER TRANSPARENCY CARD (macOS 15 Sequoia Guidance)
    ========================================================================== */
@@ -2405,10 +2507,13 @@
   position: absolute;
   bottom: 0;
   left: 0;
+  width: 100%;
   height: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
   background: linear-gradient(90deg, var(--acid) 0%, rgba(0, 240, 255, 0.9) 100%);
   box-shadow: 0 0 8px var(--acid-glow);
-  transition: width 0.1s cubic-bezier(0.1, 0.9, 0.2, 1);
+  transition: transform 0.1s cubic-bezier(0.1, 0.9, 0.2, 1);
   z-index: 10;
 }
 
@@ -2617,7 +2722,7 @@
 .command-palette-item:hover,
 .command-palette-item.is-selected {
   background: rgba(203, 255, 24, 0.12);
-  border-left: 3px solid var(--acid);
+  box-shadow: inset 2px 0 var(--acid);
 }
 
 .command-palette-item__icon {
@@ -3238,11 +3343,14 @@
 }
 
 .milestone-progress-fill {
+  width: 100%;
   height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
   background: linear-gradient(90deg, rgba(0, 240, 255, 0.9) 0%, var(--acid) 100%);
   border-radius: 999px;
   box-shadow: 0 0 14px var(--acid-glow);
-  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .milestone-progress-pin {
@@ -5824,6 +5932,100 @@
 @media (max-width: 900px) {
   .store-keyboard-hud {
     display: none;
+  }
+}
+
+/* HEAV3NS-CODE page layout refinements */
+.code-appstore .store-hero-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+  align-items: start;
+  gap: 24px 32px;
+}
+
+.code-appstore .store-hero-card__main {
+  min-width: 0;
+}
+
+.code-appstore .store-hero-card__details {
+  min-width: 0;
+  flex: 1;
+}
+
+.code-appstore .store-app-title {
+  font-size: clamp(34px, 3.4vw, 44px);
+  overflow-wrap: anywhere;
+}
+
+.code-appstore .store-hero-card__actions {
+  width: 100%;
+  align-items: stretch;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.code-appstore .store-split-btn-group {
+  display: flex;
+  width: 100%;
+}
+
+.code-appstore .store-split-btn-primary {
+  flex: 1;
+}
+
+.code-appstore .store-hero-terminal {
+  grid-column: 1 / -1;
+  max-width: none;
+  margin-top: 0;
+}
+
+@media (max-width: 1024px) {
+  .code-appstore .store-hero-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .code-appstore .store-hero-card__actions {
+    grid-column: 1;
+    grid-row: auto;
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 768px) {
+  .code-appstore .store-hero-card__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .code-appstore .store-split-btn-group {
+    grid-column: 1 / -1;
+  }
+
+  .code-appstore .store-hero-card__actions > .store-btn-secondary {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .code-appstore .store-hero-terminal__box {
+    min-width: 0;
+  }
+
+  .code-appstore .store-hero-terminal__cmd {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-appstore .store-subnav,
+  .code-appstore .store-subnav__pill,
+  .code-appstore .store-subnav__progress,
+  .code-appstore .store-split-btn-group,
+  .code-appstore .store-hero-terminal__copy {
+    transition: none;
   }
 }
 

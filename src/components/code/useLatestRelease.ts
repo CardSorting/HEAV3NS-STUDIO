@@ -61,11 +61,66 @@ const DEFAULT_RELEASE: ReleaseManifest = {
 
 const CACHE_KEY = 'heav3ns_latest_release_v2';
 const CACHE_TTL_MS = 60 * 1000; // 1 minute in-session refresh
+const REQUEST_TIMEOUT_MS = 7000;
+
+let liveReleaseRequest: Promise<Record<string, unknown> | null> | null = null;
+let liveReleaseCache: { data: Record<string, unknown>; timestamp: number } | null = null;
+let releaseRetryAfter = 0;
+
+async function fetchReleaseData(url: string): Promise<Record<string, unknown> | null> {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: 'application/json' },
+      cache: 'no-cache',
+      signal: controller.signal,
+    });
+    if (!response.ok) return null;
+
+    const data: unknown = await response.json();
+    return data && typeof data === 'object' && !Array.isArray(data)
+      ? (data as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timeout);
+  }
+}
+
+function getLiveReleaseData(): Promise<Record<string, unknown> | null> {
+  if (liveReleaseCache && Date.now() - liveReleaseCache.timestamp < CACHE_TTL_MS) {
+    return Promise.resolve(liveReleaseCache.data);
+  }
+  if (Date.now() < releaseRetryAfter) return Promise.resolve(null);
+
+  if (!liveReleaseRequest) {
+    liveReleaseRequest = (async () => {
+      const edgeData = await fetchReleaseData('/api/releases/latest');
+      const data = edgeData || (await fetchReleaseData('https://releases.heav3ns.com/latest.json'));
+      if (data) {
+        liveReleaseCache = { data, timestamp: Date.now() };
+        releaseRetryAfter = 0;
+      } else {
+        // Avoid retrying a known outage every time another page component mounts.
+        releaseRetryAfter = Date.now() + CACHE_TTL_MS;
+      }
+      return data;
+    })().finally(() => {
+      liveReleaseRequest = null;
+    });
+  }
+
+  return liveReleaseRequest;
+}
 
 function parseManifestData(data: Record<string, unknown>): ReleaseManifest | null {
   if (!data || typeof data !== 'object') return null;
 
-  const version = (data.version as string) || DEFAULT_RELEASE.version;
+  if (typeof data.version !== 'string' || !data.version.trim()) return null;
+  const version = data.version;
   const versionTag = version.startsWith('v') ? version : `v${version}`;
   const buildNumber = typeof data.buildNumber === 'number' ? data.buildNumber : DEFAULT_RELEASE.buildNumber;
   const releasedAt = (data.releasedAt as string) || DEFAULT_RELEASE.releasedAt;
@@ -122,8 +177,8 @@ function parseManifestData(data: Record<string, unknown>): ReleaseManifest | nul
 /**
  * Universal Reactive Release Hook
  *
- * Automatically keeps all download mirrors, hashes, terminal one-liners,
- * and version badges up-to-date with live R2 releases without code redeployments.
+ * Keeps download mirrors, checksums, install commands, and version badges
+ * synchronized with live R2 releases. Concurrent consumers share one request.
  */
 export function useLatestRelease(): ReleaseManifest {
   const [release, setRelease] = useState<ReleaseManifest>(() => {
@@ -135,6 +190,9 @@ export function useLatestRelease(): ReleaseManifest {
           if (parsed && parsed.data && Date.now() - parsed.timestamp < CACHE_TTL_MS) {
             const manifest = parseManifestData(parsed.data);
             if (manifest) {
+              if (parsed.data && typeof parsed.data === 'object' && !Array.isArray(parsed.data)) {
+                liveReleaseCache = { data: parsed.data, timestamp: parsed.timestamp };
+              }
               return { ...manifest, isLiveUpdated: true, isLoading: false };
             }
           }
@@ -147,49 +205,28 @@ export function useLatestRelease(): ReleaseManifest {
   useEffect(() => {
     let isMounted = true;
 
+    // The live release API is provided by the Cloudflare Worker in production.
+    // `next dev` serves the static frontend without that Worker, so keep the
+    // bundled release baseline and avoid guaranteed 404s and failed CDN retries.
+    if (process.env.NODE_ENV === 'development') {
+      setRelease((prev) => ({ ...prev, isLoading: false }));
+      return () => {
+        isMounted = false;
+      };
+    }
+
     async function syncRelease() {
-      try {
-        // Query the edge API endpoint which reads directly from R2
-        const res = await fetch('/api/releases/latest', {
-          headers: { Accept: 'application/json' },
-          cache: 'no-cache',
-        });
+      const data = await getLiveReleaseData();
+      if (!isMounted) return;
 
-        if (!res.ok) {
-          // Fallback to direct public R2 mirror
-          const mirrorRes = await fetch('https://releases.heav3ns.com/latest.json', {
-            cache: 'no-cache',
-          });
-          if (mirrorRes.ok) {
-            const data = await mirrorRes.json();
-            if (isMounted) {
-              const manifest = parseManifestData(data);
-              if (manifest) {
-                setRelease(manifest);
-                try {
-                  sessionStorage.setItem(CACHE_KEY, JSON.stringify({ data, timestamp: Date.now() }));
-                } catch {}
-              }
-            }
-          }
-          return;
-        }
-
-        const data = await res.json();
-        if (isMounted && data && typeof data === 'object') {
-          const manifest = parseManifestData(data);
-          if (manifest) {
-            setRelease(manifest);
-            try {
-              sessionStorage.setItem(CACHE_KEY, JSON.stringify({ data, timestamp: Date.now() }));
-            } catch {}
-          }
-        }
-      } catch (err) {
-        console.warn('Unable to query live release manifest, using safe baseline:', err);
-        if (isMounted) {
-          setRelease((prev) => ({ ...prev, isLoading: false }));
-        }
+      const manifest = data ? parseManifestData(data) : null;
+      if (manifest) {
+        setRelease(manifest);
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ data, timestamp: Date.now() }));
+        } catch {}
+      } else {
+        setRelease((prev) => ({ ...prev, isLoading: false }));
       }
     }
 

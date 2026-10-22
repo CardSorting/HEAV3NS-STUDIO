@@ -56,6 +56,9 @@ export function CodeAppStore() {
   });
 
   useEffect(() => {
+    // Live metrics come from the Cloudflare Worker, which is not part of `next dev`.
+    if (process.env.NODE_ENV === 'development') return;
+
     fetch('/api/stats')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -136,29 +139,37 @@ export function CodeAppStore() {
   const terminalCommand = PROTOCOL_CONFIG[terminalProtocol].command;
   const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
 
-  const copyTerminal = (protocolOverride?: TerminalProtocol) => {
-    const proto = protocolOverride || terminalProtocol;
-    const current = PROTOCOL_CONFIG[proto];
-    navigator.clipboard.writeText(current.command);
-    setCopiedTerminal(true);
-    setToast({
-      id: Date.now().toString(),
-      icon: current.icon,
-      message: `Copied ${current.name} installer: ${current.command}`,
-    });
-    setTimeout(() => setCopiedTerminal(false), 2500);
+  const copyText = async (text: string, successMessage: string, icon: string) => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard access is unavailable');
+      await navigator.clipboard.writeText(text);
+      setToast({ id: Date.now().toString(), icon, message: successMessage });
+      return true;
+    } catch {
+      setToast({
+        id: Date.now().toString(),
+        icon: '⚠️',
+        message: 'Could not copy to clipboard. Check browser permissions and try again.',
+      });
+      return false;
+    }
   };
 
-  const copyCloneCommand = () => {
+  const copyTerminal = async (protocolOverride?: TerminalProtocol) => {
+    const proto = protocolOverride || terminalProtocol;
+    const current = PROTOCOL_CONFIG[proto];
+    if (await copyText(current.command, `Copied ${current.name} installer command.`, current.icon)) {
+      setCopiedTerminal(true);
+      window.setTimeout(() => setCopiedTerminal(false), 2500);
+    }
+  };
+
+  const copyCloneCommand = async () => {
     const cmd = cloneCommands[repoCloneMethod];
-    navigator.clipboard.writeText(cmd);
-    setCopiedClone(true);
-    setToast({
-      id: Date.now().toString(),
-      icon: '🐙',
-      message: `Copied Git clone command: ${cmd}`,
-    });
-    setTimeout(() => setCopiedClone(false), 2500);
+    if (await copyText(cmd, 'Copied Git clone command.', '🐙')) {
+      setCopiedClone(true);
+      window.setTimeout(() => setCopiedClone(false), 2500);
+    }
   };
 
   const triggerDirectDownload = () => {
@@ -178,7 +189,8 @@ export function CodeAppStore() {
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
       setActiveSection(id);
     }
   };
@@ -200,8 +212,11 @@ export function CodeAppStore() {
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || (e.target as HTMLElement)?.isContentEditable) {
+      const target = e.target instanceof HTMLElement ? e.target : null;
+      const tag = target?.tagName.toLowerCase();
+      const isEditing = tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable;
+      const isControl = target?.closest('button, a, [role="button"], [role="tab"], summary');
+      if (isEditing || (isControl && !(e.metaKey || e.ctrlKey))) {
         return;
       }
 
@@ -242,7 +257,7 @@ export function CodeAppStore() {
         setRoadmapModalOpen((prev) => !prev);
       } else if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
-        window.open('https://github.com/CardSorting/HEAV3NS-CODE', '_blank');
+        window.open('https://github.com/CardSorting/HEAV3NS-CODE', '_blank', 'noopener,noreferrer');
       } else if (e.key === '1' && !e.metaKey && !e.ctrlKey) {
         setTerminalProtocol('curl');
       } else if (e.key === '2' && !e.metaKey && !e.ctrlKey) {
@@ -274,11 +289,14 @@ export function CodeAppStore() {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              Math.abs(a.boundingClientRect.top - window.innerHeight * 0.3) -
+              Math.abs(b.boundingClientRect.top - window.innerHeight * 0.3)
+          );
+        if (visibleSections[0]) setActiveSection(visibleSections[0].target.id);
       },
       {
         rootMargin: '-20% 0px -55% 0px',
@@ -352,7 +370,6 @@ export function CodeAppStore() {
       {/* Sticky Segmented Sub-Navigation Bar (Linear / Apple product pattern) */}
       <CodeSubNav
         activeSection={activeSection}
-        onSelectSection={scrollToSection}
         onOpenModal={() => openInstallModalWithTab('direct')}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         onOpenTelemetry={() => setTelemetryModalOpen(true)}
@@ -386,8 +403,8 @@ export function CodeAppStore() {
           <div className="store-hero-card__main">
             <div className="store-app-icon-wrap">
               <Image
-                src="/images/code/app-icon.png"
-                alt="HEAV3NS-CODE Sovereign of Heavens and Code app icon"
+                src="/images/code/AppIcon-Master.png"
+                alt="HEAV3NS-CODE app icon featuring a silver-haired crowned pilot"
                 width={140}
                 height={140}
                 priority
@@ -1052,12 +1069,7 @@ export function CodeAppStore() {
                   type="button"
                   className="store-gatekeeper-banner__copy-btn"
                   onClick={() => {
-                    navigator.clipboard.writeText(gatekeeperCommand);
-                    setToast({
-                      id: Date.now().toString(),
-                      icon: '🛡️',
-                      message: 'Copied Gatekeeper clearance command: xattr -cr /Applications/HEAV3NS-CODE.app',
-                    });
+                    void copyText(gatekeeperCommand, 'Copied Gatekeeper clearance command.', '🛡️');
                   }}
                 >
                   COPY COMMAND
@@ -1110,34 +1122,46 @@ export function CodeAppStore() {
         />
 
         {/* Final Download Call to Action */}
-        <section className="store-footer-cta">
-          <div className="store-footer-cta__icon">⚡</div>
-          <h2 className="store-footer-cta__title">Start Flying with HEAV3NS-CODE</h2>
-          <p className="store-footer-cta__sub">
-            Direct download the native macOS disk image, extract the standalone ZIP, or get it on Gumroad. Pre-compiled, self-contained, and ready to launch.
-          </p>
+        <section className="store-footer-cta" aria-labelledby="footer-cta-title">
+          <div className="store-footer-cta__art" aria-hidden="true">
+            <Image
+              src="/images/code/04-working.png"
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 72vw"
+              className="store-footer-cta__image"
+            />
+          </div>
+          <div className="store-footer-cta__content">
+            <p className="store-footer-cta__eyebrow">YOUR NEXT BUILD STARTS HERE</p>
+            <h2 id="footer-cta-title" className="store-footer-cta__title">Bring your workspace into the cockpit.</h2>
+            <p className="store-footer-cta__sub">
+              Download the native macOS app, then review every proposed change before it lands.
+            </p>
+          </div>
           <div className="store-footer-cta__actions">
             <a
               href={directDmgUrl}
               className="store-btn-primary store-btn-primary--lg"
+              aria-label={`Download HEAV3NS-CODE for macOS ${platform.architectureTag}`}
               onClick={(e) => {
                 e.preventDefault();
                 triggerDirectDownload();
               }}
             >
-              <span>DIRECT DOWNLOAD HEAV3NS-CODE</span>
-              <small>.DMG FOR macOS • {platform.architectureTag}</small>
+              <span>Download for macOS</span>
+              <small>.DMG · {platform.architectureTag}</small>
             </a>
             <button
               type="button"
               className="store-btn-ghost"
               onClick={() => setModalOpen(true)}
             >
-              INSTALL GUIDE & MIRRORS →
+              View install options
             </button>
           </div>
-          <p className="store-mandate-quote">
-            “WE ARE ALL BENEATH THE HEAV3NS. KEEP BUILDING.”
+          <p className="store-footer-cta__note">
+            macOS 14+ <span aria-hidden="true">·</span> Apple Silicon &amp; Intel <span aria-hidden="true">·</span> Source on GitHub
           </p>
         </section>
       </main>
@@ -1147,7 +1171,7 @@ export function CodeAppStore() {
         <div className="store-floating-dock" role="complementary" aria-label="Quick download navigation">
           <div className="store-dock-brand">
             <Image
-              src="/images/code/app-icon.png"
+              src="/images/code/AppIcon-Master.png"
               alt="HEAV3NS-CODE icon"
               width={32}
               height={32}

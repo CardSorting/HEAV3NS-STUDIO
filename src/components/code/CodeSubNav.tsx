@@ -12,7 +12,6 @@ interface NavSection {
 
 interface CodeSubNavProps {
   activeSection: string;
-  onSelectSection: (id: string) => void;
   onOpenModal: () => void;
   onOpenCommandPalette?: () => void;
   onOpenTelemetry?: () => void;
@@ -24,7 +23,6 @@ interface CodeSubNavProps {
 
 export function CodeSubNav({
   activeSection,
-  onSelectSection,
   onOpenModal,
   onOpenCommandPalette,
   onOpenTelemetry,
@@ -70,39 +68,41 @@ export function CodeSubNav({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Smoothly center the active pill in the horizontal track when scrolling or clicking
+  // Keep the active pill visible without moving the document's vertical scroll position.
   useEffect(() => {
-    if (!pillsRef.current) return;
-    const activeEl = pillsRef.current.querySelector<HTMLElement>('.store-subnav__pill.is-active');
-    if (activeEl) {
-      activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-    }
+    const track = pillsRef.current;
+    const activeEl = track?.querySelector<HTMLElement>('.store-subnav__pill.is-active');
+    if (!track || !activeEl) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const trackRect = track.getBoundingClientRect();
+    const activeCenter =
+      track.scrollLeft + activeEl.getBoundingClientRect().left - trackRect.left + activeEl.offsetWidth / 2;
+    track.scrollTo({
+      left: activeCenter - track.clientWidth / 2,
+      behavior: reduceMotion ? 'instant' : 'smooth',
+    });
   }, [activeSection]);
 
   return (
-    <nav
-      className={`store-subnav ${isScrolled ? 'is-stuck' : ''}`}
-      aria-label="App Store section navigation"
-      role="navigation"
-    >
+    <nav className={`store-subnav ${isScrolled ? 'is-stuck' : ''}`} aria-label="HEAV3NS-CODE page sections">
       <div className="store-subnav__inner">
         {/* Brand & Live Node Status */}
         <div className="store-subnav__brand">
-          <button
-            type="button"
+          <a
+            href="#overview"
             className="store-subnav__brand-btn"
-            onClick={() => onSelectSection('overview')}
             aria-label="Scroll to overview"
           >
             <Image
-              src="/images/code/app-icon.png"
+              src="/images/code/AppIcon-Master.png"
               alt="HEAV3NS-CODE icon"
               width={24}
               height={24}
               className="store-subnav__brand-icon"
             />
             <span className="store-subnav__brand-title">HEAV3NS-CODE</span>
-          </button>
+          </a>
           <span className="store-subnav__version-tag">{release.versionTag}</span>
 
           {onOpenTelemetry && (
@@ -131,21 +131,19 @@ export function CodeSubNav({
         </div>
 
         {/* Segmented Anchor Links */}
-        <div className="store-subnav__pills" role="tablist" ref={pillsRef}>
+        <div className="store-subnav__pills" ref={pillsRef}>
           {sections.map((sec) => {
             const isActive = activeSection === sec.id;
             return (
-              <button
+              <a
                 key={sec.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
+                href={`#${sec.id}`}
+                aria-current={isActive ? 'location' : undefined}
                 className={`store-subnav__pill ${isActive ? 'is-active' : ''}`}
-                onClick={() => onSelectSection(sec.id)}
               >
                 <span>{sec.label}</span>
                 {sec.badge && <span className="store-subnav__pill-badge">{sec.badge}</span>}
-              </button>
+              </a>
             );
           })}
         </div>
@@ -202,7 +200,7 @@ export function CodeSubNav({
       {/* Subtle Glowing Reading Progress Bar */}
       <div
         className="store-subnav__progress"
-        style={{ width: `${scrollProgress}%` }}
+        style={{ transform: `scaleX(${scrollProgress / 100})` }}
         aria-hidden="true"
       />
     </nav>

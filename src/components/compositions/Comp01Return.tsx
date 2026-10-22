@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { HorizonSequence } from '../motion/HorizonSequence';
 import { chiptune, CHIPTUNE_TRACKS, type ChipState } from '../../core/chiptune';
@@ -184,6 +185,41 @@ export function Comp01Return({ onProceed, onExplorePurpose }: Comp01ReturnProps)
           </a>
         </div>
       </div>
+
+        <aside className="home-code-panel" aria-labelledby="home-code-panel-title">
+          <div className="home-code-panel__art" aria-hidden="true">
+            <Image
+              src="/images/code/heav3ns-code-home-banner.webp"
+              alt=""
+              fill
+              loading="eager"
+              sizes="(max-width: 760px) 100vw, 100vw"
+              className="home-code-panel__image"
+            />
+          </div>
+          <div className="home-code-panel__copy">
+            <p className="home-code-panel__eyebrow">BUILT HERE · AVAILABLE NOW FOR macOS</p>
+            <h3 id="home-code-panel-title">Meet HEAV3NS-CODE</h3>
+            <p>
+              A native coding cockpit where an AI agent works in your project, shows its steps,
+              and leaves you in control of what happens next.
+            </p>
+            <ul className="home-code-panel__signals" aria-label="HEAV3NS-CODE principles">
+              <li>Local-first</li>
+              <li>Reviewable actions</li>
+              <li>Open source</li>
+            </ul>
+          </div>
+          <div className="home-code-panel__actions">
+            <Link className="home-code-panel__primary" href="/code">
+              Explore HEAV3NS-CODE <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="home-code-panel__secondary" href="/download/dmg">
+              Download for macOS
+            </Link>
+          </div>
+        </aside>
+
       <div className="home-return__next" aria-hidden="true">
         <span>THE WORLD IS EDITABLE</span>
         <span>SCROLL TO BEGIN // LAB PURPOSE BELOW</span>
