@@ -149,7 +149,7 @@ export default function NovaPage() {
           <div className={styles.notesList}>
             <article><span className={styles.noteNumber}>A</span><div><h3>Saved on this Mac</h3><p>Drafts, saved prompts, queue history, and generated images live in Nova's local workspace. Organization-managed installs may also sync to a private archive.</p></div></article>
             <article><span className={styles.noteNumber}>B</span><div><h3>Use supported providers</h3><p>Nova uses the credentials and model access available to your account. It reports provider errors directly and does not substitute sample art.</p></div></article>
-            <article><span className={styles.noteNumber}>C</span><div><h3>Install the release for your Mac</h3><p>NOVA 2.0.0 is signed, notarized, and stapled for Apple Silicon and Intel. Both builds pass Gatekeeper verification. Open the DMG, drag Nova to Applications, then launch it normally. Install a newer release with the DMG or verified terminal installer; NOVA 2.0.0 does not update itself in the background.</p></div></article>
+            <article><span className={styles.noteNumber}>C</span><div><h3>Install the release for your Mac</h3><p>NOVA is signed, notarized, and stapled for Apple Silicon and Intel. Open the matching DMG, drag Nova to Applications, then launch normally. In 2.0.1 and later, choose Nova → Check for Updates… or enable automatic checks in the Nova menu. Updates wait for active requests and unsaved edits. If you have 2.0.0, install the current release once to enable native updates.</p></div></article>
           </div>
         </section>
 

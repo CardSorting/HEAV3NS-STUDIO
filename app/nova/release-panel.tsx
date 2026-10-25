@@ -201,7 +201,7 @@ export default function NovaReleasePanel() {
       <div className={styles.releaseIntro}>
         <p className={styles.eyebrow}>Direct release / no storefront</p>
         <h2 id="release-title">Get NOVA<br /><span>for macOS.</span></h2>
-        <p>NOVA 2.0.0 is signed, notarized, and stapled for Apple Silicon and Intel. Choose your Mac below to download its release.</p>
+        <p>Signed and notarized builds for Apple Silicon and Intel. Choose your Mac below. NOVA 2.0.1 and later include native automatic update checks.</p>
       </div>
 
       <div className={styles.releaseCard}>
@@ -220,7 +220,7 @@ export default function NovaReleasePanel() {
 
           {state.kind === 'empty' && (
             <div className={styles.releaseMessage}>
-              <h4>NOVA 2.0.0 is ready for distribution</h4>
+              <h4>No complete Mac release found</h4>
               <p>No complete stable Mac release was found in the latest public releases. Open GitHub Releases to check download availability.</p>
               <div className={styles.releaseActions}><Link className={styles.secondaryButton} href={releasesUrl} target="_blank">View all releases <span aria-hidden="true">↗</span></Link><Link className={styles.secondaryButton} href={`${sourceUrl}#installation`}>Installation guide <span aria-hidden="true">↗</span></Link></div>
             </div>

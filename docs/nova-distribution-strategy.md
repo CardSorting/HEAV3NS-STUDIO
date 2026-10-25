@@ -52,10 +52,10 @@ replacement, refuses a running app, and keeps the prior bundle for rollback.
 The website also selects the highest complete stable semantic version, so partial
 uploads and newly published older versions cannot displace the current release.
 
-NOVA 2.0.0 has no built-in automatic app updater. A future signed/notarized release
-can introduce Sparkle 2 with a separate Ed25519 signing key, a public HTTPS appcast,
-opt-in checks, a manual check command, and user-approved installation after work is
-saved. See the public [update strategy](https://github.com/CardSorting/NOVA-Releases/blob/main/UPDATES.md).
+NOVA 2.0.1 implements Sparkle 2.10.0 native updates with a dedicated Keychain
+Ed25519 signing key, signed public HTTPS feeds for each architecture, opt-in automatic
+checks and downloads, a manual check command, and workspace checkpoint protection
+before restart. NOVA 2.0.0 users install 2.0.1 once to enter the native update channel. See the public [update strategy](https://github.com/CardSorting/NOVA-Releases/blob/main/UPDATES.md).
 
 Publication verification: all four public archives and the installer were downloaded
 without credentials and passed the public SHA-256 manifest. The downloaded Apple Silicon and Intel apps passed the pinned Developer Team and
@@ -78,4 +78,28 @@ A complete installation from the public installer into a temporary Applications
 directory passed. A second run skipped the already-installed version without
 replacement. Nine focused installer tests, three bundle-installation tests, and
 56 Studio JavaScript tests passed. The source and distribution repositories retain
-the tested update policy; native auto-updates remain a documented future release.
+the tested update policy; native auto-updates were subsequently implemented and shipped in 2.0.1, as recorded below.
+
+## Native updates shipped in 2.0.1 (2026-10-25)
+
+- Release: https://github.com/CardSorting/NOVA-Releases/releases/tag/v2.0.1
+- Source tag: `v2.0.1`, commit `5708c5b`.
+- Signed feeds: `appcast-arm64.xml` and `appcast-x86_64.xml` on the public
+  distribution repository's main branch. Feed deployment commit: `173baac`.
+- Both architectures' full app bundles and DMGs were signed, notarized, and stapled.
+- The publisher downloaded and checksum-verified all public assets, compared update
+  ZIPs with local release packages, then signed, verified, and published feeds last.
+- Disposable Apple Silicon and Intel/Rosetta native hosts downloaded and verified
+  the update and were replaced on exit. Their installed executables matched the
+  notarized release byte-for-byte. The test deliberately disabled relaunch to avoid
+  opening the production Studio workspace.
+- Restart-gate tests cover deferral, retry, asynchronous checkpoints, and exactly-once
+  continuation. Feed tests cover archive metadata, wrong keys, invalid signatures,
+  build downgrade rejection, and release history. Altered signed feeds and archives
+  were rejected by Sparkle's verifier.
+
+User adoption: download and install 2.0.1 once if currently on 2.0.0. Then use
+Nova → Check for Updates… or enable automatic checks in the Nova menu. Automatic
+downloads start disabled and can be enabled by the user; update restarts wait for
+active work and unsaved edits. The verified installer remains available as a
+recovery path.
