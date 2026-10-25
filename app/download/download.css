@@ -1,0 +1,24 @@
+.heav3ns-download main,
+.heav3ns-download main > *,
+.heav3ns-download .code-block-wrap {
+  min-width: 0;
+}
+
+.heav3ns-download .store-modal-tabs {
+  flex-wrap: wrap;
+}
+
+.heav3ns-download .store-modal-tab {
+  flex: 1 1 140px;
+  min-height: 44px;
+}
+
+.heav3ns-download pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.heav3ns-download .barcode-hash {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

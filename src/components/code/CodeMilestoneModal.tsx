@@ -117,7 +117,7 @@ export function CodeMilestoneModal({
             <h4 className="milestone-tier-title">Genesis Flight & Sovereign Runtime</h4>
             <ul className="milestone-tier-features">
               <li>✓ Native AppKit macOS Architecture (Apple Silicon M1–M4)</li>
-              <li>✓ Hardened inside-out code signing and Gatekeeper bypass toolkit</li>
+              <li>✓ Hardened inside-out code signing and notarization and verified update workflow</li>
               <li>✓ Over-The-Air engine hot-updates via Sparkle EdDSA cryptographic feed</li>
               <li>✓ Zero-telemetry anonymous heartbeat monitoring via Cloudflare Anycast</li>
             </ul>

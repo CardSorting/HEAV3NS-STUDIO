@@ -78,10 +78,10 @@ export function CodeCommandPalette({
         },
       },
       {
-        id: 'gatekeeper-bypass',
+        id: 'signature-verification',
         category: 'Actions',
-        label: 'Gatekeeper Clearance Command',
-        description: 'xattr -cr /Applications/HEAV3NS-CODE.app',
+        label: 'Verify Apple Signature',
+        description: 'spctl --assess --type execute --verbose=2 /Applications/HEAV3NS-CODE.app',
         icon: '🛡️',
         shortcut: 'G',
         action: () => {

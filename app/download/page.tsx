@@ -2,8 +2,10 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
+import '../code/code.css';
+import './download.css';
 import { usePlatformDetection } from '../../src/components/code/usePlatformDetection';
-import { useLatestRelease } from '../../src/components/code/useLatestRelease';
+import { useLatestRelease, selectReleaseArchitecture } from '../../src/components/code/useLatestRelease';
 import { CodeToast, type ToastMessage } from '../../src/components/code/CodeToast';
 import { CodeChecksumVerifier } from '../../src/components/code/CodeChecksumVerifier';
 import { CodeTelemetryModal } from '../../src/components/code/CodeTelemetryModal';
@@ -15,13 +17,15 @@ import { CodeSwarmRadar } from '../../src/components/code/CodeSwarmRadar';
 type DownloadTab = 'direct' | 'terminal' | 'gatekeeper' | 'verify' | 'swarm';
 
 export default function DownloadPage() {
-  const release = useLatestRelease();
+  const latestRelease = useLatestRelease();
+  const [selectedArchitecture, setSelectedArchitecture] = useState<'arm64' | 'x86_64'>('arm64');
+  const release = selectReleaseArchitecture(latestRelease, selectedArchitecture);
   const directDmgUrl = release.dmg.url;
   const directZipUrl = release.zip.url;
   const gumroadUrl = 'https://goldeneggie.gumroad.com/l/hkipiu';
   const terminalCommand = release.oneLineCommand;
   const dmgChecksum = release.dmg.sha256;
-  const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
+  const gatekeeperCommand = 'spctl --assess --type execute --verbose=2 /Applications/HEAV3NS-CODE.app';
   const verifyCommand = release.verifyCommand;
 
   const platform = usePlatformDetection();
@@ -31,7 +35,6 @@ export default function DownloadPage() {
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [telemetryOpen, setTelemetryOpen] = useState(false);
   const [roadmapOpen, setRoadmapOpen] = useState(false);
-  const [gatekeeperStrategy, setGatekeeperStrategy] = useState<'terminal' | 'finder' | 'settings'>('terminal');
 
   const [stats, setStats] = useState({
     activeInstallations: 89,
@@ -90,13 +93,13 @@ export default function DownloadPage() {
     setToast({
       id: Date.now().toString(),
       icon: '⬇️',
-      message: 'Downloading HEAV3NS-CODE-latest.dmg (~73 MB)',
+      message: `Downloading ${release.dmg.filename} (${release.dmg.sizeFormatted}B)`,
     });
-  }, [directDmgUrl]);
+  }, [directDmgUrl, release.dmg.filename, release.dmg.sizeFormatted]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
 
       if ((e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey) {
         copyToClipboard(terminalCommand, 'Terminal installer script');
@@ -129,7 +132,7 @@ export default function DownloadPage() {
   }, [terminalCommand, copyToClipboard, triggerDownload]);
 
   return (
-    <div className="heav3ns-experience" style={{ minHeight: '100vh', background: 'var(--ink, #050705)', color: 'var(--bone, #f4f3ec)' }}>
+    <div className="heav3ns-experience heav3ns-download" style={{ minHeight: '100vh', background: 'var(--ink, #050705)', color: 'var(--bone, #f4f3ec)' }}>
       {/* Global Masthead */}
       <header className="masthead" role="banner" style={{ borderBottom: '1px solid var(--line-subtle, rgba(244, 243, 236, 0.08))', padding: '1.25rem 2rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -161,7 +164,7 @@ export default function DownloadPage() {
               }}
             />
             <span style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', letterSpacing: '0.1em', color: 'var(--acid, #cbff18)', fontWeight: 600 }}>
-              {downloadStarted ? 'DOWNLOAD INITIATED (CLOUDFLARE EDGE)' : 'DOWNLOAD READY · CHOOSE AN INSTALL PATH'}
+              {downloadStarted ? 'DOWNLOAD REQUESTED' : 'DOWNLOAD READY · CHOOSE AN INSTALL PATH'}
             </span>
           </div>
 
@@ -253,7 +256,7 @@ export default function DownloadPage() {
                 HEAV3NS-CODE Installation Cockpit
               </h1>
               <p style={{ color: 'var(--silver, #bbb)', fontSize: '0.95rem', margin: 0 }}>
-                Universal macOS Native Client • Apple Silicon (M1–M4) & Intel • Zero-Telemetry Airgap Architecture
+                Native macOS Client • Apple Silicon (M1–M4) & Intel • Zero-Telemetry Airgap Architecture
               </p>
             </div>
 
@@ -264,7 +267,7 @@ export default function DownloadPage() {
                 onClick={triggerDownload}
                 style={{ marginTop: 0 }}
               >
-                ↻ RETRY DOWNLOAD [D]
+                {downloadStarted ? '↻ DOWNLOAD AGAIN [D]' : 'DOWNLOAD DMG [D]'}
               </button>
             </div>
           </div>
@@ -303,7 +306,7 @@ export default function DownloadPage() {
               onClick={() => setActiveTab('gatekeeper')}
             >
               <span>🛡️</span>
-              <span>3. Gatekeeper Setup</span>
+              <span>3. Signing & Trust</span>
               <span className="store-kbd">3</span>
             </button>
 
@@ -335,7 +338,8 @@ export default function DownloadPage() {
           {/* TAB 1: Direct Download */}
           {activeTab === 'direct' && (
             <div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+              <label className="store-install-desc" style={{ display: 'block', margin: '1rem 0' }}>Mac processor <select aria-label="Mac processor" value={selectedArchitecture} onChange={(event) => setSelectedArchitecture(event.target.value as 'arm64' | 'x86_64')} style={{ marginLeft: '0.75rem', padding: '0.5rem' }}><option value="arm64">Apple Silicon</option>{latestRelease.architectures?.x86_64 && <option value="x86_64">Intel</option>}</select></label>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
                 <a
                   href={directDmgUrl}
                   style={{
@@ -355,7 +359,7 @@ export default function DownloadPage() {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.05rem' }}>
                     <span>💿</span>
-                    <span>Download Apple Silicon DMG</span>
+                    <span>Download {selectedArchitecture === 'arm64' ? 'Apple Silicon' : 'Intel'} DMG</span>
                   </div>
                   <small style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', opacity: 0.9, fontWeight: 500 }}>
                     {release.dmg.filename} • ~{release.dmg.sizeFormatted}B
@@ -380,7 +384,7 @@ export default function DownloadPage() {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.05rem' }}>
                     <span>📦</span>
-                    <span>Download Standalone ZIP</span>
+                    <span>Download {selectedArchitecture === 'arm64' ? 'Apple Silicon' : 'Intel'} ZIP</span>
                   </div>
                   <small style={{ fontFamily: 'var(--mono)', fontSize: '0.75rem', color: 'var(--silver, #bbb)', fontWeight: 500 }}>
                     {release.zip.filename} • ~{release.zip.sizeFormatted}B
@@ -414,8 +418,8 @@ export default function DownloadPage() {
                   3-STEP QUICKSTART GUIDE:
                 </div>
                 <ol style={{ margin: 0, paddingLeft: '1.25rem', color: 'var(--silver, #bbb)', fontSize: '0.875rem', lineHeight: 1.6 }}>
-                  <li>Open <code>HEAV3NS-CODE-latest.dmg</code> and drag <strong>HEAV3NS-CODE.app</strong> into <strong>/Applications</strong>.</li>
-                  <li>Launch the app. If macOS displays a Gatekeeper prompt on first launch, use the one-liner in Tab 3 or right-click Open.</li>
+                  <li>Open <code>{release.dmg.filename}</code> and drag <strong>HEAV3NS-CODE.app</strong> into <strong>/Applications</strong>.</li>
+                  <li>Launch normally. macOS verifies the signed and notarized app.</li>
                   <li>Configure your Claude DirectSDK key or local Ollama engine and experience sovereign local coding.</li>
                 </ol>
               </div>
@@ -425,8 +429,9 @@ export default function DownloadPage() {
           {/* TAB 2: Terminal 1-Liner */}
           {activeTab === 'terminal' && (
             <div>
+
               <p style={{ color: 'var(--silver, #bbb)', fontSize: '0.9rem', lineHeight: 1.6, margin: '0 0 1rem' }}>
-                Paste this automated one-liner into your macOS Terminal. It pulls the DMG directly from Cloudflare Anycast edge, mounts the volume, copies the app into <code>/Applications</code>, and clears Gatekeeper quarantine flags automatically.
+                This installer downloads your architecture’s ZIP, verifies its checksum and Apple signing identity, then updates your existing app or installs to <code>~/Applications</code>. It refuses a running app, prevents downgrades, and keeps a rollback copy.
               </p>
 
               <div style={{ background: 'rgba(0, 0, 0, 0.6)', borderRadius: '10px', padding: '1.25rem', marginBottom: '1.25rem', border: '1px solid rgba(203, 255, 24, 0.3)' }}>
@@ -469,81 +474,15 @@ export default function DownloadPage() {
             </div>
           )}
 
-          {/* TAB 3: Gatekeeper Setup */}
           {activeTab === 'gatekeeper' && (
-            <div>
-              <p style={{ color: 'var(--silver, #bbb)', fontSize: '0.9rem', lineHeight: 1.6, margin: '0 0 1rem' }}>
-                Because HEAV3NS-CODE is an independently distributed sovereign binary, macOS Gatekeeper may show an unverified developer dialog on first launch. Choose your preferred clearance path:
-              </p>
-
-              {/* Strategy Selector */}
-              <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  className={`store-subnav__pill ${gatekeeperStrategy === 'terminal' ? 'is-active' : ''}`}
-                  onClick={() => setGatekeeperStrategy('terminal')}
-                >
-                  ⚡ Method 1: Terminal Command (Fastest)
-                </button>
-                <button
-                  type="button"
-                  className={`store-subnav__pill ${gatekeeperStrategy === 'finder' ? 'is-active' : ''}`}
-                  onClick={() => setGatekeeperStrategy('finder')}
-                >
-                  🖱️ Method 2: Finder Right-Click
-                </button>
-                <button
-                  type="button"
-                  className={`store-subnav__pill ${gatekeeperStrategy === 'settings' ? 'is-active' : ''}`}
-                  onClick={() => setGatekeeperStrategy('settings')}
-                >
-                  ⚙️ Method 3: System Settings
-                </button>
+            <div className="store-install-method">
+              <p className="store-install-desc">HEAV3NS-CODE is Developer ID signed, notarized, and stapled. Open the matching DMG, drag the app to Applications, and launch normally.</p>
+              <p className="store-install-note">To inspect Apple’s assessment, run this read-only command. Adjust the path if your app is installed elsewhere.</p>
+              <div className="code-block-wrap"><pre><code>{gatekeeperCommand}</code></pre>
+                <button type="button" className="code-copy-btn" onClick={() => copyToClipboard(gatekeeperCommand, 'signature verification command')}>COPY VERIFICATION COMMAND</button>
               </div>
-
-              {gatekeeperStrategy === 'terminal' && (
-                <div style={{ background: 'rgba(0, 0, 0, 0.4)', borderRadius: '10px', padding: '1.25rem', border: '1px solid rgba(244, 243, 236, 0.08)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                    <span style={{ fontSize: '0.8rem', fontFamily: 'var(--mono)', color: 'var(--ash)' }}>
-                      Run in Terminal to strip quarantine flags:
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => copyToClipboard(gatekeeperCommand, 'Gatekeeper command')}
-                      className="code-copy-btn"
-                      style={{ marginTop: 0 }}
-                    >
-                      {copiedKey === gatekeeperCommand ? '✓ COPIED' : 'COPY COMMAND'}
-                    </button>
-                  </div>
-                  <pre style={{ margin: 0, fontFamily: 'var(--mono)', fontSize: '0.825rem', color: 'var(--acid)', background: 'rgba(0,0,0,0.5)', padding: '0.75rem', borderRadius: '6px' }}>
-                    <code>{gatekeeperCommand}</code>
-                  </pre>
-                  <p style={{ marginTop: '0.65rem', fontSize: '0.8rem', color: 'var(--silver)' }}>
-                    This permanently removes the <code>com.apple.quarantine</code> extended attribute and lets the app open directly.
-                  </p>
-                </div>
-              )}
-
-              {gatekeeperStrategy === 'finder' && (
-                <div style={{ background: 'rgba(0, 0, 0, 0.4)', borderRadius: '10px', padding: '1.25rem', border: '1px solid rgba(244, 243, 236, 0.08)' }}>
-                  <ol style={{ margin: 0, paddingLeft: '1.25rem', color: 'var(--silver)', fontSize: '0.875rem', lineHeight: 1.6 }}>
-                    <li>Open <strong>Finder</strong> and navigate to your <strong>/Applications</strong> folder.</li>
-                    <li><strong>Right-click</strong> (or Control-click) on <strong>HEAV3NS-CODE.app</strong> and click <strong>Open</strong>.</li>
-                    <li>Click <strong>Open</strong> again in the security dialog to permanently authorize the application.</li>
-                  </ol>
-                </div>
-              )}
-
-              {gatekeeperStrategy === 'settings' && (
-                <div style={{ background: 'rgba(0, 0, 0, 0.4)', borderRadius: '10px', padding: '1.25rem', border: '1px solid rgba(244, 243, 236, 0.08)' }}>
-                  <ol style={{ margin: 0, paddingLeft: '1.25rem', color: 'var(--silver)', fontSize: '0.875rem', lineHeight: 1.6 }}>
-                    <li>Open <strong>System Settings</strong> → <strong>Privacy & Security</strong>.</li>
-                    <li>Scroll down to the <strong>Security</strong> section.</li>
-                    <li>Click <strong>Open Anyway</strong> next to the <em>"HEAV3NS-CODE was blocked"</em> prompt.</li>
-                  </ol>
-                </div>
-              )}
+              <p className="store-install-note">If macOS rejects the download, get a fresh copy from the official release and verify its checksum. Keep Gatekeeper enabled.</p>
+              <p className="store-install-note">Use HEAV3NS-CODE → Check for Updates… or enable automatic checks in the app menu. Updates wait for active work and unsaved edits.</p>
             </div>
           )}
 

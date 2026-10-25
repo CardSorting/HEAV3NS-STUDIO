@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { CodeChecksumVerifier } from './CodeChecksumVerifier';
-import { useLatestRelease } from './useLatestRelease';
+import { useLatestRelease, selectReleaseArchitecture } from './useLatestRelease';
 
 export type TabKey = 'direct' | 'terminal' | 'gatekeeper' | 'verify' | 'gumroad' | 'github';
 
@@ -16,7 +16,7 @@ interface TabDefinition {
 const TABS: TabDefinition[] = [
   { key: 'direct', label: 'Direct Download', icon: '⚡', shortcut: '1' },
   { key: 'terminal', label: 'Terminal 1-Liner', icon: '⌨️', shortcut: '2' },
-  { key: 'gatekeeper', label: 'Gatekeeper Setup', icon: '🛡️', shortcut: '3' },
+  { key: 'gatekeeper', label: 'Signing & Trust', icon: '🛡️', shortcut: '3' },
   { key: 'verify', label: 'Verify Checksum', icon: '🔑', shortcut: '4' },
   { key: 'gumroad', label: 'Gumroad ($0+)', icon: '🛍️', shortcut: '5' },
   { key: 'github', label: 'GitHub Source', icon: '🐙', shortcut: '6' },
@@ -33,9 +33,10 @@ export function CodeInstallModal({
   onClose,
   initialTab = 'direct',
 }: CodeInstallModalProps) {
-  const release = useLatestRelease();
+  const latestRelease = useLatestRelease();
+  const [selectedArchitecture, setSelectedArchitecture] = useState<'arm64' | 'x86_64'>('arm64');
+  const release = selectReleaseArchitecture(latestRelease, selectedArchitecture);
   const [activeTab, setActiveTab] = useState<TabKey>(initialTab);
-  const [gatekeeperStrategy, setGatekeeperStrategy] = useState<'terminal' | 'finder' | 'settings'>('terminal');
   const [copiedText, setCopiedText] = useState<string | null>(null);
 
   const directDmgUrl = release.dmg.url;
@@ -44,7 +45,7 @@ export function CodeInstallModal({
   const githubRepoUrl = 'https://github.com/CardSorting/HEAV3NS-CODE';
   const terminalCommand = release.oneLineCommand;
   const dmgChecksum = release.dmg.sha256;
-  const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
+  const gatekeeperCommand = 'spctl --assess --type execute --verbose=2 /Applications/HEAV3NS-CODE.app';
   const oneLineVerifyCommand = release.verifyCommand;
 
   const copyToClipboard = useCallback((text: string) => {
@@ -63,6 +64,7 @@ export function CodeInstallModal({
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' && (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement)) return;
       if (e.key === 'Escape') {
         onClose();
       } else if (e.key === '1') {
@@ -149,6 +151,7 @@ export function CodeInstallModal({
           {/* 1. Direct Download */}
           {activeTab === 'direct' && (
             <div className="store-install-method">
+              <label className="store-install-desc" style={{ display: 'block', margin: '1rem 0' }}>Mac processor <select aria-label="Mac processor" value={selectedArchitecture} onChange={(event) => setSelectedArchitecture(event.target.value as 'arm64' | 'x86_64')} style={{ marginLeft: '0.75rem', padding: '0.5rem' }}><option value="arm64">Apple Silicon</option>{latestRelease.architectures?.x86_64 && <option value="x86_64">Intel</option>}</select></label>
               <p className="store-install-desc">
                 Direct download the pre-compiled, self-contained macOS binary package hosted on Cloudflare Anycast edge CDN. Zero waiting, zero intermediary friction.
               </p>
@@ -172,7 +175,7 @@ export function CodeInstallModal({
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem' }}>
                     <span>💿</span>
-                    <span>Download Apple Silicon DMG</span>
+                    <span>Download {selectedArchitecture === 'arm64' ? 'Apple Silicon' : 'Intel'} DMG</span>
                   </div>
                   <small style={{ fontSize: '0.75rem', opacity: 0.85, fontWeight: 500, fontFamily: 'var(--mono)' }}>
                     {release.dmg.filename} • ~{release.dmg.sizeFormatted}B
@@ -198,7 +201,7 @@ export function CodeInstallModal({
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.95rem' }}>
                     <span>📦</span>
-                    <span>Download Standalone ZIP</span>
+                    <span>Download {selectedArchitecture === 'arm64' ? 'Apple Silicon' : 'Intel'} ZIP</span>
                   </div>
                   <small style={{ fontSize: '0.75rem', color: 'var(--silver)', fontWeight: 500, fontFamily: 'var(--mono)' }}>
                     {release.zip.filename} • ~{release.zip.sizeFormatted}B
@@ -226,8 +229,8 @@ export function CodeInstallModal({
               </div>
 
               <ol className="store-install-steps" style={{ marginTop: '0.75rem' }}>
-                <li>Open <code>HEAV3NS-CODE-latest.dmg</code> and drag <strong>HEAV3NS-CODE.app</strong> into your <strong>/Applications</strong> folder.</li>
-                <li>Launch the app (or run the Gatekeeper bypass command if prompted on first launch).</li>
+                <li>Open <code>{release.dmg.filename}</code> and drag <strong>HEAV3NS-CODE.app</strong> into your <strong>/Applications</strong> folder.</li>
+                <li>Launch the app normally. Its Developer ID signature and notarization are checked by macOS.</li>
                 <li>Configure your Claude DirectSDK, OpenAI key, or local Ollama, and start flying.</li>
               </ol>
             </div>
@@ -237,7 +240,7 @@ export function CodeInstallModal({
           {activeTab === 'terminal' && (
             <div className="store-install-method">
               <p className="store-install-desc">
-                Install HEAV3NS-CODE in seconds using the official automated macOS one-liner. The script downloads the verified DMG from Cloudflare Anycast edge, mounts it, installs <code>HEAV3NS-CODE.app</code> to <code>/Applications</code>, and clears quarantine flags automatically.
+                The verified installer downloads your architecture’s ZIP, checks SHA-256, the Developer Team and Gatekeeper acceptance, then updates your existing app or installs to <code>~/Applications</code>. Quit the app before updating; the installer keeps a rollback copy.
               </p>
               <div className="code-block-wrap" style={{ marginTop: '0.75rem' }}>
                 <pre><code>{terminalCommand}</code></pre>
@@ -251,87 +254,21 @@ export function CodeInstallModal({
               </div>
               <ol className="store-install-steps" style={{ marginTop: '0.75rem' }}>
                 <li>Paste the one-liner into Terminal and press Return.</li>
-                <li>The script will verify Apple Silicon architecture and install the app with Gatekeeper clearance.</li>
+                <li>The script selects your architecture, verifies the checksum and Apple signing identity, and keeps your prior app for rollback.</li>
                 <li>Run <code>open /Applications/HEAV3NS-CODE.app</code> to launch immediately.</li>
               </ol>
             </div>
           )}
 
-          {/* 3. Gatekeeper Setup */}
           {activeTab === 'gatekeeper' && (
             <div className="store-install-method">
-              <p className="store-install-desc">
-                Since HEAV3NS-CODE is an independently distributed sovereign binary, macOS Gatekeeper may present a warning dialog on first launch. Choose your preferred bypass method:
-              </p>
-
-              {/* Sub-selector for Gatekeeper bypass methods */}
-              <div className="gatekeeper-selector" style={{ display: 'flex', gap: '0.5rem', margin: '0.85rem 0' }}>
-                <button
-                  type="button"
-                  className={`store-subnav__pill ${gatekeeperStrategy === 'terminal' ? 'is-active' : ''}`}
-                  onClick={() => setGatekeeperStrategy('terminal')}
-                >
-                  ⚡ Method 1: Terminal 1-Liner (Fastest)
-                </button>
-                <button
-                  type="button"
-                  className={`store-subnav__pill ${gatekeeperStrategy === 'finder' ? 'is-active' : ''}`}
-                  onClick={() => setGatekeeperStrategy('finder')}
-                >
-                  🖱️ Method 2: Finder Right-Click
-                </button>
-                <button
-                  type="button"
-                  className={`store-subnav__pill ${gatekeeperStrategy === 'settings' ? 'is-active' : ''}`}
-                  onClick={() => setGatekeeperStrategy('settings')}
-                >
-                  ⚙️ Method 3: System Settings
-                </button>
+              <p className="store-install-desc">HEAV3NS-CODE is Developer ID signed, notarized, and stapled. Open the matching DMG, drag the app to Applications, and launch normally.</p>
+              <p className="store-install-note">To inspect Apple’s assessment, run this read-only command. Adjust the path if your app is installed elsewhere.</p>
+              <div className="code-block-wrap"><pre><code>{gatekeeperCommand}</code></pre>
+                <button type="button" className="code-copy-btn" onClick={() => copyToClipboard(gatekeeperCommand)}>COPY VERIFICATION COMMAND</button>
               </div>
-
-              {gatekeeperStrategy === 'terminal' && (
-                <div className="gatekeeper-method-content">
-                  <span style={{ fontSize: '0.8rem', color: 'var(--store-text-muted)' }}>Run this in Terminal to strip quarantine extended attributes:</span>
-                  <div className="code-block-wrap" style={{ marginTop: '0.5rem' }}>
-                    <pre><code>{gatekeeperCommand}</code></pre>
-                    <button
-                      type="button"
-                      className="code-copy-btn"
-                      onClick={() => copyToClipboard(gatekeeperCommand)}
-                    >
-                      {copiedText === gatekeeperCommand ? '✓ COPIED' : 'COPY COMMAND'}
-                    </button>
-                  </div>
-                  <p className="store-install-note" style={{ marginTop: '0.5rem' }}>
-                    This permanently removes the <code>com.apple.quarantine</code> flag and allows the app to open instantly.
-                  </p>
-                </div>
-              )}
-
-              {gatekeeperStrategy === 'finder' && (
-                <div className="gatekeeper-method-content">
-                  <ol className="store-install-steps" style={{ marginTop: '0.5rem' }}>
-                    <li>Open <strong>Finder</strong> and navigate to your <strong>/Applications</strong> folder.</li>
-                    <li><strong>Control-click</strong> (or right-click) on <strong>HEAV3NS-CODE.app</strong>.</li>
-                    <li>Select <strong>Open</strong> from the contextual menu.</li>
-                    <li>In the system confirmation dialog, click <strong>Open</strong> again.</li>
-                  </ol>
-                  <p className="store-install-note" style={{ marginTop: '0.5rem' }}>
-                    macOS saves an exception in the local security database so future launches open normally.
-                  </p>
-                </div>
-              )}
-
-              {gatekeeperStrategy === 'settings' && (
-                <div className="gatekeeper-method-content">
-                  <ol className="store-install-steps" style={{ marginTop: '0.5rem' }}>
-                    <li>Open <strong>System Settings</strong> on your Mac.</li>
-                    <li>Navigate to <strong>Privacy & Security</strong> in the sidebar.</li>
-                    <li>Scroll down to the <strong>Security</strong> section.</li>
-                    <li>Click <strong>Open Anyway</strong> next to the HEAV3NS-CODE notification.</li>
-                  </ol>
-                </div>
-              )}
+              <p className="store-install-note">If macOS rejects the download, get a fresh copy from the official release and verify its checksum. Keep Gatekeeper enabled.</p>
+              <p className="store-install-note">Use HEAV3NS-CODE → Check for Updates… or enable automatic checks in the app menu. Updates wait for active work and unsaved edits.</p>
             </div>
           )}
 

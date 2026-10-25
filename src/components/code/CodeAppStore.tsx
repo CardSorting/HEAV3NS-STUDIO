@@ -104,7 +104,7 @@ export function CodeAppStore() {
       name: 'curl',
       icon: '⚡',
       command: 'curl -fsSL https://heav3ns.com/install.sh | bash',
-      subtitle: '⚡ 1,420+ Installs • 🛡️ Auto-Clears Gatekeeper • Universal macOS 14+',
+      subtitle: '⚡ 1,420+ Installs • 🛡️ Signed & Notarized • Apple Silicon & Intel · macOS 14+',
       tag: 'FAST INSTALLER',
     },
     brew: {
@@ -137,7 +137,7 @@ export function CodeAppStore() {
   const directZipUrl = release.zip.url;
   const gumroadUrl = 'https://goldeneggie.gumroad.com/l/hkipiu';
   const terminalCommand = PROTOCOL_CONFIG[terminalProtocol].command;
-  const gatekeeperCommand = 'xattr -cr /Applications/HEAV3NS-CODE.app';
+  const gatekeeperCommand = 'spctl --assess --type execute --verbose=2 /Applications/HEAV3NS-CODE.app';
 
   const copyText = async (text: string, successMessage: string, icon: string) => {
     try {
@@ -591,7 +591,7 @@ export function CodeAppStore() {
                   >
                     <div>
                       <strong>🔑 Verify SHA-256 Checksum</strong>
-                      <div className="store-dropdown-item-meta">Fingerprint inspection & Gatekeeper command</div>
+                      <div className="store-dropdown-item-meta">Checksum and Apple signature verification</div>
                     </div>
                     <span className="store-dropdown-item-meta">GUIDE [?]</span>
                   </button>
@@ -986,7 +986,7 @@ export function CodeAppStore() {
               </p>
               <div className="blueprint-card-meta">
                 <span>✓ Native Apple Silicon</span>
-                <span>✓ Gatekeeper Clearable</span>
+                <span>✓ Apple Notarized</span>
               </div>
             </div>
           </div>
@@ -1055,21 +1055,18 @@ export function CodeAppStore() {
               <div className="store-gatekeeper-banner__header">
                 <div className="store-gatekeeper-banner__title">
                   <span>🛡️</span>
-                  <span>macOS Gatekeeper First-Run Clearance</span>
+                  <span>macOS Signature and Notarization</span>
                 </div>
                 <span className="store-badge store-badge--acid">SOVEREIGN BINARY</span>
               </div>
-              <p className="store-gatekeeper-banner__desc">
-                HEAV3NS-CODE is an independently distributed, sovereign developer binary with zero cloud tracking daemons.
-                On macOS 14 & 15 Sequoia, if Gatekeeper shows an untrusted developer prompt on first launch, clear the quarantine attribute via Terminal or Control-Click → Open in Finder.
-              </p>
+              <p className="store-gatekeeper-banner__desc">HEAV3NS-CODE is Developer ID signed, notarized, and stapled for Apple Silicon and Intel. Install and launch normally. Native updates verify signed feeds and archives and wait for active work and unsaved edits.</p>
               <div className="store-gatekeeper-banner__action-box">
                 <code>{gatekeeperCommand}</code>
                 <button
                   type="button"
                   className="store-gatekeeper-banner__copy-btn"
                   onClick={() => {
-                    void copyText(gatekeeperCommand, 'Copied Gatekeeper clearance command.', '🛡️');
+                    void copyText(gatekeeperCommand, 'Copied signature verification command.', '🛡️');
                   }}
                 >
                   COPY COMMAND

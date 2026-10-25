@@ -19,6 +19,7 @@ export interface ReleaseManifest {
   releasedAt: string;
   architecture: string;
   minSystemVersion: string;
+  architectures?: Partial<Record<'arm64' | 'x86_64', { dmg: ReleaseAsset; zip: ReleaseAsset }>>;
   dmg: ReleaseAsset;
   zip: ReleaseAsset;
   oneLineCommand: string;
@@ -28,38 +29,79 @@ export interface ReleaseManifest {
 }
 
 const DEFAULT_RELEASE: ReleaseManifest = {
-  version: '0.2.0',
-  versionTag: 'v0.2.0',
-  buildNumber: 2,
-  releasedAt: '2026-10-16T18:35:47Z',
-  architecture: 'Apple Silicon (arm64)',
-  minSystemVersion: '14.0',
-  dmg: {
-    filename: 'HEAV3NS-CODE-v0.2.0-macOS-arm64.dmg',
-    url: 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg',
-    versionedUrl: 'https://releases.heav3ns.com/HEAV3NS-CODE-v0.2.0-macOS-arm64.dmg',
-    canonicalUrl: 'https://heav3ns.com/download/dmg',
-    sha256: 'ce8f6523249aa1b253281b3d351f2aebee4af63c7c25d4be65871d122808cde1',
-    sizeBytes: 76381227,
-    sizeFormatted: '73M',
+  "version": "15.0.2",
+  "versionTag": "v15.0.2",
+  "buildNumber": 1502,
+  "releasedAt": "2026-10-25T09:45:38Z",
+  "architecture": "Apple Silicon (arm64)",
+  "minSystemVersion": "14.0",
+  "dmg": {
+    "filename": "HEAV3NS-CODE-macOS-arm64.dmg",
+    "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.dmg",
+    "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.dmg",
+    "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.dmg",
+    "sha256": "59f74f4c8d0a1d4e6eab03f86a154c660113c3c5ad08fbcb88f59eceea0fa5a1",
+    "sizeBytes": 76371869,
+    "sizeFormatted": "73M"
   },
-  zip: {
-    filename: 'HEAV3NS-CODE-v0.2.0-macOS-arm64.zip',
-    url: 'https://releases.heav3ns.com/HEAV3NS-CODE-latest.zip',
-    versionedUrl: 'https://releases.heav3ns.com/HEAV3NS-CODE-v0.2.0-macOS-arm64.zip',
-    canonicalUrl: 'https://heav3ns.com/download/zip',
-    sha256: '09e2ba4bf401d2766aa49a1737a5eeaa2c45f0fae3d141de7e6d716418d89bba',
-    sizeBytes: 55748636,
-    sizeFormatted: '54M',
+  "zip": {
+    "filename": "HEAV3NS-CODE-macOS-arm64.zip",
+    "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.zip",
+    "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.zip",
+    "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.zip",
+    "sha256": "ab21e594240d527cdd8e7b73220aba9e0cfafedc567edabd5636677f4bbfb7fd",
+    "sizeBytes": 55803077,
+    "sizeFormatted": "53M"
   },
-  oneLineCommand: 'curl -fsSL https://heav3ns.com/install.sh | bash',
-  verifyCommand:
-    'echo "ce8f6523249aa1b253281b3d351f2aebee4af63c7c25d4be65871d122808cde1  $HOME/Downloads/HEAV3NS-CODE-latest.dmg" | shasum -a 256 --check',
-  isLiveUpdated: false,
-  isLoading: true,
+  "architectures": {
+    "arm64": {
+      "dmg": {
+        "filename": "HEAV3NS-CODE-macOS-arm64.dmg",
+        "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.dmg",
+        "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.dmg",
+        "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.dmg",
+        "sha256": "59f74f4c8d0a1d4e6eab03f86a154c660113c3c5ad08fbcb88f59eceea0fa5a1",
+        "sizeBytes": 76371869,
+        "sizeFormatted": "73M"
+      },
+      "zip": {
+        "filename": "HEAV3NS-CODE-macOS-arm64.zip",
+        "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.zip",
+        "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.zip",
+        "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.zip",
+        "sha256": "ab21e594240d527cdd8e7b73220aba9e0cfafedc567edabd5636677f4bbfb7fd",
+        "sizeBytes": 55803077,
+        "sizeFormatted": "53M"
+      }
+    },
+    "x86_64": {
+      "dmg": {
+        "filename": "HEAV3NS-CODE-macOS-x86_64.dmg",
+        "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-x86_64.dmg",
+        "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-x86_64.dmg",
+        "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-x86_64.dmg",
+        "sha256": "6136710c5c90539e3348a8f426645dff6eca758439f591af86f5779a60dfb9f4",
+        "sizeBytes": 79495437,
+        "sizeFormatted": "76M"
+      },
+      "zip": {
+        "filename": "HEAV3NS-CODE-macOS-x86_64.zip",
+        "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-x86_64.zip",
+        "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-x86_64.zip",
+        "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-x86_64.zip",
+        "sha256": "c4f0c8b32b76ae727f350f73f25b1ad0501237055d500eb6e8ed3a847178c73f",
+        "sizeBytes": 57751149,
+        "sizeFormatted": "55M"
+      }
+    }
+  },
+  "oneLineCommand": "curl --proto '=https' --proto-redir '=https' -fsSL https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/install.sh | bash -s -- v15.0.2",
+  "verifyCommand": "printf '%s  %s\\n' '59f74f4c8d0a1d4e6eab03f86a154c660113c3c5ad08fbcb88f59eceea0fa5a1' \"$HOME/Downloads/HEAV3NS-CODE-macOS-arm64.dmg\" | shasum -a 256 --check",
+  "isLiveUpdated": false,
+  "isLoading": true
 };
 
-const CACHE_KEY = 'heav3ns_latest_release_v2';
+const CACHE_KEY = 'heav3ns_latest_release_v3';
 const CACHE_TTL_MS = 60 * 1000; // 1 minute in-session refresh
 const REQUEST_TIMEOUT_MS = 7000;
 
@@ -119,7 +161,7 @@ function getLiveReleaseData(): Promise<Record<string, unknown> | null> {
 function parseManifestData(data: Record<string, unknown>): ReleaseManifest | null {
   if (!data || typeof data !== 'object') return null;
 
-  if (typeof data.version !== 'string' || !data.version.trim()) return null;
+  if (typeof data.version !== 'string' || !/^v?\d+\.\d+\.\d+$/.test(data.version)) return null;
   const version = data.version;
   const versionTag = version.startsWith('v') ? version : `v${version}`;
   const buildNumber = typeof data.buildNumber === 'number' ? data.buildNumber : DEFAULT_RELEASE.buildNumber;
@@ -153,12 +195,32 @@ function parseManifestData(data: Record<string, unknown>): ReleaseManifest | nul
     sizeFormatted: (zipRaw.sizeFormatted as string) || DEFAULT_RELEASE.zip.sizeFormatted,
   };
 
+  const architectures: ReleaseManifest['architectures'] = {};
+  const rawArchitectures = data.architectures as Record<string, Record<string, unknown>> | undefined;
+  for (const arch of ['arm64', 'x86_64'] as const) {
+    const raw = rawArchitectures?.[arch];
+    if (!raw) continue;
+    const parsed: Partial<Record<'dmg' | 'zip', ReleaseAsset>> = {};
+    for (const kind of ['dmg', 'zip'] as const) {
+      const value = raw[kind] as Record<string, unknown> | undefined;
+      if (!value || typeof value.filename !== 'string' || value.filename !== `HEAV3NS-CODE-macOS-${arch}.${kind}`
+          || typeof value.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(value.sha256)
+          || typeof value.url !== 'string' || value.url !== `https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/${versionTag}/${value.filename}`) continue;
+      parsed[kind] = {
+        filename: value.filename, url: value.url, versionedUrl: value.url, canonicalUrl: value.url,
+        sha256: value.sha256, sizeBytes: Number(value.sizeBytes) || 0, sizeFormatted: String(value.sizeFormatted || ''),
+      };
+    }
+    if (parsed.dmg && parsed.zip) architectures[arch] = { dmg: parsed.dmg, zip: parsed.zip };
+  }
+
   const oneLineCommand = (data.oneLineCommand as string) || DEFAULT_RELEASE.oneLineCommand;
   const verifyCommand =
     (data.verifyCommand as string) ||
     `echo "${dmg.sha256}  $HOME/Downloads/HEAV3NS-CODE-latest.dmg" | shasum -a 256 --check`;
 
   return {
+    architectures,
     version,
     versionTag,
     buildNumber,
@@ -238,4 +300,14 @@ export function useLatestRelease(): ReleaseManifest {
   }, []);
 
   return release;
+}
+
+export function selectReleaseArchitecture(release: ReleaseManifest, architecture: 'arm64' | 'x86_64'): ReleaseManifest {
+  const assets = release.architectures?.[architecture];
+  if (!assets) return release;
+  return {
+    ...release, ...assets,
+    architecture: architecture === 'arm64' ? 'Apple Silicon (arm64)' : 'Intel (x86_64)',
+    verifyCommand: `printf '%s  %s\\n' '${assets.dmg.sha256}' "$HOME/Downloads/${assets.dmg.filename}" | shasum -a 256 --check`,
+  };
 }
