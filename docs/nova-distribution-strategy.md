@@ -103,3 +103,14 @@ Nova → Check for Updates… or enable automatic checks in the Nova menu. Autom
 downloads start disabled and can be enabled by the user; update restarts wait for
 active work and unsaved edits. The verified installer remains available as a
 recovery path.
+
+Final native-update website deployment:
+
+- Website source `1760c8d`; Cloudflare Worker version
+  `855b66f7-afbe-4032-9fd5-218c7d80567c`.
+- Live Chrome verification confirmed 2.0.1 release discovery, correct Apple Silicon
+  and Intel download links, native-update guidance, and the literal newline escape
+  in the copyable checksum command. Production build and project checks passed.
+- The native client also verified the up-to-date state and handled an unreachable
+  feed without replacing the test bundle. The final generator rejected tampered
+  historical feeds before re-signing and passed against actual signed 2.0.1 history.
