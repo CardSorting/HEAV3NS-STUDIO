@@ -1,9 +1,2 @@
-# Cloudflare Pages / Workers Assets Redirect Rules
-/download/dmg https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg 302
-/download/latest https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg 302
-/download/mac-arm64 https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg 302
-/download/zip https://releases.heav3ns.com/HEAV3NS-CODE-latest.zip 302
-/releases/latest.dmg https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg 302
-/releases/latest.zip https://releases.heav3ns.com/HEAV3NS-CODE-latest.zip 302
-/code/download https://releases.heav3ns.com/HEAV3NS-CODE-latest.dmg 302
+# Release download aliases are resolved by src/worker.ts against verified metadata.
 /install /install.sh 302

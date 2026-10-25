@@ -498,6 +498,7 @@ export default {
     if (
       url.pathname === '/download/dmg' ||
       url.pathname === '/download/latest' ||
+      url.pathname === '/code/download' ||
       url.pathname === '/download/mac-arm64' ||
       url.pathname === '/releases/latest.dmg' ||
       (url.pathname === '/download' &&
@@ -507,7 +508,6 @@ export default {
         status: 302,
         headers: {
           Location: releaseDownloadURL(await getLatestReleaseManifest(env), 'dmg', url.searchParams.get('arch')),
-          'Content-Disposition': 'attachment; filename="HEAV3NS-CODE-latest.dmg"',
           'Cache-Control': 'no-store',
           ...CORS_HEADERS,
         },
@@ -524,7 +524,6 @@ export default {
         status: 302,
         headers: {
           Location: releaseDownloadURL(await getLatestReleaseManifest(env), 'zip', url.searchParams.get('arch')),
-          'Content-Disposition': 'attachment; filename="HEAV3NS-CODE-latest.zip"',
           'Cache-Control': 'no-store',
           ...CORS_HEADERS,
         },
