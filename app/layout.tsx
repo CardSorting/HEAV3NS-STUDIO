@@ -8,6 +8,7 @@ import { SiteFooter } from '../src/components/navigation/SiteFooter';
 import { MajoGlobalTrigger } from '../src/components/navigation/MajoGlobalTrigger';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://heav3ns.com'),
   title: 'HEAV3NS — Experimental Media Lab',
   description:
     'We build software, systems, media, and physical artifacts for the agent age. Build the artifact. Release it. See what survives.',
