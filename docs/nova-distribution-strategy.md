@@ -58,5 +58,24 @@ opt-in checks, a manual check command, and user-approved installation after work
 saved. See the public [update strategy](https://github.com/CardSorting/NOVA-Releases/blob/main/UPDATES.md).
 
 Publication verification: all four public archives and the installer were downloaded
-without credentials and passed the public SHA-256 manifest. Website deployment and
-live route verification are recorded below once complete.
+without credentials and passed the public SHA-256 manifest. The downloaded Apple Silicon and Intel apps passed the pinned Developer Team and
+bundle-identity requirement and Gatekeeper assessment. Both public DMG staples
+validated.
+
+HEAV3NS production deployment on 2026-10-25:
+
+- Website source: `94a6299` in `CardSorting/HEAV3NS-STUDIO`.
+- Cloudflare Worker version: `1defcc04-1ba7-4525-939a-ec5afefe0ba7`.
+- Both `https://heav3ns.com/nova` and `https://www.heav3ns.com/nova` serve the new page.
+- Live Chrome verification passed release discovery, both architecture choices,
+  DMG/ZIP/checksum links, the version-pinned installer, desktop/mobile layout,
+  and absence of browser runtime errors.
+- Local production-build checks also passed empty-release recovery, GitHub rate-limit
+  recovery, and highest-complete-version selection. Production build, project type
+  and formatting checks, and the deployment dry run passed.
+
+A complete installation from the public installer into a temporary Applications
+directory passed. A second run skipped the already-installed version without
+replacement. Nine focused installer tests, three bundle-installation tests, and
+56 Studio JavaScript tests passed. The source and distribution repositories retain
+the tested update policy; native auto-updates remain a documented future release.
