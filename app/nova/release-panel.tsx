@@ -191,7 +191,7 @@ export default function NovaReleasePanel() {
 
   const installerCommand = release ? installerCommandFor(release.tag_name) : null;
   const verificationCommand = primaryAsset && digest
-    ? `printf '%s  %s\n' '${digest}' "$HOME/Downloads/${primaryAsset.name}" | shasum -a 256 --check`
+    ? `printf '%s  %s\\n' '${digest}' "$HOME/Downloads/${primaryAsset.name}" | shasum -a 256 --check`
     : null;
   const date = formatDate(release?.published_at ?? null);
   const releaseLink = release?.html_url || releasesUrl;
