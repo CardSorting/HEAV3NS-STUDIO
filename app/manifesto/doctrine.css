@@ -26,12 +26,12 @@
   .heav3ns-manifesto-surface .masthead__slash,
   .heav3ns-manifesto-surface .masthead__reading-metric,
   .heav3ns-manifesto-surface .masthead__edition,
-  .heav3ns-manifesto-surface .masthead__actions > a:not(.masthead__nav-link--accent) { display: none; }
+  .heav3ns-manifesto-surface .masthead__actions > a:not(.masthead__nav-link--accent, .masthead__nav-link--gov) { display: none; }
   .heav3ns-manifesto-surface .masthead__status-btn .status-label,
   .heav3ns-manifesto-surface .masthead__status-btn .status-dot { display: none; }
   .heav3ns-manifesto-surface .masthead__status-btn::before { content: 'Chapters'; font: 12px var(--sans); }
   .heav3ns-manifesto-surface .masthead__status-btn { min-height: 44px; }
-  .heav3ns-manifesto-surface .masthead__actions { gap: 0; }
+  .heav3ns-manifesto-surface .masthead__actions { gap: 6px; }
   .heav3ns-manifesto-surface .masthead__nav-link--accent { min-height: 44px; display: inline-flex; align-items: center; font-size: 9px; padding-inline: 8px; }
   .heav3ns-manifesto-surface .masthead__chapter-dropdown { position: fixed; top: 58px; left: 12px; right: 12px; width: auto; max-width: none; max-height: calc(100dvh - 150px); overflow-y: auto; }
 }

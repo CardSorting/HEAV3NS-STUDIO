@@ -202,6 +202,19 @@ export default function ManifestoPage() {
               </div>
               <div className="chapter-dropdown-footer">
                 <Link
+                  href="/governance"
+                  className="dropdown-amendments-link"
+                  style={{ color: '#d4af37', background: 'rgba(212, 175, 55, 0.08)' }}
+                  onClick={() => {
+                    sound.playClick(1050, 0.02);
+                    mandateAudio.pause(true);
+                    setShowChapterMenu(false);
+                  }}
+                >
+                  <span className="ch-num" style={{ color: '#d4af37' }}>GOV</span>
+                  <span className="ch-title">FOUNDATIONAL GOVERNANCE (COMM-001) →</span>
+                </Link>
+                <Link
                   href="/amendments"
                   className="dropdown-amendments-link"
                   onClick={() => {
@@ -233,6 +246,18 @@ export default function ManifestoPage() {
 
         <div className="masthead__actions">
           <span className="masthead__reading-metric">{Math.round(scrollProgress)}% READ</span>
+          <Link
+            href="/governance"
+            className="masthead__nav-link masthead__nav-link--accent masthead__nav-link--gov"
+            style={{ color: '#d4af37', fontWeight: 700 }}
+            onClick={() => {
+              sound.playClick(1050, 0.02);
+              mandateAudio.pause(true);
+            }}
+            title="Executive Commission 001: Foundational Governance Model"
+          >
+            👑 GOVERNANCE →
+          </Link>
           <Link
             href="/majo"
             className="masthead__nav-link masthead__nav-link--accent"

@@ -52,17 +52,42 @@ export function BoardHeaderMasthead({
       {/* Status Telemetry */}
       <div className="board-masthead__status" aria-live="polite">
         <span className="board-masthead__dot" aria-hidden="true" />
-        <span>1 RATIFIED MEMBER // SLC, UTAH // 432.00 MHz</span>
+        <span>2 VERIFIED MEMBERS // SLC, UTAH // 432.00 MHz</span>
       </div>
 
       {/* Actions */}
       <nav className="board-masthead__actions" aria-label="Board Navigation Links">
         <Link
-          href="/about"
+          href="/governance"
+          className="board-nav-link"
+          style={{
+            color: '#d4af37',
+            fontWeight: 700,
+            background: 'rgba(212, 175, 55, 0.1)',
+            border: '1px solid rgba(212, 175, 55, 0.35)',
+            boxShadow: '0 0 10px rgba(212, 175, 55, 0.1)',
+          }}
+          onClick={() => sound.playClick(1050, 0.02)}
+          title="Executive Commission 001: Foundational Organizational Model"
+        >
+          👑 GOVERNANCE
+        </Link>
+        <Link
+          href="/practitioners"
           className="board-nav-link"
           onClick={() => sound.playClick(1000, 0.02)}
+          title="Section 5: Practitioner Sovereignty & Autonomy Covenant"
         >
-          ABOUT
+          PRACTITIONERS
+        </Link>
+        <Link
+          href="/practitioners/agents"
+          className="board-nav-link"
+          style={{ color: '#4fc3f7' }}
+          onClick={() => sound.playClick(1000, 0.02)}
+          title="Autonomous AI Agent Covenants & 5 Invariant Rules"
+        >
+          AGENTS (AI)
         </Link>
         <Link
           href="/manifesto"
@@ -77,6 +102,13 @@ export function BoardHeaderMasthead({
           onClick={() => sound.playClick(1000, 0.02)}
         >
           PAPERS
+        </Link>
+        <Link
+          href="/about"
+          className="board-nav-link"
+          onClick={() => sound.playClick(1000, 0.02)}
+        >
+          ABOUT
         </Link>
         <Link
           href="/majo"

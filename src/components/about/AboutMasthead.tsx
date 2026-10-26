@@ -275,7 +275,7 @@ export function AboutMasthead({
           )}
         </div>
 
-        {/* 2. Doctrine Group Flyout */}
+        {/* 2. Doctrine Group Flyout (Multi-Column Architecture: Stripe / Linear / Vercel Pattern) */}
         <div
           className="bts-nav-dropdown-wrapper"
           onMouseEnter={() => openDropdown('doctrine')}
@@ -290,6 +290,7 @@ export function AboutMasthead({
             aria-haspopup="true"
             onClick={() => toggleDropdown('doctrine')}
           >
+            <span className="bts-nav-badge-pill bts-nav-badge-pill--gold">COMM-001</span>
             <span>DOCTRINE</span>
             <span className="bts-dropdown-caret" aria-hidden="true">
               {activeDropdown === 'doctrine' ? '▴' : '▾'}
@@ -298,100 +299,249 @@ export function AboutMasthead({
 
           {activeDropdown === 'doctrine' && (
             <div
-              className="bts-nav-flyout-menu"
+              className="bts-nav-flyout-menu bts-nav-flyout-menu--multi-col"
               role="menu"
               onMouseEnter={() => openDropdown('doctrine')}
               onMouseLeave={closeDropdownWithDelay}
             >
               <div className="bts-flyout-header">
-                <span>INSTITUTIONAL DOCTRINE</span>
-                <span className="bts-flyout-header__badge">COVENANTS</span>
+                <span>INSTITUTIONAL DOCTRINE // PHILOSOPHY-GOVERNED SYSTEM</span>
+                <span className="bts-flyout-header__badge bts-flyout-header__badge--gold">RATIFIED MANDATES</span>
               </div>
-              <Link
-                href="/manifesto"
-                role="menuitem"
-                className="bts-flyout-item"
-                onClick={() => {
-                  sound.playClick(1000, 0.02);
-                  closeAll();
-                }}
-              >
-                <div className="bts-flyout-item__content">
-                  <div className="bts-flyout-item__title">
-                    <span>MANIFESTO</span>
-                    <span className="bts-flyout-arrow">→</span>
+
+              <div className="bts-flyout-columns-container">
+                {/* Column 1: RATIFIED GOVERNANCE & ARCHITECTURE (NEW DIRECTIVES) */}
+                <div className="bts-flyout-col">
+                  <div className="bts-flyout-col-header">
+                    <span>GOVERNANCE & ARCHITECTURE</span>
+                    <span className="bts-badge bts-badge--gold">MANDATES</span>
                   </div>
-                  <div className="bts-flyout-item__desc">11 Codices for Augmented Creative Intelligence</div>
+
+                  {/* Featured Card: Executive Commission 001 */}
+                  <Link
+                    href="/governance"
+                    role="menuitem"
+                    className="bts-flyout-item bts-flyout-item--featured bts-flyout-item--featured-gold"
+                    onClick={() => {
+                      sound.playClick(1150, 0.02);
+                      closeAll();
+                    }}
+                  >
+                    <div className="bts-flyout-item__content">
+                      <div className="bts-flyout-item__badge-row">
+                        <span className="bts-badge bts-badge--gold">EXECUTIVE COMMISSION 001</span>
+                        <span className="bts-badge bts-badge--gold-glow">RATIFIED</span>
+                      </div>
+                      <div className="bts-flyout-item__title">
+                        <span style={{ color: '#d4af37', fontWeight: 700 }}>FOUNDATIONAL GOVERNANCE</span>
+                        <span className="bts-flyout-arrow">→</span>
+                      </div>
+                      <div className="bts-flyout-item__desc">
+                        Four-Part Separation of Powers, Philosophy-Governed Cycle & Operational Discipline
+                      </div>
+                    </div>
+                  </Link>
+
+                  {/* Practitioner Sovereignty Covenant */}
+                  <Link
+                    href="/practitioners"
+                    role="menuitem"
+                    className="bts-flyout-item bts-flyout-item--accent-gold"
+                    onClick={() => {
+                      sound.playClick(1050, 0.02);
+                      closeAll();
+                    }}
+                  >
+                    <div className="bts-flyout-item__content">
+                      <div className="bts-flyout-item__badge-row">
+                        <span className="bts-badge bts-badge--gold">SECTION 5</span>
+                        <span className="bts-badge">HUMAN SOVEREIGNTY</span>
+                      </div>
+                      <div className="bts-flyout-item__title">
+                        <span>PRACTITIONER COVENANT</span>
+                        <span className="bts-flyout-arrow">→</span>
+                      </div>
+                      <div className="bts-flyout-item__desc">
+                        Voluntary embodiment, unconstrained creative freedom & negative arbitration rights
+                      </div>
+                    </div>
+                  </Link>
+
+                  {/* Agentic Practitioner Protocol */}
+                  <Link
+                    href="/practitioners/agents"
+                    role="menuitem"
+                    className="bts-flyout-item bts-flyout-item--accent-cyan"
+                    onClick={() => {
+                      sound.playClick(1050, 0.02);
+                      closeAll();
+                    }}
+                  >
+                    <div className="bts-flyout-item__content">
+                      <div className="bts-flyout-item__badge-row">
+                        <span className="bts-badge bts-badge--cyan">AI PROTOCOL</span>
+                        <span className="bts-badge">5 INVARIANTS</span>
+                      </div>
+                      <div className="bts-flyout-item__title">
+                        <span style={{ color: '#4fc3f7' }}>AGENTIC COVENANT (AI)</span>
+                        <span className="bts-flyout-arrow">→</span>
+                      </div>
+                      <div className="bts-flyout-item__desc">
+                        Evidence discipline, founder shield, canonical system prompt & machine-readable spec
+                      </div>
+                    </div>
+                  </Link>
                 </div>
-              </Link>
-              <Link
-                href="/amendments"
-                role="menuitem"
-                className="bts-flyout-item"
-                onClick={() => {
-                  sound.playClick(1000, 0.02);
-                  closeAll();
-                }}
-              >
-                <div className="bts-flyout-item__content">
-                  <div className="bts-flyout-item__title">
-                    <span>AMENDMENTS I–III</span>
-                    <span className="bts-flyout-arrow">→</span>
+
+                {/* Column 2: PHILOSOPHICAL CANON & LEADERSHIP */}
+                <div className="bts-flyout-col">
+                  <div className="bts-flyout-col-header">
+                    <span>CANON & LEADERSHIP</span>
+                    <span className="bts-badge">CONSTITUTION</span>
                   </div>
-                  <div className="bts-flyout-item__desc">Governing axioms on commons & manifested agency</div>
+
+                  {/* Manifesto */}
+                  <Link
+                    href="/manifesto"
+                    role="menuitem"
+                    className="bts-flyout-item"
+                    onClick={() => {
+                      sound.playClick(1000, 0.02);
+                      closeAll();
+                    }}
+                  >
+                    <div className="bts-flyout-item__content">
+                      <div className="bts-flyout-item__badge-row">
+                        <span className="bts-badge">DOC-001</span>
+                        <span className="bts-badge">11 CODICES</span>
+                      </div>
+                      <div className="bts-flyout-item__title">
+                        <span>MANIFESTO</span>
+                        <span className="bts-flyout-arrow">→</span>
+                      </div>
+                      <div className="bts-flyout-item__desc">
+                        11 Codices for Augmented Creative Intelligence
+                      </div>
+                    </div>
+                  </Link>
+
+                  {/* Amendments I–III */}
+                  <Link
+                    href="/amendments"
+                    role="menuitem"
+                    className="bts-flyout-item"
+                    onClick={() => {
+                      sound.playClick(1000, 0.02);
+                      closeAll();
+                    }}
+                  >
+                    <div className="bts-flyout-item__content">
+                      <div className="bts-flyout-item__badge-row">
+                        <span className="bts-badge">DOC-002</span>
+                        <span className="bts-badge bts-badge--acid">RATIFIED</span>
+                      </div>
+                      <div className="bts-flyout-item__title">
+                        <span>AMENDMENTS I–III</span>
+                        <span className="bts-flyout-arrow">→</span>
+                      </div>
+                      <div className="bts-flyout-item__desc">
+                        Governing axioms on commons & manifested agency
+                      </div>
+                    </div>
+                  </Link>
+
+                  {/* Participant Charter */}
+                  <Link
+                    href="/charter"
+                    role="menuitem"
+                    className="bts-flyout-item"
+                    onClick={() => {
+                      sound.playClick(1000, 0.02);
+                      closeAll();
+                    }}
+                  >
+                    <div className="bts-flyout-item__content">
+                      <div className="bts-flyout-item__badge-row">
+                        <span className="bts-badge">DOC-003</span>
+                        <span className="bts-badge">CONDUCT</span>
+                      </div>
+                      <div className="bts-flyout-item__title">
+                        <span>PARTICIPANT CHARTER</span>
+                        <span className="bts-flyout-arrow">→</span>
+                      </div>
+                      <div className="bts-flyout-item__desc">
+                        Public participation covenants & curatorial conduct
+                      </div>
+                    </div>
+                  </Link>
+
+                  {/* Board of Directors */}
+                  <Link
+                    href="/board"
+                    role="menuitem"
+                    className="bts-flyout-item"
+                    onClick={() => {
+                      sound.playClick(1050, 0.02);
+                      closeAll();
+                    }}
+                  >
+                    <div className="bts-flyout-item__content">
+                      <div className="bts-flyout-item__badge-row">
+                        <span className="bts-badge bts-badge--gold">DIRECTORS</span>
+                        <span className="bts-badge">EGG & MAJO</span>
+                      </div>
+                      <div className="bts-flyout-item__title">
+                        <span>BOARD OF DIRECTORS</span>
+                        <span className="bts-flyout-arrow">→</span>
+                      </div>
+                      <div className="bts-flyout-item__desc">
+                        Authorized operational leadership & delegated responsibilities
+                      </div>
+                    </div>
+                  </Link>
                 </div>
-              </Link>
-              <Link
-                href="/charter"
-                role="menuitem"
-                className="bts-flyout-item"
-                onClick={() => {
-                  sound.playClick(1000, 0.02);
-                  closeAll();
-                }}
-              >
-                <div className="bts-flyout-item__content">
-                  <div className="bts-flyout-item__title">
-                    <span>PARTICIPANT CHARTER</span>
-                    <span className="bts-flyout-arrow">→</span>
-                  </div>
-                  <div className="bts-flyout-item__desc">Public participation covenants & curatorial conduct</div>
-                </div>
-              </Link>
-              <Link
-                href="/partnerships"
-                role="menuitem"
-                className="bts-flyout-item"
-                onClick={() => {
-                  sound.playClick(1000, 0.02);
-                  closeAll();
-                }}
-              >
-                <div className="bts-flyout-item__content">
-                  <div className="bts-flyout-item__title">
-                    <span>PARTNERSHIPS POLICY</span>
-                    <span className="bts-flyout-arrow">→</span>
-                  </div>
-                  <div className="bts-flyout-item__desc">Commercial independence & institutional sponsor standards</div>
-                </div>
-              </Link>
-              <Link
-                href="/board"
-                role="menuitem"
-                className="bts-flyout-item"
-                onClick={() => {
-                  sound.playClick(1050, 0.02);
-                  closeAll();
-                }}
-              >
-                <div className="bts-flyout-item__content">
-                  <div className="bts-flyout-item__title">
-                    <span style={{ color: '#d4af37' }}>✦ BOARD OF DIRECTORS</span>
-                    <span className="bts-flyout-arrow">→</span>
-                  </div>
-                  <div className="bts-flyout-item__desc">Authorized operational leadership & delegated responsibilities</div>
-                </div>
-              </Link>
+              </div>
+
+              {/* Flyout Quick Interactive Tools Footer */}
+              <div className="bts-flyout-footer">
+                <Link
+                  href="/governance#tester"
+                  className="bts-flyout-footer__link"
+                  onClick={() => {
+                    sound.playClick(1050, 0.02);
+                    closeAll();
+                  }}
+                  title="Test internal messages against the 3-Sentence Rule"
+                >
+                  <span className="bts-flyout-footer__icon">⚡</span>
+                  <span>THREE-SENTENCE TESTER</span>
+                </Link>
+                <span className="bts-flyout-footer__divider" aria-hidden="true">|</span>
+                <Link
+                  href="/governance#architecture"
+                  className="bts-flyout-footer__link"
+                  onClick={() => {
+                    sound.playClick(1050, 0.02);
+                    closeAll();
+                  }}
+                  title="View 4K Visual Architecture & Operating Cycle Infographics"
+                >
+                  <span className="bts-flyout-footer__icon">📊</span>
+                  <span>4K INFOGRAPHICS</span>
+                </Link>
+                <span className="bts-flyout-footer__divider" aria-hidden="true">|</span>
+                <Link
+                  href="/partnerships"
+                  className="bts-flyout-footer__link"
+                  onClick={() => {
+                    sound.playClick(1000, 0.02);
+                    closeAll();
+                  }}
+                  title="Institutional commercial independence policy"
+                >
+                  <span>SPONSOR POLICY →</span>
+                </Link>
+              </div>
             </div>
           )}
         </div>
@@ -571,8 +721,18 @@ export function AboutMasthead({
         </div>
       </nav>
 
-      {/* 3. Right: Fast Actions & CTA (Direct 1-Click Papers Access) */}
+      {/* 3. Right: Fast Actions & CTA (Direct 1-Click Governance & Papers Access) */}
       <div className="bts-masthead-actions-right">
+        {/* Direct 1-Click Governance Link: Always visible across desktop and mobile */}
+        <Link
+          href="/governance"
+          className="bts-header-nav-item bts-header-nav-item--gov-direct"
+          onClick={() => sound.playClick(1100, 0.02)}
+          title="Direct link to Executive Commission 001 Foundational Governance (/governance)"
+        >
+          <span>👑 GOVERNANCE ↗</span>
+        </Link>
+
         {/* Direct 1-Click Papers Link: Familiar pattern mirroring Stripe Docs / OpenAI Research */}
         <Link
           href="/research"
@@ -646,6 +806,40 @@ export function AboutMasthead({
               </Link>
             </div>
 
+            {/* Directives Highlight: Foundational Governance & Practitioner Covenants */}
+            <div className="bts-mobile-nav-group bts-mobile-nav-group--gov-highlight">
+              <span className="bts-mobile-group-label" style={{ color: '#d4af37' }}>
+                FOUNDATIONAL GOVERNANCE & PRACTITIONERS (COMM-001)
+              </span>
+              <Link href="/governance" className="bts-mobile-nav-link bts-mobile-nav-link--gov" onClick={closeAll}>
+                <div>
+                  <div style={{ color: '#d4af37', fontWeight: 700 }}>👑 EXECUTIVE COMMISSION 001</div>
+                  <div style={{ fontSize: '11px', color: 'var(--silver)', marginTop: '2px' }}>
+                    Philosophy-Governed Separation of Powers & Operating Cycle
+                  </div>
+                </div>
+                <span className="bts-mobile-arrow">→</span>
+              </Link>
+              <Link href="/practitioners" className="bts-mobile-nav-link" onClick={closeAll}>
+                <div>
+                  <div style={{ color: '#f3e5ab', fontWeight: 700 }}>✦ PRACTITIONER SOVEREIGNTY COVENANT</div>
+                  <div style={{ fontSize: '11px', color: 'var(--silver)', marginTop: '2px' }}>
+                    Sec. 5: Creative Freedom, Zero Bureaucracy & Negative Arbitration
+                  </div>
+                </div>
+                <span className="bts-mobile-arrow">→</span>
+              </Link>
+              <Link href="/practitioners/agents" className="bts-mobile-nav-link" onClick={closeAll}>
+                <div>
+                  <div style={{ color: '#4fc3f7', fontWeight: 700 }}>🤖 AGENTIC PRACTITIONER PROTOCOL (AI)</div>
+                  <div style={{ fontSize: '11px', color: 'var(--silver)', marginTop: '2px' }}>
+                    5 Invariants, System Prompt Injection & Machine Alignment Spec
+                  </div>
+                </div>
+                <span className="bts-mobile-arrow">→</span>
+              </Link>
+            </div>
+
             {/* Dedicated Research & Working Papers Group */}
             <div className="bts-mobile-nav-group">
               <span className="bts-mobile-group-label">RESEARCH & WORKING PAPERS</span>
@@ -681,11 +875,11 @@ export function AboutMasthead({
               </Link>
             </div>
 
-            {/* Doctrine & Covenants */}
+            {/* Philosophical Canon & Institutional Leadership */}
             <div className="bts-mobile-nav-group">
-              <span className="bts-mobile-group-label">DOCTRINE & COVENANTS</span>
+              <span className="bts-mobile-group-label">CANONICAL DOCTRINE & LEADERSHIP</span>
               <Link href="/manifesto" className="bts-mobile-nav-link" onClick={closeAll}>
-                <span>MANIFESTO</span>
+                <span>MANIFESTO (11 CODICES)</span>
                 <span className="bts-mobile-arrow">→</span>
               </Link>
               <Link href="/amendments" className="bts-mobile-nav-link" onClick={closeAll}>
@@ -696,12 +890,12 @@ export function AboutMasthead({
                 <span>PARTICIPANT CHARTER</span>
                 <span className="bts-mobile-arrow">→</span>
               </Link>
-              <Link href="/partnerships" className="bts-mobile-nav-link" onClick={closeAll}>
-                <span>PARTNERSHIPS POLICY</span>
+              <Link href="/board" className="bts-mobile-nav-link" onClick={closeAll}>
+                <span style={{ color: '#d4af37' }}>✦ BOARD OF DIRECTORS (EGG & MAJO)</span>
                 <span className="bts-mobile-arrow">→</span>
               </Link>
-              <Link href="/board" className="bts-mobile-nav-link" onClick={closeAll}>
-                <span style={{ color: '#d4af37' }}>✦ BOARD OF DIRECTORS</span>
+              <Link href="/partnerships" className="bts-mobile-nav-link" onClick={closeAll}>
+                <span>PARTNERSHIPS & SPONSOR POLICY</span>
                 <span className="bts-mobile-arrow">→</span>
               </Link>
             </div>

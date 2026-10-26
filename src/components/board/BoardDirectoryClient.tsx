@@ -20,7 +20,7 @@ import { BoardCitationModal } from './BoardCitationModal';
 import { InstitutionalHeraldryDrawer } from './motifs/InstitutionalHeraldryDrawer';
 import { sound } from '../../core/audio';
 
-type CategoryFilter = 'all' | 'operational' | 'synthetic' | 'future';
+type CategoryFilter = 'all' | 'founder' | 'operational' | 'synthetic' | 'future';
 type ViewMode = 'grid' | 'ledger';
 
 export function BoardDirectoryClient() {
@@ -117,7 +117,14 @@ export function BoardDirectoryClient() {
     const q = searchQuery.trim().toLowerCase();
     return BOARD_MEMBERS.filter((m) => {
       // Category filter
-      if (activeCategory === 'operational' && m.institutionalRole !== 'Executive Chair') {
+      if (activeCategory === 'founder' && m.id !== 'egg') {
+        return false;
+      }
+      if (
+        activeCategory === 'operational' &&
+        m.institutionalRole !== 'Executive Chair' &&
+        !m.tags.includes('Operational')
+      ) {
         return false;
       }
       if (activeCategory === 'synthetic' && !m.designation.includes('Synthetic')) {
@@ -195,6 +202,54 @@ export function BoardDirectoryClient() {
             <div className="board-preamble-card__axiom">
               <strong>OPERATIONAL AXIOM:</strong> {INSTITUTIONAL_BOARD_PREAMBLE.authorityAxiom}
             </div>
+
+            {/* Executive Commission 001 Foundational Notice */}
+            <div
+              style={{
+                marginTop: '16px',
+                padding: '12px 16px',
+                background: 'rgba(212, 175, 55, 0.08)',
+                border: '1px solid rgba(212, 175, 55, 0.28)',
+                borderRadius: '6px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '12px',
+              }}
+            >
+              <div>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontFamily: 'var(--mono)',
+                    color: '#d4af37',
+                    fontWeight: 700,
+                    letterSpacing: '0.08em',
+                  }}
+                >
+                  FOUNDATIONAL MANDATE ∕∕ EXECUTIVE COMMISSION 001 (REVISED)
+                </span>
+                <p
+                  style={{
+                    margin: '4px 0 0',
+                    fontSize: '12px',
+                    color: 'var(--bone)',
+                    lineHeight: 1.4,
+                  }}
+                >
+                  Formal establishment of the Philosophy-Governed Model, Four-Part Architecture, and Practitioner Autonomy.
+                </p>
+              </div>
+              <Link
+                href="/governance"
+                className="member-card__primary-btn"
+                style={{ padding: '6px 14px', fontSize: '11px', whiteSpace: 'nowrap' }}
+                onClick={() => sound.playClick(1100, 0.02)}
+              >
+                INSPECT COMMISSION 001 ➔
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -215,6 +270,19 @@ export function BoardDirectoryClient() {
               }}
             >
               ALL MEMBERS ({BOARD_MEMBERS.length})
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === 'founder'}
+              className={`board-filter-btn ${activeCategory === 'founder' ? 'board-filter-btn--active' : ''}`}
+              onClick={() => {
+                sound.playClick(1000, 0.02);
+                setActiveCategory('founder');
+              }}
+            >
+              FOUNDER & PRINCIPAL (1)
             </button>
 
             <button

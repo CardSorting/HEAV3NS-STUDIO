@@ -134,7 +134,7 @@ export default function DownloadPage() {
   return (
     <div className="heav3ns-experience heav3ns-download" style={{ minHeight: '100vh', background: 'var(--ink, #050705)', color: 'var(--bone, #f4f3ec)' }}>
       {/* Global Masthead */}
-      <header className="masthead" role="banner" style={{ borderBottom: '1px solid var(--line-subtle, rgba(244, 243, 236, 0.08))', padding: '1.25rem 2rem' }}>
+      <header className="masthead" role="banner" style={{ borderBottom: '1px solid var(--line-subtle, rgba(244, 243, 236, 0.08))', padding: '1.25rem 2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <Link href="/" style={{ textDecoration: 'none', color: 'var(--bone, #f4f3ec)', fontFamily: 'var(--display)', fontSize: '1.25rem', fontWeight: 800 }}>
             HEAV<span style={{ color: 'var(--acid, #cbff18)' }}>3</span>NS
@@ -146,6 +146,21 @@ export default function DownloadPage() {
           <span style={{ color: 'var(--ash, #666)' }}>∕</span>
           <span style={{ color: 'var(--acid, #cbff18)', fontFamily: 'var(--mono)', fontSize: '0.85rem' }}>DIRECT ONBOARDING COCKPIT</span>
         </div>
+
+        <nav style={{ display: 'flex', alignItems: 'center', gap: '1rem', fontFamily: 'var(--mono)', fontSize: '0.75rem', letterSpacing: '0.08em', overflowX: 'auto', whiteSpace: 'nowrap', flexShrink: 0, scrollbarWidth: 'none' }} aria-label="Download Navigation">
+          <Link href="/governance" style={{ textDecoration: 'none', color: '#d4af37', fontWeight: 700, flexShrink: 0 }}>
+            👑 GOVERNANCE
+          </Link>
+          <Link href="/practitioners" style={{ textDecoration: 'none', color: 'var(--silver, #bbb)', flexShrink: 0 }}>
+            PRACTITIONERS
+          </Link>
+          <Link href="/research" style={{ textDecoration: 'none', color: 'var(--silver, #bbb)', flexShrink: 0 }}>
+            PAPERS
+          </Link>
+          <Link href="/code" style={{ textDecoration: 'none', color: 'var(--silver, #bbb)', flexShrink: 0 }}>
+            APP STORE
+          </Link>
+        </nav>
       </header>
 
       {/* Main Download Cockpit */}

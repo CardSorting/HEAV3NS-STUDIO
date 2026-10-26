@@ -49,6 +49,23 @@ export default function BoardPage() {
         {
           '@type': 'ListItem',
           position: 1,
+          name: 'Egg',
+          item: {
+            '@type': 'Person',
+            name: 'Egg',
+            alternateName: 'Egg',
+            jobTitle: 'Founder, Principal Artist and Producer',
+            worksFor: {
+              '@type': 'Organization',
+              name: 'HEAV3NS',
+            },
+            image: 'https://heav3ns.com/images/egg-founder.jpg',
+            url: 'https://heav3ns.com/board/egg',
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
           name: 'MAJO (María José de la Cruz)',
           item: {
             '@type': 'Person',

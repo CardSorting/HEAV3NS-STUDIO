@@ -31,11 +31,17 @@ export default function DirectoryPage() {
         <div className="masthead__status" aria-live="polite">
           <span className="status-dot status-dot--active" />
           <span className="status-label">
-            37 DESTINATION NODES // SLC, UTAH // 432.00 MHz
+            41 DESTINATION NODES // SLC, UTAH // 432.00 MHz
           </span>
         </div>
 
         <div className="masthead__actions">
+          <Link href="/governance" className="masthead__nav-link" style={{ color: '#d4af37', fontWeight: 700 }}>
+            👑 GOVERNANCE
+          </Link>
+          <Link href="/practitioners" className="masthead__nav-link">
+            PRACTITIONERS
+          </Link>
           <Link href="/code" className="masthead__nav-link">
             CODE
           </Link>

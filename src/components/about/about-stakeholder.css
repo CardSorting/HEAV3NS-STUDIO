@@ -104,8 +104,17 @@
 }
 
 @keyframes btsPulse {
-  0%, 100% { opacity: 0.4; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.15); }
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
 }
 
 /* =========================================================================
@@ -1279,8 +1288,13 @@
 }
 
 @keyframes btsFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .bts-lightbox-modal {
@@ -1864,8 +1878,15 @@
 }
 
 @keyframes btsSlideUp {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .bts-toast__icon {
@@ -2009,6 +2030,7 @@
     opacity: 0;
     transform: translate(-50%, -6px);
   }
+
   to {
     opacity: 1;
     transform: translate(-50%, 0);
@@ -2157,6 +2179,7 @@
     opacity: 0;
     transform: translateY(-12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -2264,15 +2287,19 @@
   .bts-nav-dropdown-wrapper {
     display: none !important;
   }
+
   .bts-nav-hide-mobile {
     display: none !important;
   }
+
   .bts-mobile-menu-toggle {
     display: inline-flex !important;
   }
+
   .bts-masthead-center-nav {
     gap: 0;
   }
+
   .bts-header-nav-item--cinematics {
     padding: 6px 12px;
     font-size: 11px;
@@ -2305,9 +2332,11 @@
   .bts-jump-pills--desktop {
     display: none !important;
   }
+
   .bts-cockpit-dropdown-wrapper {
     display: inline-flex !important;
   }
+
   .bts-telemetry-hide-compact {
     display: none !important;
   }
@@ -2459,10 +2488,12 @@
     gap: 8px;
     justify-content: space-between;
   }
+
   .bts-perspective-btn {
     padding: 5px 10px;
     font-size: 10px;
   }
+
   .bts-perspective-btn__tag {
     display: none;
   }
@@ -2568,5 +2599,163 @@
   border-color: var(--bts-amber);
 }
 
+/* =========================================================================
+   NEW DIRECTIVES: MULTI-COLUMN FLYOUT & 1-CLICK GOVERNANCE HEADER ACTION
+   Modeled after Stripe, Linear, OpenAI & Vercel
+   ========================================================================= */
 
+.bts-nav-flyout-menu--multi-col {
+  min-width: 680px;
+  max-width: 760px;
+  padding: 14px;
+}
 
+@media (min-width: 1200px) {
+  .bts-nav-flyout-menu--multi-col {
+    min-width: 740px;
+  }
+}
+
+.bts-flyout-header__badge--gold {
+  background: rgba(212, 175, 55, 0.15) !important;
+  color: #d4af37 !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+}
+
+.bts-flyout-columns-container {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.bts-flyout-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bts-flyout-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 6px;
+  font: 700 9px/1 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--silver);
+  border-bottom: 1px solid rgba(244, 243, 236, 0.08);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.bts-flyout-item--featured-gold {
+  background: rgba(212, 175, 55, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  border-left: 3px solid #d4af37;
+  margin-bottom: 4px;
+}
+
+.bts-flyout-item--featured-gold:hover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.6);
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.2);
+}
+
+.bts-badge--gold-glow {
+  background: rgba(212, 175, 55, 0.2);
+  color: #f3e5ab;
+  border: 1px solid #d4af37;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
+}
+
+.bts-badge--cyan {
+  background: rgba(79, 195, 247, 0.12);
+  color: #4fc3f7;
+  border: 1px solid rgba(79, 195, 247, 0.35);
+}
+
+.bts-flyout-item--accent-gold:hover {
+  border-left-color: #d4af37;
+}
+
+.bts-flyout-item--accent-cyan:hover {
+  border-left-color: #4fc3f7;
+}
+
+.bts-flyout-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(244, 243, 236, 0.08);
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.06em;
+}
+
+.bts-flyout-footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--silver);
+  text-decoration: none;
+  transition: all 0.15s ease;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.bts-flyout-footer__link:hover {
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.bts-flyout-footer__icon {
+  font-size: 11px;
+}
+
+.bts-flyout-footer__divider {
+  color: rgba(244, 243, 236, 0.15);
+}
+
+.bts-nav-badge-pill--gold {
+  background: rgba(212, 175, 55, 0.15) !important;
+  color: #d4af37 !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+}
+
+/* 1-Click Fast Action Governance Header Pill */
+.bts-header-nav-item--gov-direct {
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.1);
+  color: #f3e5ab;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.12);
+  letter-spacing: 0.06em;
+}
+
+.bts-header-nav-item--gov-direct:hover {
+  background: rgba(212, 175, 55, 0.22);
+  border-color: #d4af37;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Mobile Nav Drawer Enhancements for Directives */
+.bts-mobile-nav-group--gov-highlight {
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(212, 175, 55, 0.04);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.bts-mobile-nav-link--gov {
+  border-left: 2px solid #d4af37;
+  background: rgba(212, 175, 55, 0.06);
+}
+
+.bts-mobile-nav-link--gov:hover {
+  background: rgba(212, 175, 55, 0.12);
+}

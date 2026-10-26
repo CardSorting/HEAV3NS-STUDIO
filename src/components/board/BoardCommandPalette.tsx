@@ -54,16 +54,42 @@ export function BoardCommandPalette({
     const list: BoardCommandItem[] = [
       // 1. Leadership & Dossiers
       {
+        id: 'member-egg',
+        category: 'Leadership & Dossiers',
+        label: 'Egg — Founder, Principal Artist & Producer',
+        description: 'Atelier Egg // Sovereign artistic output & application delivery dossier',
+        icon: '🎨',
+        shortcut: 'E',
+        action: () => {
+          onClose();
+          sound.playClick(1200, 0.02);
+          router.push('/board/egg');
+        },
+      },
+      {
         id: 'member-majo',
         category: 'Leadership & Dossiers',
         label: 'MAJO (María José de la Cruz) — Full Biography',
         description: 'Executive Chair & Cultural Ambassador — 8-Section Master Dossier',
         icon: '👑',
-        shortcut: '↵',
+        shortcut: 'M',
         action: () => {
           onClose();
           sound.playClick(1200, 0.02);
           router.push('/board/majo');
+        },
+      },
+      {
+        id: 'gov-commission-001',
+        category: 'Leadership & Dossiers',
+        label: 'Executive Commission 001: Foundational Governance Model',
+        description: 'Four-part architectural model, museum arbitration rejection, and practitioner autonomy',
+        icon: '📜',
+        shortcut: 'G',
+        action: () => {
+          onClose();
+          sound.playClick(1200, 0.02);
+          router.push('/governance');
         },
       },
       {

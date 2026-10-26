@@ -117,6 +117,14 @@ export function AboutStakeholderDoctrine() {
 
       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center' }}>
         <Link
+          href="/governance"
+          className="bts-cta-btn bts-cta-btn--primary"
+          onClick={() => sound.playClick(1100, 0.02)}
+          title="Executive Commission 001: Foundational Governance Model"
+        >
+          FOUNDATIONAL GOVERNANCE (COMMISSION 001) →
+        </Link>
+        <Link
           href="/charter"
           className="bts-cta-btn bts-cta-btn--secondary"
           onClick={() => sound.playClick(1000, 0.02)}

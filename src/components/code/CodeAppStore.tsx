@@ -356,6 +356,30 @@ export function CodeAppStore() {
           >
             RESEARCH
           </Link>
+          <Link
+            href="/governance"
+            className="masthead__nav-link"
+            style={{ color: '#d4af37', fontWeight: 700, borderColor: 'rgba(212, 175, 55, 0.4)' }}
+            title="Executive Commission 001: Foundational Governance Model"
+          >
+            👑 GOVERNANCE
+          </Link>
+          <Link
+            href="/practitioners"
+            className="masthead__nav-link"
+            style={{ color: '#f3e5ab' }}
+            title="Practitioner Sovereignty & Autonomy Covenant"
+          >
+            PRACTITIONERS
+          </Link>
+          <Link
+            href="/practitioners/agents"
+            className="masthead__nav-link"
+            style={{ color: '#4fc3f7' }}
+            title="Agentic Protocol for AI Agents"
+          >
+            AGENTS (AI)
+          </Link>
           <Link href="/manifesto" className="masthead__nav-link">MANIFESTO</Link>
           <Link href="/self-activate" className="masthead__nav-link">SELF-ACTIVATE</Link>
           <Link href="/about" className="masthead__nav-link">

@@ -138,6 +138,15 @@ function HomeExperience() {
           >
             RESEARCH
           </Link>
+          <Link
+            href="/governance"
+            className="masthead__nav-link"
+            style={{ color: '#d4af37', fontWeight: 700 }}
+            onClick={() => sound.playClick(1050, 0.02)}
+            title="Executive Commission 001: Foundational Governance Model"
+          >
+            👑 GOVERNANCE
+          </Link>
           <details
             className="home-nav-more"
             onBlur={(event) => {
@@ -154,6 +163,10 @@ function HomeExperience() {
           >
             <summary className="masthead__nav-link" aria-label="More destinations">MORE <span aria-hidden="true">⌄</span></summary>
             <nav className="home-nav-more__menu" aria-label="More destinations">
+              <Link href="/governance" style={{ color: '#d4af37', fontWeight: 700 }}>👑 GOVERNANCE</Link>
+              <Link href="/practitioners" style={{ color: '#f3e5ab' }}>✦ PRACTITIONERS</Link>
+              <Link href="/practitioners/agents" style={{ color: '#4fc3f7' }}>🤖 AGENTS (AI)</Link>
+              <Link href="/board" style={{ color: '#d4af37' }}>BOARD OF DIRECTORS</Link>
               <Link href="/cinematics">CINEMATICS</Link>
               <Link href="/nova" onClick={() => sound.playClick(1180, 0.02)}>NOVA STUDIO</Link>
               <Link href="/manifesto" onClick={() => sound.playClick(1050, 0.02)}>MANIFESTO</Link>

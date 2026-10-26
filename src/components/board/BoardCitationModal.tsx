@@ -6,7 +6,7 @@
  */
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { type BoardMember, MAJO_BOARD_MEMBER } from '../../domain/board';
+import { type BoardMember, BOARD_MEMBERS, MAJO_BOARD_MEMBER } from '../../domain/board';
 import { sound } from '../../core/audio';
 
 interface BoardCitationModalProps {
@@ -24,8 +24,13 @@ export function BoardCitationModal({
   member = MAJO_BOARD_MEMBER,
   onToast,
 }: BoardCitationModalProps) {
+  const [activeMemberSlug, setActiveMemberSlug] = useState(member.slug);
   const [format, setFormat] = useState<CitationFormat>('apa');
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setActiveMemberSlug(member.slug);
+  }, [member.slug]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -36,26 +41,30 @@ export function BoardCitationModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
+  const currentMember =
+    BOARD_MEMBERS.find((m) => m.slug === activeMemberSlug) || member;
+
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://heav3ns.com';
-  const profileUrl = `${origin}/board/${member.slug}`;
-  const commissionCode = 'COMM-2026-10-11-DIR-001';
+  const profileUrl = `${origin}/board/${currentMember.slug}`;
+  const commissionCode =
+    currentMember.commission?.commissionId || 'COMM-2026-10-11-DIR-001';
 
   const citationText = useMemo(() => {
     switch (format) {
       case 'apa':
-        return `HEAV3NS Cultural Media Lab. (2026). Board of Directors: ${member.fullName} (${member.publicIdentity}), ${member.institutionalRole}. Commission ${commissionCode}. Retrieved from ${profileUrl}`;
+        return `HEAV3NS Cultural Media Lab. (2026). Board of Directors: ${currentMember.fullName} (${currentMember.publicIdentity}), ${currentMember.institutionalRole}. Commission ${commissionCode}. Retrieved from ${profileUrl}`;
       case 'chicago':
-        return `HEAV3NS Autonomous Cultural Institution. "Board of Directors: ${member.fullName} (${member.publicIdentity})." Operational Leadership Directory, October 11, 2026. ${profileUrl}.`;
+        return `HEAV3NS Autonomous Cultural Institution. "Board of Directors: ${currentMember.fullName} (${currentMember.publicIdentity})." Operational Leadership Directory, October 2026. ${profileUrl}.`;
       case 'bluebook':
         return `HEAV3NS Cultural Media Lab, Board of Directors: Operational Leadership Record, Commission ${commissionCode} (ratified Oct. 2026), available at ${profileUrl}.`;
       case 'bibtex':
-        return `@misc{heav3ns_board_${member.slug}_2026,\n  title = {Board of Directors: ${member.fullName} (${member.publicIdentity}), ${member.institutionalRole}},\n  author = {{HEAV3NS Autonomous Cultural Institution}},\n  year = {2026},\n  month = {October},\n  note = {Institutional Commission ${commissionCode}},\n  url = {${profileUrl}}\n}`;
+        return `@misc{heav3ns_board_${currentMember.slug}_2026,\n  title = {Board of Directors: ${currentMember.fullName} (${currentMember.publicIdentity}), ${currentMember.institutionalRole}},\n  author = {{HEAV3NS Autonomous Cultural Institution}},\n  year = {2026},\n  month = {October},\n  note = {Institutional Commission ${commissionCode}},\n  url = {${profileUrl}}\n}`;
       case 'markdown':
-        return `> "${member.officialBiographyFull[0]}"\n> — [HEAV3NS Board of Directors: ${member.fullName} (${member.publicIdentity})](${profileUrl}) [Commission \`${commissionCode}\`]`;
+        return `> "${currentMember.officialBiographyFull[0]}"\n> — [HEAV3NS Board of Directors: ${currentMember.fullName} (${currentMember.publicIdentity})](${profileUrl}) [Commission \`${commissionCode}\`]`;
       default:
         return profileUrl;
     }
-  }, [format, member, profileUrl]);
+  }, [format, currentMember, profileUrl, commissionCode]);
 
   const handleCopy = async () => {
     try {
@@ -112,13 +121,39 @@ export function BoardCitationModal({
             >
               Cite Institutional Leadership Record
             </h3>
-            <p style={{ fontSize: '13px', color: 'var(--silver)', margin: 0, lineHeight: 1.5 }}>
-              Standardized bibliographic records for {member.fullName} ({member.publicIdentity}),{' '}
-              {member.institutionalRole}.
+            <p style={{ fontSize: '13px', color: 'var(--silver)', margin: '0 0 12px', lineHeight: 1.5 }}>
+              Standardized bibliographic records for {currentMember.fullName} ({currentMember.publicIdentity}),{' '}
+              {currentMember.institutionalRole}.
             </p>
+
+            {/* Member Switcher */}
+            <div style={{ display: 'flex', gap: '8px', marginBottom: '14px' }}>
+              {BOARD_MEMBERS.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  style={{
+                    padding: '4px 10px',
+                    fontFamily: 'var(--mono)',
+                    fontSize: '11px',
+                    borderRadius: '4px',
+                    border: '1px solid',
+                    borderColor: m.slug === activeMemberSlug ? '#d4af37' : 'rgba(212, 175, 55, 0.25)',
+                    background: m.slug === activeMemberSlug ? 'rgba(212, 175, 55, 0.15)' : 'transparent',
+                    color: m.slug === activeMemberSlug ? '#d4af37' : 'var(--ash)',
+                    cursor: 'pointer',
+                  }}
+                  onClick={() => {
+                    sound.playClick(1050, 0.02);
+                    setActiveMemberSlug(m.slug);
+                  }}
+                >
+                  {m.publicIdentity}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Format Selector Pills */}
           <div
             style={{
               display: 'flex',

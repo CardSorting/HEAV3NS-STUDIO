@@ -75,10 +75,17 @@ function BiographySection({ section, member }: { section: BoardBioSection; membe
       ) : (
         <BiographyParagraphs paragraphs={section.paragraphs} />
       )}
-      {section.id === 'visual-identity' && (
+      {section.id === 'visual-identity' && member.slug === 'majo' && (
         <div className="bio-artwork-links">
           <Link href="/board/majo/gallery#majo-gallery-title" className="bio-text-button">
             Explore character artwork
+          </Link>
+        </div>
+      )}
+      {section.id === 'architecture' && member.slug === 'egg' && (
+        <div className="bio-artwork-links">
+          <Link href="/governance" className="bio-text-button">
+            Explore Four-Part Architecture & Commission 001 ➔
           </Link>
         </div>
       )}
@@ -123,7 +130,21 @@ export function BoardMemberBiography({ member }: { member: BoardMember }) {
           </ol>
         </nav>
 
-        <MajoProfileNavigation current="biography" />
+        {member.slug === 'majo' ? (
+          <MajoProfileNavigation current="biography" />
+        ) : (
+          <nav className="majo-profile-nav" aria-label={`${member.publicIdentity} profile navigation`}>
+            <Link href={`/board/${member.slug}`} aria-current="page">
+              Biography
+            </Link>
+            <Link href="/governance">
+              Executive Commission 001
+            </Link>
+            <Link href="/board">
+              Board Directory
+            </Link>
+          </nav>
+        )}
 
         <section
           id="introduction"

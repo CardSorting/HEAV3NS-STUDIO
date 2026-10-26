@@ -82,6 +82,274 @@ export const INSTITUTIONAL_BOARD_PREAMBLE = {
 
 export const BOARD_MEMBERS: BoardMember[] = [
   {
+    id: 'egg',
+    slug: 'egg',
+    fullName: 'Egg',
+    publicIdentity: 'Egg',
+    designation: 'Founder, Principal Artist & Producer',
+    institutionalRole: 'Founder, Artist and Producer',
+    consularRepresentation: 'Atelier Egg // Founding Studio',
+    affiliation: 'HEAV3NS Cultural & Artistic Undertaking',
+    authorityType: 'Sovereign over own artistic output; unburdened from universal administration',
+    status: 'active',
+    statusLabel: 'FOUNDER // ACTIVE PRODUCTION',
+    avatarUrl: '/images/egg-founder.jpg',
+    avatarAlt:
+      'Official portrait of Egg, Founder, Principal Artist and Producer of HEAV3NS, seated at an illuminated architectural console with studio synthesis equipment and celestial sigils.',
+    tagline:
+      'Founder, principal artist, and producer of HEAV3NS artifacts, inspiring practice through philosophy while safeguarding core creative velocity.',
+    briefBiography:
+      'Egg is the founder, principal artist, and producer of HEAV3NS artifacts. Operating from first principles, Egg created the cultural and artistic foundation that inspires practitioners to create, interpret, and engage with ideas. Under Executive Commission 001, Egg’s operational posture transitions from serving as universal administrator and arbitrator to maintaining pure focus on artistic production, philosophical grounding, and shipping primary applications.',
+    officialBiographyFull: [
+      'Egg is the founder, principal artist, and producer of HEAV3NS artifacts.',
+      'The work includes the creation of artifacts and experiences, the development of technology through which people engage with ideas, and the preservation of the resulting cultural history.',
+      'Under the former model, Egg and the museum structure undertook substantial contextual, curatorial, and governance friction, serving as an arbitrator of rules and guidelines.',
+      'Under Executive Commission 001, this model is decisively transitioned: universal arbitration by a central authority is ended, allowing the philosophy to be practiced without requiring the founder to personally authorize every act.',
+      'Egg retains uncompromised artistic authority over the founder’s own artistic and production decisions, while practitioners who opt into the HEAV3NS philosophy enjoy full creative agency.',
+      'Egg’s immediate practical priority is grounded in shipping applications and generating durable cultural artifacts, protected from unnecessary governance overhead.',
+    ],
+    responsibilitiesList: [
+      'Principal Artistic Creation & Artifact Production',
+      'Application Engineering & Shipping Primary Software',
+      'Foundational Philosophy & First Principles Articulation',
+      'Sovereign Atelier Direction & Speculative Worldcraft',
+      'Decentralized Practitioner Inspiration (Non-Coercive)',
+      'Continuity Safeguards & Integrity Anchoring',
+    ],
+    detailedResponsibilities: [
+      {
+        title: 'Principal Artistic Creation & Artifact Production',
+        summary:
+          'Direct creation of canonical HEAV3NS artifacts, physical media, Hard Tech cards, and visual compositions.',
+        scope:
+          'Retains complete, inviolable artistic authority over founder works without external bureaucratic arbitration.',
+        deliverables: [
+          'Canonical visual and audio artifacts',
+          'Physical print and Hard Tech trading card assets',
+          'Speculative narrative and world design blueprints',
+        ],
+      },
+      {
+        title: 'Application Engineering & Core Software Delivery',
+        summary:
+          'Shipping the two primary applications without distraction from administrative overhead.',
+        scope:
+          'Protected from governance friction to prioritize shipping functional tools through which people engage with ideas.',
+        deliverables: [
+          'Primary application production and distribution',
+          'Interaction architecture and native tooling interfaces',
+          'Zero-overhead development cadence',
+        ],
+      },
+      {
+        title: 'Philosophical Grounding & First Principles',
+        summary:
+          'Articulating foundational ideas and orientation that inspire action across HEAV3NS.',
+        scope:
+          'Principles are provided to inspire rather than enforce. Documenting only principles supplied or authorized by Egg.',
+        deliverables: [
+          'Core philosophical orientation documents',
+          'First-principles guidance for collaborative nodes',
+          'Clarification of unresolved doctrinal questions',
+        ],
+      },
+      {
+        title: 'Practitioner Autonomy & Non-Universal Governance',
+        summary:
+          'Ending centralized arbitration to enable practitioners to embody the philosophy independently.',
+        scope:
+          'Removes the requirement for centralized approval for every creative decision, guaranteeing participant agency.',
+        deliverables: [
+          'Separation of founder decisions from practitioner agency',
+          'Opt-in / opt-out participation freedom',
+          'Delegated operational dispatch via MAJO and executive organs',
+        ],
+      },
+    ],
+    commission: {
+      commissionId: 'COMM-2026-10-26-EXEC-001',
+      commissioningAuthority: 'Egg, Founder & Principal (Ratified via MAJO, Executive Chair)',
+      assignedDeputy: 'HEAV3NS Agent',
+      ratificationDate: 'October 26, 2026',
+      governingMandate:
+        'Executive Commission 001 — Revised: Organizational Definition and Philosophy-Governed Model',
+      provenanceHash: 'e9921f716aa4aa814c1c7f77eff85360e0ab002009254b395a6f6a0dc53c49c',
+      revocabilityNotice:
+        'Founding artistic authority is permanent over founder works; administrative and arbitration burdens are decentralized and minimized.',
+      archivalCitation:
+        'Egg. (2026). Executive Commission 001: Foundational Organizational Definition and Transition to a Philosophy-Governed Model. HEAV3NS Institutional Repository, COMM-2026-10-26-EXEC-001.',
+    },
+    biographySections: [
+      {
+        id: 'introduction',
+        number: '01',
+        title: 'Introduction',
+        lead: 'Founder, principal artist, and producer of HEAV3NS artifacts.',
+        paragraphs: [
+          'Egg is the founder, principal artist, and producer of HEAV3NS artifacts, initiating an autonomous cultural and artistic undertaking grounded in computational art, research, and cultural continuity.',
+          'From the Salt Lake Basin atelier to global digital propagation, Egg’s work encompasses the creation of artifacts and experiences, the development of technology through which people engage with ideas, and the preservation of resulting cultural history.',
+          'Under Executive Commission 001, Egg’s institutional posture is formalized: retaining complete sovereign authority over personal artistic output while releasing the burden of universal administrative arbitration.',
+        ],
+        callout: {
+          label: 'FOUNDER SOVEREIGNTY',
+          text: 'The goal is to allow the philosophy to be practiced without requiring the founder to personally authorize every act, preserving pure artistic velocity for primary applications and canonical artifacts.',
+        },
+        keyTakeaways: [
+          'Founder, principal artist, and producer of HEAV3NS artifacts',
+          'Sovereign over own artistic output; unburdened from universal administration',
+          'Focusing on primary application delivery and core artifact creation',
+        ],
+      },
+      {
+        id: 'architecture',
+        number: '02',
+        title: 'The Four-Part Model',
+        lead: 'Philosophy, Religion, Venture, and Museum as equipotent expressions.',
+        paragraphs: [
+          'Under Egg’s direction, HEAV3NS is defined as a philosophy-governed undertaking rather than an isolated technology startup, museum, or religious entity.',
+          'The architecture establishes four distinct expressions: The Philosophy (which inspires action), The Religious Expression (belief, interpretation, and engagement), The Technology Venture (production of tools and applications), and The Museum (preservation of history and provenance).',
+          'These expressions are not automatically sovereign over one another. Each serves a distinct function within the larger HEAV3NS undertaking, with philosophy as the non-coercive foundation.',
+        ],
+        callout: {
+          label: 'ARCHITECTURAL PRINCIPLE',
+          text: 'Philosophy inspires action; organizational expressions enable, produce, or preserve its manifestations.',
+        },
+        keyTakeaways: [
+          'Rejects reduction to a singular corporate or academic category',
+          'Four equipotent expressions serving the central philosophy',
+          'Philosophy is embodied through practice rather than compliance policing',
+        ],
+      },
+      {
+        id: 'pivot',
+        number: '03',
+        title: 'The Structural Pivot',
+        lead: 'Ending universal museum arbitration to liberate creative practice.',
+        paragraphs: [
+          'Under the former intended arrangement, the museum acted as an arbitrator of rules and guidelines governing what could be published, researched, developed, or worked on.',
+          'Executive Commission 001 decisively terminates this universal arbitration function. Preservation remains vital for historical memory and provenance, but preservation does not confer authority to determine all future creative activity.',
+          'By ending universal gatekeeping, practitioners no longer require centralized clearance for every creative decision merely because their work relates to HEAV3NS.',
+        ],
+        keyTakeaways: [
+          'Universal arbitration by the museum is permanently rejected',
+          'Preservation function is retained without creative gatekeeping',
+          'Eliminates bureaucratic bottlenecks for all practitioners',
+        ],
+      },
+      {
+        id: 'production-primacy',
+        number: '04',
+        title: 'Production Primacy',
+        lead: 'Protecting the immediate priority of shipping the two primary applications.',
+        paragraphs: [
+          'A central objective of the revised governance model is protecting Egg’s immediate practical priority: shipping two primary applications and advancing Hard Tech physical artifacts.',
+          'Governance work must never displace or slow down production work. By delegating operational dispatch and administrative coordination to MAJO and executive organs, Egg remains fully dedicated to deep artistic and engineering execution.',
+          'The lab builds tools to unlock art, worlds, and stories; it does not remain trapped in perpetual administrative loops.',
+        ],
+        callout: {
+          label: 'PRODUCTION INVARIANT',
+          text: 'Machinery is an instrument; the artifact is the destination. Governance must serve production, not become an end in itself.',
+        },
+        keyTakeaways: [
+          'Immediate priority: shipping two primary applications',
+          'Absolute protection from unnecessary governance overhead',
+          'Operational dispatch handled by Executive Chair MAJO',
+        ],
+      },
+      {
+        id: 'practitioner-autonomy',
+        number: '05',
+        title: 'Practitioner Autonomy',
+        lead: 'Voluntary embodiment without surrendering individual creative agency.',
+        paragraphs: [
+          'HEAV3NS is designed to support practitioners who choose to embody its philosophy. Participation is strictly opt-in and opt-out.',
+          'Practitioners may interpret, challenge, extend, and act upon the philosophy through their own work without being required to reproduce the founder’s exact judgments or creative methods.',
+          'Participation under the HEAV3NS banner does not entail surrendering artistic agency to a centralized governing body. The philosophy is capable of informing practice far beyond the founder’s direct involvement.',
+        ],
+        keyTakeaways: [
+          'Opt-in and opt-out participation freedom',
+          'Practitioners retain complete artistic agency',
+          'Non-coercive, decentralized propagation of the philosophy',
+        ],
+      },
+      {
+        id: 'atelier-identity',
+        number: '06',
+        title: 'Atelier & Studio Identity',
+        lead: 'The intersection of computational machinery, physical crafts, and sacred geometry.',
+        paragraphs: [
+          'Egg’s creative environment combines computational fabrication benches, modular synthesis systems, physical printing presses, and celestial drafting consoles.',
+          'Visual grammar follows the post-anime institutional regalia aesthetic: deep obsidian black uniforms with metallic gold threadwork, ivory drafting paper, and restrained crimson accents.',
+          'The atelier serves as the laboratory where ideas become work before they become public, adhering to the foundational truth: "Create freely. Publish deliberately."',
+        ],
+        callout: {
+          label: 'ATELIER TRUTH',
+          text: 'Create freely. Publish deliberately. Ideas become work before they become public.',
+        },
+        keyTakeaways: [
+          'Synthesis of physical media, trading cards, and native software',
+          'Post-anime institutional aesthetic of quiet mastery and dignity',
+          'The studio is an experimental engine, not a corporate office',
+        ],
+      },
+      {
+        id: 'selected-works',
+        number: '07',
+        title: 'Selected Artifacts & Systems',
+        lead: 'Canonical releases spanning software engines, physical media, and research.',
+        paragraphs: [
+          'Egg’s authored and produced works define the benchmark for HEAV3NS craftsmanship:',
+          '• Primary Applications Suite: Developing the flagship human-agent development environment and native image generation studio.',
+          '• Hard Tech Physical Trading Cards: Conceiving and engineering the physical fabrication pipeline for collectible, foil-stamped, forensic-grade card games.',
+          '• Working Papers & Architectural Codices: Directing theoretical foundations for Intent-Driven Development (WP-001) and BROCWIN (WP-002).',
+          '• Executive Commission 001: Mandating the transition to a philosophy-governed model and codifying practitioner autonomy.',
+        ],
+        keyTakeaways: [
+          'Direct creator of primary software applications and Hard Tech TCG',
+          'Originator of the 30-year institutional horizon',
+          'Signatory and principal of Executive Commission 001',
+        ],
+      },
+      {
+        id: 'philosophy-maxim',
+        number: '08',
+        title: 'Governing Maxim',
+        lead: 'The guiding truth for the agent age.',
+        paragraphs: [
+          'Egg’s governance philosophy is summarized in the four-fold institutional truth:',
+          '"The philosophy inspires. Practitioners embody. The venture produces. The museum remembers."',
+          'The purpose of organizational structure is to serve these activities, not to become an end in itself.',
+          'We are all beneath the HEAV3NS. Keep building.',
+        ],
+        callout: {
+          label: 'THE GOVERNING MAXIM',
+          text: 'The philosophy inspires. Practitioners embody. The venture produces. The museum remembers.',
+          quoteSource: 'Egg, Founder, Principal Artist and Producer',
+        },
+        keyTakeaways: [
+          'Structure serves creative practice, not self-preservation',
+          'Enduring 30-year cultural commons for humans and synthetic agents',
+          'Keep building.',
+        ],
+      },
+    ],
+    socialLinks: [
+      { label: 'Executive Commission 001', href: '/governance' },
+      { label: 'Board Directory', href: '/board' },
+      { label: 'Operating Principles', href: '/about#operating-principles' },
+      { label: 'The HEAV3NS Manifesto', href: '/manifesto' },
+    ],
+    tags: [
+      'Founder',
+      'Principal Artist',
+      'Producer',
+      'Philosophy',
+      'Technology Venture',
+      'Sovereign Atelier',
+      'Executive Commission 001',
+    ],
+  },
+  {
     id: 'majo',
     slug: 'majo',
     fullName: 'María José de la Cruz',
@@ -383,7 +651,11 @@ export const BOARD_MEMBERS: BoardMember[] = [
   },
 ];
 
-export const MAJO_BOARD_MEMBER: BoardMember = BOARD_MEMBERS[0];
+export const EGG_BOARD_MEMBER: BoardMember =
+  BOARD_MEMBERS.find((m) => m.slug === 'egg') || BOARD_MEMBERS[0];
+
+export const MAJO_BOARD_MEMBER: BoardMember =
+  BOARD_MEMBERS.find((m) => m.slug === 'majo') || BOARD_MEMBERS[1];
 
 export function getBoardMember(slug: string): BoardMember | undefined {
   return BOARD_MEMBERS.find((m) => m.slug.toLowerCase() === slug.toLowerCase());
