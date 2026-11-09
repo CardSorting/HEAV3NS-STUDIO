@@ -2143,6 +2143,30 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   text-transform: uppercase;
 }
 
+.aphorism-founding-creed {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.15rem;
+  background: rgba(212, 175, 55, 0.09);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-left: 3px solid #d4af37;
+  border-radius: 2px;
+}
+
+.aphorism-creed-label {
+  display: block;
+  font: 700 9px/1 var(--mono);
+  letter-spacing: 0.1em;
+  color: #d4af37;
+  margin-bottom: 0.45rem;
+}
+
+.aphorism-founding-creed p {
+  margin: 0;
+  font: 500 12px/1.55 var(--sans);
+  font-style: italic;
+  color: #faebc5;
+}
+
 .propagation__lineage-stage {
   display: flex;
   flex-direction: column;

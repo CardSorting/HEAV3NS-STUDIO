@@ -38,6 +38,10 @@ export function Comp07Propagation() {
           <span className="aphorism-axiom">
             THE SYSTEM DOES NOT DEMAND FIDELITY. IT DEMANDS PROPAGATION.
           </span>
+          <div className="aphorism-founding-creed">
+            <span className="aphorism-creed-label">FOUNDING PHILOSOPHY // MAJO, EXECUTIVE CHAIR:</span>
+            <p>“Build things that don’t need you to survive. Create opportunities for people you will never meet. Leave the door open for discoveries you will never witness.”</p>
+          </div>
         </div>
       </div>
 

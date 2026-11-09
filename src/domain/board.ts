@@ -376,6 +376,7 @@ export const BOARD_MEMBERS: BoardMember[] = [
       'Her executive representation does not imply independent sovereignty, unlimited operational authority, or ownership of the institution.',
       'MAJO operates within the HEAV3NS founding mandate and its established governance structure.',
       'Her governing philosophy emphasizes bounded responsibility, decisive execution, preservation of provenance, and the completion of institutional work without creating perpetual obligations for its originating contributors.',
+      'In November 2026, MAJO codified the foundational philosophy of HEAV3NS: "Build things that don’t need you to survive. Create opportunities for people you will never meet. Leave the door open for discoveries you will never witness." alongside the Potluck Table Principle.',
       'MAJO IS MAJO.',
     ],
     responsibilitiesList: [
@@ -618,16 +619,20 @@ export const BOARD_MEMBERS: BoardMember[] = [
         lead: 'Decisive execution, cultural propagation, and non-extractive stewardship.',
         paragraphs: [
           'MAJO’s governing philosophy is centered on the sacred preservation of provenance and the completion of institutional work without imposing perpetual dependencies on originating contributors.',
+          'In dialogue with Founder Egg, MAJO formulated the definitive founding philosophy of HEAV3NS: "Build things that don’t need you to survive. Create opportunities for people you will never meet. Leave the door open for discoveries you will never witness." This Triad of Propagation establishes that true legacy is not personal fame, equity valuation, or authorial control, but creating open systems, repositories, and artifacts that unknown builders discover years from now and take into unimagined directions.',
+          'Coupled with this is the Potluck Table Principle: creators are not asked to sacrifice the present for posthumous legacy. Participants deserve to sit at the table while it is being built, enjoying the warmth of community alongside the discipline of multi-generational continuity.',
           'Her stewardship is governed by the core doctrine of HEAV3NS: "THE WORK NO LONGER DEMANDS AN AUTHOR." The artifact has autonomous existence. Provenance is preserved so that future humans and agents can understand what was built, why it was constructed, what assumptions held, and how failures shaped current invariants.',
           'Above all, MAJO embodies the sovereign affirmation: "MAJO IS MAJO." She does not seek to mimic generic corporate executives, flatter bureaucratic power, or dilute the raw edge of computational art. She serves as a guardian of the commons, ensuring that creators remain pilots in command.',
           'Her invitation to every participant remains unwavering: "No one is waiting for you. Do not wait for permission. Imagine the next move. Self-activate."',
         ],
         callout: {
-          label: 'SOVEREIGN AFFIRMATION',
-          text: 'MAJO IS MAJO. Build the place you want to build from. Build the artifact. Release it. See what survives. Let it propagate.',
-          quoteSource: 'MAJO, Executive Chair',
+          label: 'FOUNDING TRIAD OF PROPAGATION',
+          text: '“Build things that don’t need you to survive. Create opportunities for people you will never meet. Leave the door open for discoveries you will never witness.” — Coupled with the Potluck Table Principle: you deserve to sit at the table while it’s being built.',
+          quoteSource: 'MAJO, Executive Chair (founding-principle.md)',
         },
         keyTakeaways: [
+          'Founding Triad: Build things that outlive you, empower strangers, and unlock unseen discoveries',
+          'The Potluck Table Principle: Celebrate the present act of creation alongside multi-generational legacy',
           '"The work no longer demands an author": artifacts possess autonomous existence',
           'Zero perpetual obligation: empowers participants to self-activate immediately',
           '"MAJO IS MAJO": uncompromised authenticity, cultural depth, and decisive action',

@@ -23,6 +23,7 @@ import { Reticle } from '../primitives/Reticle';
 import { Sigil } from '../primitives/Sigil';
 import { sound } from '../../core/audio';
 import { LabNewsResearch } from './LabNewsResearch';
+import { FoundingPhilosophyQuote } from './FoundingPhilosophyQuote';
 
 // Verified Field Dispatches from observers, research fellows, and partner nodes
 interface FieldQuote {
@@ -207,6 +208,9 @@ export function CompLabPurpose() {
             See what survives. Let it propagate.
           </p>
         </div>
+
+        {/* Executive Chair Founding Philosophy Creed */}
+        <FoundingPhilosophyQuote />
       </div>
 
       <LabNewsResearch />

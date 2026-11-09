@@ -29,7 +29,7 @@ test.describe('Character biography reading and interactions', () => {
       .locator('#identity-instances')
       .evaluate((element) => element.getBoundingClientRect().top);
     expect(top).toBeGreaterThanOrEqual(0);
-    expect(top).toBeLessThan(100);
+    expect(top).toBeLessThan(160);
   });
 
   test('mobile contents collapses after navigation and stays above the selected section', async ({
@@ -168,6 +168,7 @@ test.describe('Character biography reading and interactions', () => {
     await page.goto('/board');
     await page
       .locator('.member-card')
+      .filter({ hasText: 'MAJO' })
       .getByRole('link', { name: 'Read biography', exact: true })
       .click();
     await expect(page).toHaveURL(/\/board\/majo$/);

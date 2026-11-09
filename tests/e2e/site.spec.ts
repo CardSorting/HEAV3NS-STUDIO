@@ -42,6 +42,29 @@ test.describe('HEAV3NS site navigation and rendering', () => {
       'HEAV3NS is an experimental media lab founded in Utah’s high desert basin',
     );
 
+    // 2b. Executive Chair Founding Philosophy Creed
+    const foundingCreed = purposeSection.locator('.founding-creed');
+    await expect(foundingCreed).toBeVisible();
+    await expect(foundingCreed).toContainText('Build things that don’t need you to survive');
+    await expect(foundingCreed).toContainText(
+      'Create opportunities for people you will never meet',
+    );
+    await expect(foundingCreed).toContainText(
+      'Leave the door open for discoveries you will never witness',
+    );
+    await expect(foundingCreed.locator('.creed-speaker__name')).toContainText(
+      'MAJO (María José de la Cruz)',
+    );
+
+    // Test expanding the Potluck Table context drawer
+    const potluckToggle = foundingCreed.locator('.creed-btn--toggle');
+    await expect(potluckToggle).toContainText('THE POTLUCK TABLE CONTEXT');
+    await potluckToggle.click();
+    await expect(foundingCreed.locator('.founding-creed__drawer')).toBeVisible();
+    await expect(foundingCreed.locator('.drawer-callout')).toContainText(
+      'You deserve to sit at that potluck table while it’s being built',
+    );
+
     // 3. Substrate Marquee Band
     const marquee = page.locator('.purpose__marquee-band');
     await expect(marquee).toBeVisible();

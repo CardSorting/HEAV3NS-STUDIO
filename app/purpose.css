@@ -89,6 +89,364 @@
   padding-left: 20px;
 }
 
+/* 1b. Executive Chair Founding Philosophy Creed */
+.founding-creed {
+  position: relative;
+  margin-top: clamp(28px, 4vw, 44px);
+  background: radial-gradient(130% 120% at 85% 0%, rgba(38, 30, 12, 0.72) 0%, rgba(12, 14, 11, 0.88) 55%, rgba(6, 7, 6, 0.96) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  box-shadow: 0 0 36px rgba(212, 175, 55, 0.09), inset 0 1px 0 rgba(255, 242, 194, 0.2);
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+  contain: layout style;
+}
+
+.founding-creed::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #d4af37 0%, rgba(212, 175, 55, 0.6) 35%, #8b151b 75%, #d4af37 100%);
+}
+
+.founding-creed__aura {
+  position: absolute;
+  right: -50px;
+  top: -60px;
+  opacity: 0.16;
+  pointer-events: none;
+  filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.4));
+  transition: opacity 0.4s ease;
+}
+
+.founding-creed:hover .founding-creed__aura {
+  opacity: 0.24;
+}
+
+.founding-creed__card {
+  position: relative;
+  z-index: 1;
+  padding: clamp(24px, 3.5vw, 40px);
+}
+
+.founding-creed__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: clamp(18px, 2.5vw, 28px);
+}
+
+.founding-creed__tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.founding-creed__tag-pill {
+  font: 700 9px/1 var(--mono, monospace);
+  letter-spacing: 0.12em;
+  padding: 4px 8px;
+  background: rgba(244, 243, 236, 0.06);
+  border: 1px solid var(--line-subtle, rgba(244, 243, 236, 0.12));
+  color: var(--silver, #bec2b7);
+  text-transform: uppercase;
+}
+
+.founding-creed__tag-pill--gold {
+  border-color: rgba(212, 175, 55, 0.45);
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.founding-creed__quote {
+  margin: 0 0 clamp(24px, 3vw, 36px);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.2vw, 14px);
+  border: none;
+}
+
+.creed-line {
+  display: block;
+  font: 700 clamp(20px, 2.4vw, 32px)/1.28 'HEAV3NS Display', var(--display, Impact, sans-serif);
+  letter-spacing: -0.015em;
+  color: var(--bone, #f4f3ec);
+  text-wrap: balance;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.creed-line--1 {
+  color: #fff8e1;
+}
+
+.creed-line--2 {
+  color: var(--bone, #f4f3ec);
+  padding-left: clamp(0px, 1.5vw, 20px);
+}
+
+.creed-line--3 {
+  color: #faebc5;
+  padding-left: clamp(0px, 3vw, 40px);
+  text-shadow: 0 0 24px rgba(212, 175, 55, 0.2);
+}
+
+.founding-creed:hover .creed-line--3 {
+  color: #ffe082;
+}
+
+.founding-creed__attribution {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.creed-speaker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.creed-speaker__avatar-wrap {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #d4af37;
+  padding: 2px;
+  background: #070807;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
+  flex-shrink: 0;
+}
+
+.creed-speaker__avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.creed-speaker__status {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--acid, #cbff18);
+  border: 2px solid #070807;
+  box-shadow: 0 0 8px var(--acid, #cbff18);
+}
+
+.creed-speaker__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.creed-speaker__title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.creed-speaker__name {
+  font: 700 15px/1.2 var(--sans, sans-serif);
+  color: #fff2c2;
+  letter-spacing: 0.02em;
+}
+
+.creed-speaker__badge {
+  font: 700 9px/1 var(--mono, monospace);
+  letter-spacing: 0.1em;
+  padding: 3px 6px;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid #d4af37;
+  color: #d4af37;
+}
+
+.creed-speaker__sub {
+  margin: 0;
+  font: 400 11px/1.4 var(--mono, monospace);
+  color: var(--silver, #bec2b7);
+}
+
+.founding-creed__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.creed-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  font: 700 10px/1 var(--mono, monospace);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(244, 243, 236, 0.2);
+  background: rgba(22, 24, 20, 0.7);
+  color: var(--bone, #f4f3ec);
+}
+
+.creed-btn:hover {
+  background: rgba(36, 38, 30, 0.95);
+  border-color: #d4af37;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.creed-btn--toggle {
+  border-color: rgba(212, 175, 55, 0.4);
+  color: #f3e5ab;
+}
+
+.creed-btn--active {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: #d4af37;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+}
+
+.creed-btn__icon {
+  font-size: 11px;
+  color: #d4af37;
+}
+
+.creed-btn--link-gold {
+  border-color: #d4af37;
+  color: #d4af37;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.creed-btn--link-gold:hover {
+  background: #d4af37;
+  color: #070807;
+  border-color: #d4af37;
+}
+
+/* Expandable Drawer: The Potluck Table */
+.founding-creed__drawer {
+  margin-top: 24px;
+  padding: 24px;
+  background: rgba(9, 11, 9, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-left: 3px solid #d4af37;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+  animation: creed-drawer-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes creed-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+  font: 700 9px var(--mono, monospace);
+  letter-spacing: 0.1em;
+}
+
+.drawer-prefix {
+  color: #d4af37;
+}
+
+.drawer-date {
+  color: var(--ash, #7d8076);
+}
+
+.drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-lead {
+  margin: 0;
+  font: 400 13px/1.65 var(--sans, sans-serif);
+  color: var(--silver, #bec2b7);
+}
+
+.drawer-callout {
+  margin: 0;
+  padding: 14px 18px;
+  background: rgba(212, 175, 55, 0.08);
+  border-left: 2px solid #d4af37;
+  font: 500 13px/1.6 var(--sans, sans-serif);
+  color: #fff2c2;
+  font-style: italic;
+}
+
+.drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(244, 243, 236, 0.12);
+}
+
+.drawer-citation {
+  font: 400 10px/1.4 var(--mono, monospace);
+  color: var(--ash, #7d8076);
+}
+
+.drawer-chat-link {
+  font: 700 10px/1 var(--mono, monospace);
+  letter-spacing: 0.08em;
+  color: var(--acid, #cbff18);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.drawer-chat-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .creed-line--2,
+  .creed-line--3 {
+    padding-left: 0;
+  }
+  .founding-creed__attribution {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .founding-creed__actions {
+    width: 100%;
+  }
+  .creed-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
 /* 2. Substrate Marquee Band */
 .purpose__marquee-band {
   margin: 0 calc(var(--home-gutter, 32px) * -1) clamp(48px, 6vw, 80px);
