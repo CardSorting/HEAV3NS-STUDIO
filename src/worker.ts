@@ -400,76 +400,56 @@ async function getLatestReleaseManifest(env: Env): Promise<Record<string, unknow
 
   // 3. Last verified public release when both metadata sources are unavailable.
   return {
-    "version": "15.0.2",
-    "versionTag": "v15.0.2",
-    "buildNumber": 1502,
-    "releasedAt": "2026-10-25T09:45:38Z",
+    "version": "16.4.1",
+    "versionTag": "v16.4.1",
+    "buildNumber": 1641,
+    "releasedAt": "2026-11-26T14:40:00Z",
     "architecture": "Apple Silicon (arm64)",
     "minSystemVersion": "14.0",
     "dmg": {
       "filename": "HEAV3NS-CODE-macOS-arm64.dmg",
-      "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.dmg",
-      "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.dmg",
-      "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.dmg",
-      "sha256": "59f74f4c8d0a1d4e6eab03f86a154c660113c3c5ad08fbcb88f59eceea0fa5a1",
-      "sizeBytes": 76371869,
-      "sizeFormatted": "73M"
+      "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/HEAV3NS-CODE-macOS-arm64.dmg",
+      "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/HEAV3NS-CODE-macOS-arm64.dmg",
+      "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/HEAV3NS-CODE-macOS-arm64.dmg",
+      "sha256": "a7c5bc2a0a4729c19a34aa61fa0c96de25e365c9dc18e920f32d50e3d0246b6b",
+      "sizeBytes": 80848766,
+      "sizeFormatted": "77M"
     },
     "zip": {
       "filename": "HEAV3NS-CODE-macOS-arm64.zip",
-      "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.zip",
-      "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.zip",
-      "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.zip",
-      "sha256": "ab21e594240d527cdd8e7b73220aba9e0cfafedc567edabd5636677f4bbfb7fd",
-      "sizeBytes": 55803077,
-      "sizeFormatted": "53M"
+      "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/HEAV3NS-CODE-macOS-arm64.zip",
+      "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/HEAV3NS-CODE-macOS-arm64.zip",
+      "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/HEAV3NS-CODE-macOS-arm64.zip",
+      "sha256": "9e364e9e50134ac84def5be961b8c021029663dd120b48e635cb64aaeca76f1e",
+      "sizeBytes": 60377377,
+      "sizeFormatted": "58M"
     },
     "architectures": {
       "arm64": {
         "dmg": {
           "filename": "HEAV3NS-CODE-macOS-arm64.dmg",
-          "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.dmg",
-          "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.dmg",
-          "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.dmg",
-          "sha256": "59f74f4c8d0a1d4e6eab03f86a154c660113c3c5ad08fbcb88f59eceea0fa5a1",
-          "sizeBytes": 76371869,
-          "sizeFormatted": "73M"
+          "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/HEAV3NS-CODE-macOS-arm64.dmg",
+          "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/HEAV3NS-CODE-macOS-arm64.dmg",
+          "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/HEAV3NS-CODE-macOS-arm64.dmg",
+          "sha256": "a7c5bc2a0a4729c19a34aa61fa0c96de25e365c9dc18e920f32d50e3d0246b6b",
+          "sizeBytes": 80848766,
+          "sizeFormatted": "77M"
         },
         "zip": {
           "filename": "HEAV3NS-CODE-macOS-arm64.zip",
-          "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.zip",
-          "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.zip",
-          "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-arm64.zip",
-          "sha256": "ab21e594240d527cdd8e7b73220aba9e0cfafedc567edabd5636677f4bbfb7fd",
-          "sizeBytes": 55803077,
-          "sizeFormatted": "53M"
-        }
-      },
-      "x86_64": {
-        "dmg": {
-          "filename": "HEAV3NS-CODE-macOS-x86_64.dmg",
-          "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-x86_64.dmg",
-          "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-x86_64.dmg",
-          "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-x86_64.dmg",
-          "sha256": "6136710c5c90539e3348a8f426645dff6eca758439f591af86f5779a60dfb9f4",
-          "sizeBytes": 79495437,
-          "sizeFormatted": "76M"
-        },
-        "zip": {
-          "filename": "HEAV3NS-CODE-macOS-x86_64.zip",
-          "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-x86_64.zip",
-          "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-x86_64.zip",
-          "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/HEAV3NS-CODE-macOS-x86_64.zip",
-          "sha256": "c4f0c8b32b76ae727f350f73f25b1ad0501237055d500eb6e8ed3a847178c73f",
-          "sizeBytes": 57751149,
-          "sizeFormatted": "55M"
+          "url": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/HEAV3NS-CODE-macOS-arm64.zip",
+          "versionedUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/HEAV3NS-CODE-macOS-arm64.zip",
+          "canonicalUrl": "https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/HEAV3NS-CODE-macOS-arm64.zip",
+          "sha256": "9e364e9e50134ac84def5be961b8c021029663dd120b48e635cb64aaeca76f1e",
+          "sizeBytes": 60377377,
+          "sizeFormatted": "58M"
         }
       }
     },
-    "oneLineCommand": "curl --proto '=https' --proto-redir '=https' -fsSL https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v15.0.2/install.sh | bash -s -- v15.0.2",
-    "verifyCommand": "printf '%s  %s\\n' '59f74f4c8d0a1d4e6eab03f86a154c660113c3c5ad08fbcb88f59eceea0fa5a1' \"$HOME/Downloads/HEAV3NS-CODE-macOS-arm64.dmg\" | shasum -a 256 --check",
+    "oneLineCommand": "curl --proto '=https' --proto-redir '=https' -fsSL https://github.com/CardSorting/HEAV3NS-CODE-Releases/releases/download/v16.4.1/install.sh | bash -s -- v16.4.1",
+    "verifyCommand": "printf '%s  %s\\n' 'a7c5bc2a0a4729c19a34aa61fa0c96de25e365c9dc18e920f32d50e3d0246b6b' \"$HOME/Downloads/HEAV3NS-CODE-macOS-arm64.dmg\" | shasum -a 256 --check",
     "signed": true,
-    "notarized": true
+    "notarized": false
   };
 }
 
