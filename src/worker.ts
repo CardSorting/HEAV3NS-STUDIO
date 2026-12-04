@@ -462,6 +462,20 @@ export default {
       return new Response(null, { headers: CORS_HEADERS });
     }
 
+    // 0. Retired / Legacy Route Redirects (301 Moved Permanently for SEO continuity)
+    const lowerPath = url.pathname.toLowerCase();
+    if (
+      lowerPath === '/nova' ||
+      lowerPath.startsWith('/nova/') ||
+      lowerPath === '/heav3ns-nova' ||
+      lowerPath.startsWith('/heav3ns-nova/')
+    ) {
+      return Response.redirect(new URL('/code', url.origin).toString(), 301);
+    }
+    if (lowerPath === '/releases' || lowerPath === '/releases/') {
+      return Response.redirect(new URL('/download', url.origin).toString(), 301);
+    }
+
     // 0a. Dynamic Release Manifest Endpoint: Returns live version, hashes, & URLs directly from R2
     if (url.pathname === '/api/releases/latest' || url.pathname === '/releases/latest.json') {
       const manifest = await getLatestReleaseManifest(env);
@@ -958,7 +972,23 @@ export default {
       }
     }
 
-    // 5. Default: delegate to Next.js static assets
-    return env.ASSETS.fetch(request);
+    // 5. Default: delegate to Next.js static assets with 404-prevention normalizations
+    const assetResponse = await env.ASSETS.fetch(request);
+    if (assetResponse.status === 404 && (request.method === 'GET' || request.method === 'HEAD')) {
+      // Redirect uppercase/mixed-case paths to canonical lowercase
+      if (url.pathname !== lowerPath) {
+        const canonical = new URL(lowerPath + url.search, url.origin);
+        const probe = await env.ASSETS.fetch(new Request(canonical.toString(), { method: 'HEAD' }));
+        if (probe.ok) {
+          return Response.redirect(canonical.toString(), 301);
+        }
+      }
+      // Redirect explicit .html requests to clean canonical path
+      if (url.pathname.endsWith('.html')) {
+        const cleanPath = url.pathname === '/index.html' ? '/' : url.pathname.slice(0, -5);
+        return Response.redirect(new URL(cleanPath + url.search, url.origin).toString(), 301);
+      }
+    }
+    return assetResponse;
   },
 };

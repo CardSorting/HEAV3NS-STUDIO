@@ -1,2 +1,9 @@
 # Release download aliases are resolved by src/worker.ts against verified metadata.
 /install /install.sh 302
+
+# Retired / legacy route redirects (SEO 301)
+/nova /code 301
+/nova/* /code 301
+/heav3ns-nova /code 301
+/heav3ns-nova/* /code 301
+/releases /download 301
