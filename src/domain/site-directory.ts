@@ -162,15 +162,6 @@ export const SITE_DIRECTORY: readonly DirectoryCategory[] = [
         keywords: ['code', 'ide', 'studio', 'software', 'macos', 'agent', 'editor', 'developer'],
       },
       {
-        id: 'app-nova',
-        title: 'NOVA Studio for macOS',
-        href: '/nova',
-        desc: 'Native image studio with generation, a durable queue, and a searchable image library',
-        badge: 'macOS',
-        category: 'software',
-        keywords: ['nova', 'image', 'image generation', 'creative', 'macos', 'library', 'prompt', 'visual', 'studio'],
-      },
-      {
         id: 'app-download',
         title: 'Releases & Downloads',
         href: '/download',

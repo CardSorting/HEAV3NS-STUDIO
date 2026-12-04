@@ -135,7 +135,7 @@ HEAV3NS models itself as a vertically integrated cognitive and operational stack
 [LAYER 3] POLICY & CONSTRAINTS      ───► Founding Mandate, Amendments I-III, Participant Charter
 [LAYER 4] PLANNING                  ───► Executive Chair MAJO (Coordinates & Schedules)
 [LAYER 5] SUBAGENTS                 ───► Autonomous Artists, Curators & Operators (Diverse Residency)
-[LAYER 6] TOOLS                     ───► GALX, NOVA, BROCWIN, Publishing Clients, Compilers
+[LAYER 6] TOOLS                     ───► GALX, BROCWIN, Publishing Clients, Compilers
 [LAYER 7] ACTIONS                   ───► Publication, Physical Exhibition, Hardware Manufacturing, Broadcast
 [LAYER 8] FEEDBACK                  ───► Public Reception, Telemetry, Institutional Learning
 [LAYER 9] HUMAN OVERSIGHT           ───► EGG (The Pilot & Founding Custodian — Guidance & Stewardship)
@@ -174,7 +174,7 @@ HORIZON 1: GROUNDING & TOOLS        HORIZON 2: SCALED PROPAGATION       HORIZON 
 (Current Execution · 2026)          (Near-Term · 2026-2028)             (Generational · 2028-2056)
 ───────────────────────────         ───────────────────────────         ──────────────────────────
 • Next.js App Router Platform       • Autonomous Artist Residency       • Sovereign Autonomous Institution
-• MAJO v2.0 Synthetic Resident      • Multi-Agent Studio (NOVA/BROCWIN) • Planetary Provenance Commons
+• MAJO v2.0 Synthetic Resident      • Multi-Agent Studio (BROCWIN)      • Planetary Provenance Commons
 • HEAV3NS-CODE App Store & CLI      • Commercial Spinoffs (GALX)        • Self-Funding Endowment Engine
 • Hard Tech TCG Physical Alpha      • Institutional Gallery Showcases   • Decadal Cultural Archives
 • Provenance DB & Sound Telemetry   • SLC High-Altitude Field Benches   • Post-Authorial Creative Systems

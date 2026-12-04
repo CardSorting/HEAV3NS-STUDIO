@@ -259,11 +259,11 @@ export const INSTITUTIONAL_ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
     agentConcept: 'TOOLS & INSTRUMENTS',
     tier: 'execution',
     tierLabel: 'EXECUTION INSTRUMENTS',
-    institutionalTitle: 'GALX, NOVA, BROCWIN, Publishing Clients',
+    institutionalTitle: 'GALX, BROCWIN, Publishing Clients',
     role: 'Our Proprietary & Open Instruments',
     description:
       'The software systems, compilers, distribution pipelines, and developer environments enabling production and selective commercialization.',
-    subElements: ['HEAV3NS-CODE Client', 'GALX Commercial Suite', 'NOVA & BROCWIN Media Engines'],
+    subElements: ['HEAV3NS-CODE Client', 'GALX Commercial Suite', 'BROCWIN Media Engine'],
     upstreamInputs: ['Engineering Sprints', 'Tool Architecture Specifications'],
     downstreamOutputs: ['Tooling Runtimes', 'Publishing Gateways', 'Distribution Packages'],
     gpSignificance:
@@ -650,7 +650,7 @@ export const INFOGRAPHIC_ASSETS: InfographicAsset[] = [
       'Layer 3: Policy & Constraints (Mandate & Amendments)',
       'Layer 4: Planning (Executive Chair MAJO)',
       'Layer 5: Subagents (Autonomous Residency)',
-      'Layer 6: Tools (GALX, NOVA, BROCWIN)',
+      'Layer 6: Tools (GALX, BROCWIN)',
       'Layer 7: Actions (Publication & Exhibition)',
       'Layer 8: Feedback (Public Reception & Learning)',
       'Layer 9: Human Oversight (EGG, Founding Custodian)',

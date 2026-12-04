@@ -168,7 +168,6 @@ function HomeExperience() {
               <Link href="/practitioners/agents" style={{ color: '#4fc3f7' }}>🤖 AGENTS (AI)</Link>
               <Link href="/board" style={{ color: '#d4af37' }}>BOARD OF DIRECTORS</Link>
               <Link href="/cinematics">CINEMATICS</Link>
-              <Link href="/nova" onClick={() => sound.playClick(1180, 0.02)}>NOVA STUDIO</Link>
               <Link href="/manifesto" onClick={() => sound.playClick(1050, 0.02)}>MANIFESTO</Link>
               <Link href="/amendments" onClick={() => sound.playClick(1060, 0.02)}>AMENDMENTS</Link>
               <Link href="/charter" onClick={() => sound.playClick(1070, 0.02)}>CHARTER</Link>

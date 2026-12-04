@@ -228,7 +228,7 @@ export const EVIDENCE_DISCIPLINE_ITEMS: DisciplineItem[] = [
     tierLabel: 'UNKNOWN / OPEN QUESTION',
     title: 'Identity of the Two Primary Applications',
     summary:
-      'The commission references the immediate priority of shipping two applications. The repository contains HEAV3NS-CODE and NOVA Studio.',
+      'The commission references the immediate priority of shipping two applications. HEAV3NS-CODE remains active in the repository; NOVA Studio has been retired and decommissioned.',
     implication:
       'Confirmation from Egg regarding exact release order and public milestones.',
     requiresEggReview: true,
