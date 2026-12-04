@@ -213,17 +213,17 @@ export const FLIGHT_BENCHMARKS = [
 
 export const VERSION_HISTORY: VersionHistoryItem[] = [
   {
-    version: 'v0.2.0',
-    date: 'October 2026',
+    version: 'v16.4.2',
+    date: 'December 2026',
     tag: 'Latest Release',
-    headline: 'Native Sparkle OTA, Dynamic Anycast Mirroring & Swarm Radar',
+    headline: 'Live Diff Streaming, Source Control UI, Agent Profiles & Hardened macOS Distribution',
     changes: [
-      'Universal zero-manual dynamic release mirroring with live R2 integration and canonical /download/dmg redirects.',
-      'Sparkle Framework cryptographic inside-out signature verification and background OTA updates (appcast.xml).',
-      'Global Sovereign Swarm Radar: peer discovery, Anycast edge node telemetry, and real-time topology map.',
-      'Hardware-accelerated in-browser WebCrypto SHA-256 verification with dual DMG and ZIP drag-and-drop verification.',
-      'Automated one-line installer script with dynamic manifest resolution, pre-mount sha256 check, and Developer ID signature verification.',
-      'Multi-specialist state persistence, reversible Git snapshots, and atomic zero-leak sandbox runtimes.',
+      'Live streaming assistant replies and syntax-highlighted diff cards as edits happen.',
+      'Built-in Source Control view, left-sidebar context menus, and Swarm Radar canvas in the native macOS AppKit client.',
+      'Agent profiles with HEAV3NS-JOY workflow methodology and modernized OAuth sign-in.',
+      'Hardened local workspace transactions, atomic undo/restore checkpoints, and symlink-contained file guards.',
+      'Signed and notarized DMG/ZIP distribution, Homebrew tap formula, and Mac App Store packaging support.',
+      'Faster streaming and workspace path resolution with tighter secret redaction and sandboxed command checks.',
     ],
   },
   {

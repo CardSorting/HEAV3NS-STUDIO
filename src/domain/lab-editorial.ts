@@ -29,14 +29,14 @@ export const LAB_EDITORIAL_ITEMS: readonly LabEditorialItem[] = [
     featured: true,
   },
   {
-    id: 'code-v020-release',
+    id: 'code-v1642-release',
     category: 'PRODUCT UPDATE',
-    date: 'October 2026',
-    dateTime: '2026-10',
-    title: 'HEAV3NS-CODE v0.2.0',
-    dek: 'Native Sparkle OTA, dynamic release mirroring, and Swarm Radar.',
+    date: 'December 2026',
+    dateTime: '2026-12',
+    title: 'HEAV3NS-CODE v16.4.2',
+    dek: 'Live diff streaming, Source Control UI, agent profiles, and hardened macOS distribution.',
     summary:
-      'The latest release brings signed background updates, release verification, and a global network activity view.',
+      'The latest release adds live streaming replies, syntax-highlighted diff cards, native Source Control, and signed DMG/ZIP and Homebrew distribution.',
     href: '/code#changelog',
   },
   {
