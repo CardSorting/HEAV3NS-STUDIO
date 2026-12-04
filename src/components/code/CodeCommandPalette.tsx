@@ -149,29 +149,6 @@ export function CodeCommandPalette({
         },
       },
       {
-        id: 'nav-milestones',
-        category: 'Navigation',
-        label: 'Jump to Community Milestones & Swarm',
-        description: 'Live wave progress, seat allocation, and feature unlocks',
-        icon: '⚡',
-        action: () => {
-          onClose();
-          onScrollToSection('milestones');
-        },
-      },
-      {
-        id: 'nav-swarm-radar',
-        category: 'Navigation',
-        label: 'Jump to Cinematic Swarm Radar & Adoption Curve',
-        description: 'Global Anycast topology map, live 3D radar sweep, and S-Curve trajectory',
-        icon: '🌐',
-        shortcut: 'R',
-        action: () => {
-          onClose();
-          onScrollToSection('swarm-radar');
-        },
-      },
-      {
         id: 'nav-showcase',
         category: 'Navigation',
         label: 'Jump to Interface Showcase',
@@ -216,18 +193,6 @@ export function CodeCommandPalette({
         },
       },
       {
-        id: 'nav-repository',
-        category: 'Navigation',
-        label: 'Jump to Open Source Repository & Architecture Hub',
-        description: 'CardSorting/HEAV3NS-CODE Apache-2.0 blueprints, git clone & ADR specs',
-        icon: '🐙',
-        shortcut: 'S',
-        action: () => {
-          onClose();
-          onScrollToSection('repository');
-        },
-      },
-      {
         id: 'nav-specs',
         category: 'Navigation',
         label: 'Jump to Specs & Privacy Matrix',
@@ -247,18 +212,6 @@ export function CodeCommandPalette({
         action: () => {
           onClose();
           onScrollToSection('benchmarks');
-        },
-      },
-      {
-        id: 'ext-github',
-        category: 'External',
-        label: 'Open GitHub Repository (CardSorting/HEAV3NS-CODE)',
-        description: 'Explore open-source source code, Apache 2.0 license & issues',
-        icon: '🐙',
-        shortcut: 'G',
-        action: () => {
-          onClose();
-          window.open('https://github.com/CardSorting/HEAV3NS-CODE', '_blank');
         },
       },
       {

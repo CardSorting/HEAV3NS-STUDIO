@@ -182,7 +182,6 @@ export const APP_SPECS = [
   { label: 'Compatibility', value: 'macOS 14.0 Sonoma or later (M1–M4 & Intel)' },
   { label: 'Languages', value: 'English (AppKit Swift GUI + TypeScript Worker)' },
   { label: 'License', value: 'Apache 2.0 Open Source' },
-  { label: 'Repository', value: 'github.com/CardSorting/HEAV3NS-CODE' },
   { label: 'Telemetry', value: '0 bytes • Absolute Local Privacy' },
   { label: 'Key Storage', value: 'Encrypted macOS Native Keychain' },
   { label: 'Model Support', value: 'Claude 3.5 / Opus, GPT-4o, Hermes, Ollama' },

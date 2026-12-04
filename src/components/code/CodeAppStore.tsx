@@ -8,14 +8,8 @@ import { SpecialistViewer } from './SpecialistViewer';
 import { CodeInstallModal, type TabKey } from './CodeInstallModal';
 import { CodeCommandPalette } from './CodeCommandPalette';
 import { CodeTelemetryModal } from './CodeTelemetryModal';
-import { CodeActivityTicker, type ActivityEvent } from './CodeActivityTicker';
-import { CodeMilestoneBanner } from './CodeMilestoneBanner';
-import { CodeMilestoneModal } from './CodeMilestoneModal';
-import { CodeGenesisPass } from './CodeGenesisPass';
-import { CodeSwarmRadar } from './CodeSwarmRadar';
-import { CodeFloatingDock } from './CodeFloatingDock';
+import { type ActivityEvent } from './CodeActivityTicker';
 import { CodeSubNav } from './CodeSubNav';
-import { CodeFlightManifest } from './CodeFlightManifest';
 import { CodeToast, type ToastMessage } from './CodeToast';
 import { usePlatformDetection } from './usePlatformDetection';
 import { useLatestRelease } from './useLatestRelease';
@@ -31,7 +25,6 @@ export function CodeAppStore() {
   const [modalInitialTab, setModalInitialTab] = useState<TabKey>('direct');
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [telemetryModalOpen, setTelemetryModalOpen] = useState(false);
-  const [roadmapModalOpen, setRoadmapModalOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showFloatingDock, setShowFloatingDock] = useState(false);
   const [activeSection, setActiveSection] = useState('overview');
@@ -88,7 +81,7 @@ export function CodeAppStore() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const platform = usePlatformDetection();
 
-  type TerminalProtocol = 'curl' | 'brew' | 'git';
+  type TerminalProtocol = 'curl' | 'brew';
 
   const PROTOCOL_CONFIG: Record<
     TerminalProtocol,
@@ -104,7 +97,7 @@ export function CodeAppStore() {
       name: 'curl',
       icon: '⚡',
       command: 'curl -fsSL https://heav3ns.com/install.sh | bash',
-      subtitle: '⚡ 1,420+ Installs • 🛡️ Signed & Notarized • Apple Silicon & Intel · macOS 14+',
+      subtitle: '⚡ Signed & Notarized • Apple Silicon & Intel · macOS 14+',
       tag: 'FAST INSTALLER',
     },
     brew: {
@@ -114,24 +107,9 @@ export function CodeAppStore() {
       subtitle: '🍺 Official Homebrew Tap • Auto-upgraded with brew upgrade • Apple Silicon & Intel',
       tag: 'PACKAGE MANAGER',
     },
-    git: {
-      name: 'git clone',
-      icon: '🐙',
-      command: 'git clone https://github.com/CardSorting/HEAV3NS-CODE.git',
-      subtitle: '🐙 Apache-2.0 License • Full Source & Spider AST Engine • Contributor Ready',
-      tag: 'SOURCE REPOSITORY',
-    },
   };
 
   const [terminalProtocol, setTerminalProtocol] = useState<TerminalProtocol>('curl');
-  const [repoCloneMethod, setRepoCloneMethod] = useState<'https' | 'ssh' | 'cli'>('https');
-  const [copiedClone, setCopiedClone] = useState(false);
-
-  const cloneCommands = {
-    https: 'git clone https://github.com/CardSorting/HEAV3NS-CODE.git',
-    ssh: 'git clone git@github.com:CardSorting/HEAV3NS-CODE.git',
-    cli: 'gh repo clone CardSorting/HEAV3NS-CODE',
-  };
 
   const directDmgUrl = release.dmg.url;
   const directZipUrl = release.zip.url;
@@ -164,14 +142,6 @@ export function CodeAppStore() {
     }
   };
 
-  const copyCloneCommand = async () => {
-    const cmd = cloneCommands[repoCloneMethod];
-    if (await copyText(cmd, 'Copied Git clone command.', '🐙')) {
-      setCopiedClone(true);
-      window.setTimeout(() => setCopiedClone(false), 2500);
-    }
-  };
-
   const triggerDirectDownload = () => {
     setToast({
       id: Date.now().toString(),
@@ -197,8 +167,8 @@ export function CodeAppStore() {
 
   const isAnyModalOpenRef = useRef(false);
   useEffect(() => {
-    isAnyModalOpenRef.current = modalOpen || commandPaletteOpen || telemetryModalOpen || roadmapModalOpen;
-  }, [modalOpen, commandPaletteOpen, telemetryModalOpen, roadmapModalOpen]);
+    isAnyModalOpenRef.current = modalOpen || commandPaletteOpen || telemetryModalOpen;
+  }, [modalOpen, commandPaletteOpen, telemetryModalOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -226,7 +196,6 @@ export function CodeAppStore() {
           setModalOpen(false);
           setCommandPaletteOpen(false);
           setTelemetryModalOpen(false);
-          setRoadmapModalOpen(false);
         }
         return;
       }
@@ -239,7 +208,6 @@ export function CodeAppStore() {
         setModalOpen(false);
         setCommandPaletteOpen(false);
         setTelemetryModalOpen(false);
-        setRoadmapModalOpen(false);
       } else if ((e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
         copyTerminal();
@@ -252,18 +220,10 @@ export function CodeAppStore() {
       } else if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
         setTelemetryModalOpen((prev) => !prev);
-      } else if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey) {
-        e.preventDefault();
-        setRoadmapModalOpen((prev) => !prev);
-      } else if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey) {
-        e.preventDefault();
-        window.open('https://github.com/CardSorting/HEAV3NS-CODE', '_blank', 'noopener,noreferrer');
       } else if (e.key === '1' && !e.metaKey && !e.ctrlKey) {
         setTerminalProtocol('curl');
       } else if (e.key === '2' && !e.metaKey && !e.ctrlKey) {
         setTerminalProtocol('brew');
-      } else if (e.key === '3' && !e.metaKey && !e.ctrlKey) {
-        setTerminalProtocol('git');
       }
     };
 
@@ -274,16 +234,12 @@ export function CodeAppStore() {
     // IntersectionObserver to observe sections and update active sub-nav pill
     const sectionIds = [
       'overview',
-      'milestones',
-      'swarm-radar',
       'showcase',
       'changelog',
       'specialists',
       'architecture',
-      'repository',
       'specs',
       'benchmarks',
-      'flight-deck',
     ];
     const observers: IntersectionObserver[] = [];
 
@@ -317,7 +273,7 @@ export function CodeAppStore() {
       window.removeEventListener('keydown', handleKeyDown);
       observers.forEach((obs) => obs.disconnect());
     };
-  }, [platform, terminalProtocol, repoCloneMethod]);
+  }, [platform, terminalProtocol]);
 
   return (
     <div className="heav3ns-experience code-appstore">
@@ -341,65 +297,22 @@ export function CodeAppStore() {
         </div>
 
         <nav className="masthead__actions" aria-label="Main navigation">
-          <Link
-            href="/majo"
-            className="masthead__nav-link masthead__nav-link--accent"
-            title="MAJO v2.0 DevRel Lead & Synthetic Resident"
-          >
+          <Link href="/majo" className="masthead__nav-link masthead__nav-link--accent">
             ✦ MAJO AI
           </Link>
           <Link href="/cinematics" className="masthead__nav-link">CINEMATICS</Link>
-          <Link
-            href="/research"
-            className="masthead__nav-link masthead__nav-link--accent"
-            title="HEAV3NS Working Papers: Intent-Driven Development"
-          >
-            RESEARCH
-          </Link>
-          <Link
-            href="/governance"
-            className="masthead__nav-link"
-            style={{ color: '#d4af37', fontWeight: 700, borderColor: 'rgba(212, 175, 55, 0.4)' }}
-            title="Executive Commission 001: Foundational Governance Model"
-          >
-            👑 GOVERNANCE
-          </Link>
-          <Link
-            href="/practitioners"
-            className="masthead__nav-link"
-            style={{ color: '#f3e5ab' }}
-            title="Practitioner Sovereignty & Autonomy Covenant"
-          >
-            PRACTITIONERS
-          </Link>
-          <Link
-            href="/practitioners/agents"
-            className="masthead__nav-link"
-            style={{ color: '#4fc3f7' }}
-            title="Agentic Protocol for AI Agents"
-          >
-            AGENTS (AI)
-          </Link>
+          <Link href="/research" className="masthead__nav-link">RESEARCH</Link>
+          <Link href="/governance" className="masthead__nav-link">GOVERNANCE</Link>
           <Link href="/manifesto" className="masthead__nav-link">MANIFESTO</Link>
-          <Link href="/self-activate" className="masthead__nav-link">SELF-ACTIVATE</Link>
-          <Link href="/about" className="masthead__nav-link">
-            <span className="home-origin-full">ORIGIN ∕∕ </span>UTAH
-          </Link>
-          <Link href="/directory" className="masthead__nav-link">
-            DIRECTORY
-          </Link>
+          <Link href="/directory" className="masthead__nav-link">DIRECTORY</Link>
         </nav>
       </header>
 
-      {/* Sticky Segmented Sub-Navigation Bar (Linear / Apple product pattern) */}
+      {/* Sticky Segmented Sub-Navigation Bar */}
       <CodeSubNav
         activeSection={activeSection}
         onOpenModal={() => openInstallModalWithTab('direct')}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
-        onOpenTelemetry={() => setTelemetryModalOpen(true)}
-        onOpenRoadmap={() => setRoadmapModalOpen(true)}
-        activeNodesCount={stats.activeInstallations}
-        progressPercent={stats.milestones.progressPercent}
         platformLabel={platform.platformLabel}
       />
 
@@ -413,14 +326,6 @@ export function CodeAppStore() {
           <span>›</span>
           <span className="store-breadcrumbs__active">HEAV3NS-CODE</span>
         </div>
-
-        {/* Real-time Global Node Propagation Feed */}
-        {stats.recentActivity && stats.recentActivity.length > 0 && (
-          <CodeActivityTicker
-            events={stats.recentActivity}
-            onOpenTelemetry={() => setTelemetryModalOpen(true)}
-          />
-        )}
 
         {/* Hero App Card */}
         <section id="overview" className="store-hero-card" aria-labelledby="app-title">
@@ -442,29 +347,8 @@ export function CodeAppStore() {
                 <span className="store-pill store-pill--acid">
                   ⚡ {platform.platformLabel.toUpperCase()}
                 </span>
-                <button
-                  type="button"
-                  className="store-pill store-pill--interactive"
-                  onClick={() => setTelemetryModalOpen(true)}
-                  title="Click to view Sovereign Network & Telemetry HUD [T]"
-                >
-                  <span className="status-dot status-dot--acid" />
-                  <span>{stats.activeInstallations} ACTIVE NODES</span>
-                  <span className="store-pill-arrow">›</span>
-                </button>
-                <a
-                  href="https://github.com/CardSorting/HEAV3NS-CODE"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="store-pill store-pill--interactive"
-                  title="CardSorting/HEAV3NS-CODE on GitHub (Apache 2.0)"
-                  style={{ textDecoration: 'none' }}
-                >
-                  🐙 OPEN SOURCE
-                </a>
                 <span className="store-pill">LOCAL-FIRST</span>
                 <span className="store-pill">NATIVE APPKIT</span>
-                <span className="store-pill">CLI COCKPIT</span>
               </div>
               <h1 id="app-title" className="store-app-title">
                 HEAV3NS-CODE
@@ -474,16 +358,7 @@ export function CodeAppStore() {
               </p>
               <div className="store-app-author">
                 <span>By</span> <strong>CardSorting / HEAV3NS Media Lab</strong> •{' '}
-                <a
-                  href="https://github.com/CardSorting/HEAV3NS-CODE"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="store-meta-link"
-                  style={{ color: 'var(--acid)', textDecoration: 'none' }}
-                >
-                  GitHub (CardSorting/HEAV3NS-CODE)
-                </a>{' '}
-                • <span>Direct Edge CDN & Gumroad</span>
+                <span>Signed &amp; Notarized · Direct Edge CDN &amp; Gumroad</span>
               </div>
             </div>
           </div>
@@ -587,21 +462,6 @@ export function CodeAppStore() {
                     <span className="store-dropdown-item-meta">WEB</span>
                   </a>
 
-                  <a
-                    href="https://github.com/CardSorting/HEAV3NS-CODE"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="store-dropdown-item"
-                    role="menuitem"
-                    onClick={() => setDropdownOpen(false)}
-                  >
-                    <div>
-                      <strong>🐙 GitHub Repository</strong>
-                      <div className="store-dropdown-item-meta">Open-source code, Apache 2.0 & issues</div>
-                    </div>
-                    <span className="store-dropdown-item-meta">SRC ↗</span>
-                  </a>
-
                   <div className="store-dropdown-divider" />
 
                   <button
@@ -623,18 +483,6 @@ export function CodeAppStore() {
               )}
             </div>
 
-            <a
-              href="https://github.com/CardSorting/HEAV3NS-CODE"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="store-btn-secondary"
-              aria-label="View HEAV3NS-CODE open-source repository on GitHub"
-              title="Open GitHub repository (CardSorting/HEAV3NS-CODE) [Shortcut: G]"
-              style={{ textDecoration: 'none' }}
-            >
-              <code>🐙 GITHUB <span className="store-kbd">G</span></code>
-            </a>
-
             <button
               type="button"
               className="store-btn-secondary"
@@ -648,7 +496,7 @@ export function CodeAppStore() {
           {/* In-Hero Terminal Fast-Installer Pill (Mirroring Bun / Ghostty / Ollama) */}
           <div className="store-hero-terminal">
             <div className="store-hero-terminal__tabs" role="tablist" aria-label="Terminal Installation Protocol">
-              {(['curl', 'brew', 'git'] as TerminalProtocol[]).map((protoKey, idx) => {
+              {(['curl', 'brew'] as TerminalProtocol[]).map((protoKey, idx) => {
                 const proto = PROTOCOL_CONFIG[protoKey];
                 const isActive = terminalProtocol === protoKey;
                 return (
@@ -747,36 +595,6 @@ export function CodeAppStore() {
           </div>
         </section>
 
-        {/* Curatory Community Adoption Milestone Progress Banner & Genesis Operator Slip */}
-        <section id="milestones">
-          <CodeMilestoneBanner
-            totalInstalls={stats.totalInstalls}
-            genesisRemaining={stats.genesisRemaining}
-            milestones={stats.milestones}
-            onOpenRoadmap={() => setRoadmapModalOpen(true)}
-          />
-
-          <CodeGenesisPass
-            totalInstalls={stats.totalInstalls}
-            genesisRemaining={stats.genesisRemaining}
-            onDownloadDmg={triggerDirectDownload}
-            onCopyTerminal={copyTerminal}
-            onOpenTelemetry={() => setTelemetryModalOpen(true)}
-            onOpenRoadmap={() => setRoadmapModalOpen(true)}
-          />
-        </section>
-
-        {/* Full-Width Cinematic Global Sovereign Swarm Radar & Adoption Curve */}
-        <section id="swarm-radar" aria-label="Global Sovereign Swarm Radar & Adoption Curve">
-          <CodeSwarmRadar
-            events={stats.recentActivity}
-            activeCount={stats.activeInstallations}
-            totalInstalls={stats.totalInstalls}
-            genesisRemaining={stats.genesisRemaining}
-            isCinematic={true}
-          />
-        </section>
-
         {/* Interactive Screenshot Showcase */}
         <section id="showcase">
           <CodeGallery />
@@ -856,162 +674,6 @@ export function CodeAppStore() {
               <p className="store-pillar-card__text">
                 Instant syntax parsing, import resolution, and advisory cycle detection without the weight and latency of heavy language server daemons. Sub-85ms workspace perception.
               </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Dedicated Open-Source & GitHub Architecture Hub */}
-        <section id="repository" className="store-repo-section" aria-labelledby="repo-title">
-          <div className="store-repo-section__header">
-            <div className="store-repo-badge-wrap">
-              <span className="store-section-tag">OPEN SOURCE ARCHITECTURE</span>
-              <span className="store-badge store-badge--acid">APACHE-2.0 LICENSE</span>
-            </div>
-            <h2 id="repo-title" className="store-repo-title">
-              Inspect, Verify & Extend on GitHub
-            </h2>
-            <p className="store-repo-sub">
-              HEAV3NS-CODE is an open sovereign developer platform built on zero telemetry, local deterministic checkpointing, and independent compiler engines. Full source code, flight test suites, and architectural blueprints are published under the Apache-2.0 license.
-            </p>
-          </div>
-
-          {/* Repository Quick Stats & Actions */}
-          <div className="store-repo-hero-card">
-            <div className="store-repo-hero-main">
-              <div className="store-repo-octo-icon">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                </svg>
-              </div>
-              <div className="store-repo-info">
-                <div className="store-repo-org-line">
-                  <span className="store-repo-org">CardSorting</span>
-                  <span className="store-repo-slash">/</span>
-                  <span className="store-repo-name">HEAV3NS-CODE</span>
-                  <span className="store-repo-tag-pill">PUBLIC</span>
-                  <span className="store-repo-tag-pill store-repo-tag-pill--acid">APACHE 2.0</span>
-                </div>
-                <p className="store-repo-desc-line">
-                  Native macOS local-first AI coding agent with AppKit cockpit, 78-check verification harness & Spider AST engine.
-                </p>
-              </div>
-            </div>
-
-            <div className="store-repo-actions-line">
-              <a
-                href="https://github.com/CardSorting/HEAV3NS-CODE"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="store-repo-btn-primary"
-                title="Open GitHub repository (CardSorting/HEAV3NS-CODE) [Shortcut: G]"
-              >
-                <span>OPEN ON GITHUB ↗</span>
-                <span className="store-kbd">G</span>
-              </a>
-              <a
-                href="https://github.com/CardSorting/HEAV3NS-CODE/releases"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="store-repo-btn-secondary"
-              >
-                <span>RELEASES & ASSETS ↗</span>
-              </a>
-              <a
-                href="https://github.com/CardSorting/HEAV3NS-CODE/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="store-repo-btn-secondary"
-              >
-                <span>ISSUES & RFCS ↗</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Multi-Format Git Clone Box with 1-Click Copy */}
-          <div className="store-repo-clone-card">
-            <div className="store-repo-clone-header">
-              <div className="store-repo-clone-tabs" role="tablist">
-                {(['https', 'ssh', 'cli'] as const).map((method) => {
-                  const isActive = repoCloneMethod === method;
-                  return (
-                    <button
-                      key={method}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`store-repo-clone-tab ${isActive ? 'is-active' : ''}`}
-                      onClick={() => setRepoCloneMethod(method)}
-                    >
-                      {method === 'cli' ? 'GH CLI' : method.toUpperCase()}
-                    </button>
-                  );
-                })}
-              </div>
-              <span className="store-repo-clone-hint">Clone source repository locally</span>
-            </div>
-
-            <div className="store-repo-clone-box">
-              <span className="store-repo-clone-prompt">$</span>
-              <code className="store-repo-clone-cmd">{cloneCommands[repoCloneMethod]}</code>
-              <button
-                type="button"
-                className={`store-repo-clone-copy-btn ${copiedClone ? 'is-copied' : ''}`}
-                onClick={copyCloneCommand}
-                title="Copy git clone command"
-              >
-                {copiedClone ? '✓ COPIED' : 'COPY'}
-              </button>
-            </div>
-          </div>
-
-          {/* Architecture Deep-Dive Blueprint Cards */}
-          <div className="store-repo-blueprints-grid">
-            <div className="store-repo-blueprint-card">
-              <div className="blueprint-card-badge">ADR-135</div>
-              <h3 className="blueprint-card-title">Forensic Context Grounding</h3>
-              <p className="blueprint-card-text">
-                Deterministic substrate auditing with binary checkpointing. Takes before/after Git working tree snapshots for zero-loss recovery from unwanted code hallucinations.
-              </p>
-              <div className="blueprint-card-meta">
-                <span>✓ Git Checkpointing</span>
-                <span>✓ Self-Healing Rollbacks</span>
-              </div>
-            </div>
-
-            <div className="store-repo-blueprint-card">
-              <div className="blueprint-card-badge">ADR-136</div>
-              <h3 className="blueprint-card-title">Sovereign Direct Routing</h3>
-              <p className="blueprint-card-text">
-                Direct TLS streaming to Anthropic, OpenAI, or local Ollama / LM Studio endpoints. No middleman relay servers, no telemetry proxies, and no prompt logging.
-              </p>
-              <div className="blueprint-card-meta">
-                <span>✓ 0 Intermediate Daemons</span>
-                <span>✓ Apple Keychain AES-256</span>
-              </div>
-            </div>
-
-            <div className="store-repo-blueprint-card">
-              <div className="blueprint-card-badge">SPIDER-V15</div>
-              <h3 className="blueprint-card-title">High-Speed Spider AST Scanner</h3>
-              <p className="blueprint-card-text">
-                Lightweight AST parsing and circular dependency sensing without the CPU overhead and latency of bloated LSP server daemons. Sub-85ms cold workspace perception.
-              </p>
-              <div className="blueprint-card-meta">
-                <span>✓ &lt;85ms Perception</span>
-                <span>✓ Ghost Symbol Sensing</span>
-              </div>
-            </div>
-
-            <div className="store-repo-blueprint-card">
-              <div className="blueprint-card-badge">APPKIT-V01</div>
-              <h3 className="blueprint-card-title">Native macOS Swift & AppKit</h3>
-              <p className="blueprint-card-text">
-                Engineered natively for macOS Sonoma & Sequoia. Glassmorphic window frames, discrete menu bar flight monitors, and hardware-accelerated fluid transitions.
-              </p>
-              <div className="blueprint-card-meta">
-                <span>✓ Native Apple Silicon</span>
-                <span>✓ Apple Notarized</span>
-              </div>
             </div>
           </div>
         </section>
@@ -1123,25 +785,6 @@ export function CodeAppStore() {
           </div>
         </section>
 
-        {/* Flight Deck Manifest */}
-        <CodeFlightManifest
-          onActivateNode={() => {
-            setModalInitialTab('direct');
-            setModalOpen(true);
-          }}
-          onScrollToRadar={() => {
-            const el = document.getElementById('swarm-radar');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }}
-          onShowToast={(msg) => {
-            setToast({
-              id: Date.now().toString(),
-              icon: '⚡',
-              message: msg,
-            });
-          }}
-        />
-
         {/* Final Download Call to Action */}
         <section className="store-footer-cta" aria-labelledby="footer-cta-title">
           <div className="store-footer-cta__art" aria-hidden="true">
@@ -1182,7 +825,7 @@ export function CodeAppStore() {
             </button>
           </div>
           <p className="store-footer-cta__note">
-            macOS 14+ <span aria-hidden="true">·</span> Apple Silicon &amp; Intel <span aria-hidden="true">·</span> Source on GitHub
+            macOS 14+ <span aria-hidden="true">·</span> Apple Silicon &amp; Intel <span aria-hidden="true">·</span> Signed &amp; Notarized
           </p>
         </section>
       </main>
@@ -1243,70 +886,15 @@ export function CodeAppStore() {
         initialStats={stats}
       />
 
-      {/* Community Milestones & Roadmap Unlock Modal */}
-      <CodeMilestoneModal
-        isOpen={roadmapModalOpen}
-        onClose={() => setRoadmapModalOpen(false)}
-        totalInstalls={stats.totalInstalls}
-        genesisRemaining={stats.genesisRemaining}
-      />
-
       {/* Spotlight Command Palette (⌘K) */}
       <CodeCommandPalette
         isOpen={commandPaletteOpen}
         onClose={() => setCommandPaletteOpen(false)}
         onOpenInstallModal={(tab) => openInstallModalWithTab(tab as TabKey)}
         onOpenTelemetryModal={() => setTelemetryModalOpen(true)}
-        onOpenRoadmapModal={() => setRoadmapModalOpen(true)}
+        onOpenRoadmapModal={() => {}}
         onScrollToSection={scrollToSection}
         onCopyTerminal={copyTerminal}
-        onDownloadDmg={triggerDirectDownload}
-      />
-
-      {/* Keyboard Shortcuts Floating Quick HUD Pill */}
-      <div className="store-keyboard-hud" role="region" aria-label="Keyboard Shortcuts Quick Reference">
-        <button
-          type="button"
-          className="store-keyboard-hud__pill"
-          onClick={() => setCommandPaletteOpen(true)}
-          title="Open Command Palette & Shortcuts Cheatsheet [Shortcut: ⌘K]"
-        >
-          <span className="store-keyboard-hud__item">
-            <kbd>⌘K</kbd> <span>Palette</span>
-          </span>
-          <span className="store-keyboard-hud__sep">•</span>
-          <span className="store-keyboard-hud__item">
-            <kbd>1-3</kbd> <span>Install</span>
-          </span>
-          <span className="store-keyboard-hud__sep">•</span>
-          <span className="store-keyboard-hud__item">
-            <kbd>C</kbd> <span>Copy</span>
-          </span>
-          <span className="store-keyboard-hud__sep">•</span>
-          <span className="store-keyboard-hud__item">
-            <kbd>D</kbd> <span>DMG</span>
-          </span>
-          <span className="store-keyboard-hud__sep">•</span>
-          <span className="store-keyboard-hud__item">
-            <kbd>G</kbd> <span>GitHub</span>
-          </span>
-          <span className="store-keyboard-hud__sep">•</span>
-          <span className="store-keyboard-hud__item">
-            <kbd>?</kbd> <span>Help</span>
-          </span>
-        </button>
-      </div>
-
-      {/* Ergonomic Floating Action Dock */}
-      <CodeFloatingDock
-        activeCount={stats.activeInstallations}
-        totalInstalls={stats.totalInstalls}
-        progressPercent={stats.milestones.progressPercent}
-        onOpenTelemetry={() => setTelemetryModalOpen(true)}
-        onOpenRoadmap={() => setRoadmapModalOpen(true)}
-        onOpenGenesisPass={() => scrollToSection('milestones')}
-        onCopyTerminal={copyTerminal}
-        onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         onDownloadDmg={triggerDirectDownload}
       />
     </div>

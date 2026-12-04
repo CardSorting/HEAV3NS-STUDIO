@@ -468,11 +468,10 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     const appIcon = page.locator('.store-app-icon');
     await expect(appIcon).toBeVisible();
 
-    // Verify GitHub Repository Link
-    const ghLink = page.locator('a[href="https://github.com/CardSorting/HEAV3NS-CODE"]').first();
-    await expect(ghLink).toBeVisible();
+    // Verify no GitHub repository links remain on /code
+    await expect(page.locator('a[href*="github.com/CardSorting/HEAV3NS-CODE"]')).toHaveCount(0);
 
-    // Verify In-Hero Fast Terminal Installer Pill & Multi-Protocol Tabs
+    // Verify In-Hero Fast Terminal Installer Pill & Protocol Tabs
     const terminalCmd = page.locator('.store-hero-terminal__cmd');
     await expect(terminalCmd).toContainText('curl -fsSL https://heav3ns.com/install.sh | bash');
 
@@ -481,36 +480,20 @@ test.describe('HEAV3NS site navigation and rendering', () => {
     await brewTab.click();
     await expect(terminalCmd).toContainText('brew install cardsorting/tap/heav3ns-code');
 
-    // Switch to Git Clone via Keyboard '3'
-    await page.keyboard.press('3');
-    await expect(terminalCmd).toContainText(
-      'git clone https://github.com/CardSorting/HEAV3NS-CODE.git',
-    );
-
     // Verify Split Button Dropdown Toggle
     const dropdownToggle = page.locator('.store-split-btn-toggle');
     await dropdownToggle.click();
     await expect(page.locator('.store-dropdown-menu')).toBeVisible();
     await expect(page.locator('.store-dropdown-menu')).toContainText('Apple Silicon DMG');
     await expect(page.locator('.store-dropdown-menu')).toContainText('Standalone ZIP');
-    await expect(page.locator('.store-dropdown-menu')).toContainText('GitHub Repository');
 
-    // Verify Sticky Sub-Nav with Open Source section
+    // Verify Sticky Sub-Nav
     const subnav = page.locator('.store-subnav');
     await expect(subnav).toBeVisible();
     await expect(subnav.locator('.store-subnav__pills')).toContainText('OVERVIEW');
     await expect(subnav.locator('.store-subnav__pills')).toContainText('INTERFACE');
     await expect(subnav.locator('.store-subnav__pills')).toContainText("WHAT'S NEW");
-    await expect(subnav.locator('.store-subnav__pills')).toContainText('OPEN SOURCE');
-    await expect(subnav.locator('.store-subnav__gh-btn')).toBeVisible();
-
-    // Verify Dedicated Open-Source Architecture Hub section
-    const repoSection = page.locator('#repository');
-    await expect(repoSection).toBeVisible();
-    await expect(repoSection).toContainText('CardSorting');
-    await expect(repoSection).toContainText('HEAV3NS-CODE');
-    await expect(repoSection).toContainText('APACHE-2.0 LICENSE');
-    await expect(repoSection.locator('.store-repo-clone-cmd')).toBeVisible();
+    await expect(subnav.locator('.store-subnav__pills')).toContainText('ARCHITECTURE');
   });
 
   test('code App Store modal opens with keyboard shortcut and supports tab switching', async ({
